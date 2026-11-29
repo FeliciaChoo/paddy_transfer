@@ -5,39 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cf06fda0-f34b-45f1-8347-f3fdc7b48134" name="Changes" comment="update latest training">
-      <change afterPath="$PROJECT_DIR$/pipeline/precompute_automl.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/DEPLOY.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UPDATE_NOTES.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/acts_transfer/automl_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/automl_runner.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/acts_transfer/config.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/config.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/acts_transfer/diagnostics.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/diagnostics.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/acts_transfer/evaluation.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/evaluation.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/acts_transfer/methods.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/methods.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/acts_transfer/modelchoice.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/modelchoice.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/acts_transfer/sweep.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/sweep.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dashboard/llm.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/llm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dashboard/tab_advisory.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_advisory.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dashboard/tab_map.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_map.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dashboard/tab_overview.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_overview.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dashboard/tab_transfer.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_transfer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_granary.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_granary.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_pairs.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_pairs.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_pooled.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_pooled.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_suitability.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_suitability.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/phenology_greenup.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/phenology_greenup.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/transfer_assessment_validation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/transfer_assessment_validation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/transfer_decade_features.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/transfer_decade_features.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/transfer_stage_dataset.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/transfer_stage_dataset.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/transfer_yield_dataset.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/transfer_yield_dataset.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pipeline/build_stage_features.py" beforeDir="false" afterPath="$PROJECT_DIR$/pipeline/build_stage_features.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pipeline/eda_clean.py" beforeDir="false" afterPath="$PROJECT_DIR$/pipeline/eda_clean.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements-pipeline.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_methodology_v2.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_methodology_v2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_transfer_gating.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_transfer_gating.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_ui_gating.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_ui_gating.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -386,7 +355,7 @@
       <workItem from="1795316493703" duration="23000" />
       <workItem from="1795566829820" duration="22562000" />
       <workItem from="1795671964054" duration="4785000" />
-      <workItem from="1795826146861" duration="6098000" />
+      <workItem from="1795826146861" duration="8003000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -548,7 +517,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795535777043</updated>
     </task>
-    <option name="localTasksCounter" value="21" />
+    <task id="LOCAL-00021" summary="update latest training">
+      <option name="closed" value="true" />
+      <created>1795886111034</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1795886111034</updated>
+    </task>
+    <option name="localTasksCounter" value="22" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

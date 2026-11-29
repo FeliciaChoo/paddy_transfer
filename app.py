@@ -63,7 +63,7 @@ def apply_botanical_theme():
             flex-direction: column !important;
         }
 
-        /* Restored previous sage-tinted KPI card design (#E7ECE0) with uniform height */
+        /* Sage-tinted KPI card design (#E7ECE0) with uniform height */
         div[data-testid="stMetric"] {
             background-color: #E7ECE0 !important;
             border: 1px solid #C8D4BC !important;
@@ -108,28 +108,36 @@ def apply_botanical_theme():
             color: #6B7A70 !important;
         }
 
-        /* Bottom workspace cards: fixed equal height so left and right frames match identically */
+        /* Bottom workspace cards: equal-height flex cards that never clip or overlap buttons */
         .pace-card {
             background: #FFFFFF;
             border: 1px solid #C8D4BC;
             border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 12px;
-            min-height: 195px;
-            height: 195px;
+            padding: 20px 22px;
+            margin-bottom: 14px;
+            min-height: 250px;
+            height: 100%;
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             box-shadow: 0 2px 10px rgba(11, 33, 23, 0.04);
         }
+        .pace-card h4 {
+            margin: 0 0 10px 0 !important;
+            line-height: 1.3 !important;
+        }
         .pace-card p {
-            margin: 0 0 10px 0;
-            line-height: 1.45;
+            margin: 0 0 12px 0 !important;
+            line-height: 1.45 !important;
         }
         .pace-card ul {
-            margin: 0;
-            padding-left: 1.2rem;
+            margin: auto 0 0 0 !important;
+            padding-left: 1.2rem !important;
+        }
+        .pace-card li {
+            margin-bottom: 4px !important;
+            line-height: 1.4 !important;
         }
         </style>
         """,
