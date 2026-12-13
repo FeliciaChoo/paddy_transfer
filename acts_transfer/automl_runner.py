@@ -37,6 +37,8 @@ def code_token() -> str:
     for p in sorted(Path(__file__).resolve().parent.glob("*.py")):
         h.update(p.name.encode())
         h.update(p.read_bytes().replace(b"\r\n", b"\n"))                 # the same token on Windows and Linux
+    from .config import Config
+    h.update(f"w_min={Config().trust_weight_floor:.4f}".encode())          # a new optical weight floor (a data file, not code) must also invalidate the cache
     return h.hexdigest()[:16]
 
 

@@ -1,14 +1,14 @@
 {
-  "dataset_mtime": 1795565670.6963768,
+  "dataset_mtime": 1795565670.0,
   "summary": [
     {
       "Granary": "IADA Rompin",
       "Verdict": "PASS",
-      "Delta_NT (kg/ha)": -376.5,
-      "Feature Regime": "Meteo Anomalies (Z-Score)",
-      "Winning Pool": "Top-1 Donor (IADA Pulau Pinang)",
+      "Delta_NT (kg/ha)": -262.1,
+      "Feature Regime": "Meteo + Optical Fusion",
+      "Winning Pool": "IADA Pulau Pinang + 7 compatible",
       "Winning Model": "Delta Two-Stage TrAdaBoost.R2 (\u0394Y)",
-      "Fwd RMSE (kg/ha)": 582.7
+      "Fwd RMSE (kg/ha)": 846.9
     },
     {
       "Granary": "IADA Kerian",
@@ -29,15 +29,6 @@
       "Fwd RMSE (kg/ha)": 582.5
     },
     {
-      "Granary": "MADA",
-      "Verdict": "PASS",
-      "Delta_NT (kg/ha)": -87.0,
-      "Feature Regime": "Meteo Anomalies (Z-Score)",
-      "Winning Pool": "IADA Barat Laut Selangor + 7 compatible",
-      "Winning Model": "Delta Two-Stage TrAdaBoost.R2 (\u0394Y)",
-      "Fwd RMSE (kg/ha)": 219.5
-    },
-    {
       "Granary": "KADA",
       "Verdict": "PASS",
       "Delta_NT (kg/ha)": -84.6,
@@ -47,13 +38,22 @@
       "Fwd RMSE (kg/ha)": 343.4
     },
     {
+      "Granary": "MADA",
+      "Verdict": "PASS",
+      "Delta_NT (kg/ha)": -40.1,
+      "Feature Regime": "Meteo + Optical Fusion",
+      "Winning Pool": "Top-2 Donors (IADA Barat Laut Selangor + IADA Pulau Pinang)",
+      "Winning Model": "Delta Two-Stage TrAdaBoost.R2 (\u0394Y)",
+      "Fwd RMSE (kg/ha)": 266.4
+    },
+    {
       "Granary": "IADA Pulau Pinang",
       "Verdict": "PASS",
-      "Delta_NT (kg/ha)": -64.3,
-      "Feature Regime": "Meteo Anomalies (Z-Score)",
+      "Delta_NT (kg/ha)": -38.7,
+      "Feature Regime": "Meteo + Optical Fusion",
       "Winning Pool": "IADA Rompin + 7 compatible",
-      "Winning Model": "Granary-Intercept Ridge (hierarchical)",
-      "Fwd RMSE (kg/ha)": 288.1
+      "Winning Model": "KMM + Weighted Ridge",
+      "Fwd RMSE (kg/ha)": 384.4
     },
     {
       "Granary": "IADA Barat Laut Selangor",

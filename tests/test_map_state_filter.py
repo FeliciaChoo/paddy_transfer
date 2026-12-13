@@ -1,4 +1,5 @@
-"""The map follows the selected granary: its state is chosen automatically (also from 'All States' and when the page first opens) and the map zooms to it."""
+"""The map page keeps the State box and the selected granary in step: the page opens on the selected granary's state; choosing a state moves the selection to the first granary of that
+state (unless the selected granary is already in it); 'All States' moves nothing; a newly selected granary narrows the map to its state; and the map zooms to the chosen state."""
 import os
 import sys
 from pathlib import Path
@@ -39,26 +40,56 @@ def _select(at, granary):
     return at.run()
 
 
+def _map_page():
+    """the KPKM map page, opened on its default granary (IADA Barat Laut Selangor, state Selangor)"""
+    at = _app()
+    at.session_state["nav_mode"] = "KPKM Programme Manager"
+    at.session_state["kpkm_page_idx"] = 0
+    return at.run()
+
+
+def _state_box(at):
+    return next(b for b in at.selectbox if b.label == "State")
+
+
+def _first_granary_of(state):
+    """the first granary of a state in the order the map table lists them (the data order)"""
+    d = pd.read_csv(ROOT / "data" / "transfer_stage_dataset.csv")
+    d = d[d.Year == d.Year.max()]
+    return next(g for g in d.District if tab_map.GRANARY_META[g]["state"] == state)
+
+
 @needs_data
-def test_the_map_opens_on_the_state_of_the_selected_granary_and_follows_a_change_of_granary():
-    at = _app().run()
-    assert not at.exception
-    first = at.session_state["granary"]
-    assert at.session_state["map_state_filter"] == tab_map.GRANARY_META[first]["state"] != "All States"      # opened on that granary's state, not on All States
-    for g, state in (("KADA", "Kelantan"), ("MADA", "Kedah & Perlis"), ("IADA Rompin", "Pahang"), ("IADA Kerian", "Perak")):
-        _select(at, g)
+def test_choosing_a_state_moves_the_selection_to_the_first_granary_of_that_state():
+    at = _map_page()
+    assert not at.exception and _state_box(at).value == "Selangor" and at.session_state["granary"] == "IADA Barat Laut Selangor"    # opened on the selected granary's state
+    for state in ("Perak", "Kelantan", "Pahang", "Kedah & Perlis", "Terengganu"):
+        _state_box(at).select(state).run()
         assert not at.exception
-        assert at.session_state["map_state_filter"] == state == tab_map.GRANARY_META[g]["state"], g      # the app's table and the map's table agree
+        g = at.session_state["granary"]
+        assert tab_map.GRANARY_META[g]["state"] == state == _state_box(at).value, state                # the granary now belongs to the chosen state ...
+        assert g == _first_granary_of(state), state                                                      # ... and it is the first one the map table lists for it
 
 
 @needs_data
-def test_a_user_who_widens_the_map_is_not_pulled_back_until_the_granary_changes():
-    at = _app().run()
-    at.session_state["map_state_filter"] = "All States"                                        # 'Show all mapped fields' / the State box
+def test_a_state_that_already_holds_the_selected_granary_leaves_the_selection_alone():
+    at = _map_page()
+    _select(at, "KADA")                                                                                  # Kelantan also holds IADA Kemasin Semerak, which is listed first
+    assert _state_box(at).value == "Kelantan" and at.session_state["granary"] == "KADA"
+    _state_box(at).select("Kelantan").run()
+    assert not at.exception and at.session_state["granary"] == "KADA"                                    # not reset to the state's first granary
+
+
+@needs_data
+def test_widening_to_all_states_keeps_the_granary_and_is_not_undone_until_the_granary_changes():
+    at = _map_page()
+    keep = at.session_state["granary"]
+    _state_box(at).select("All States").run()                                                            # the State box (or 'Show all mapped fields')
+    assert not at.exception and _state_box(at).value == "All States" and at.session_state["granary"] == keep    # state -> granary moves nothing for 'All States'
     at.run()
-    assert at.session_state["map_state_filter"] == "All States"                                # same granary: left alone
-    _select(at, "KADA")
-    assert at.session_state["map_state_filter"] == "Kelantan"                                  # a new granary: the relevant state again
+    assert _state_box(at).value == "All States" and at.session_state["granary"] == keep                  # same granary: the page leaves the wide view alone
+    _select(at, "KADA")                                                                                  # a new granary: the map narrows to its state again
+    assert _state_box(at).value == "Kelantan"
 
 
 @needs_data

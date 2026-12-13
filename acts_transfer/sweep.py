@@ -39,15 +39,16 @@ def stage_features(Y):
     return f + [c for c in ("Soil_pH", "Optical_Valid_Fraction") if c in Y.columns]
 
 
-def build_bundle(Y, source_names, target, feats):
+def build_bundle(Y, source_names, target, feats, floor: float = None):
     """a harmonised bundle for one source -> target pair, without the interactive assessment: yield in t/ha, one row per granary-year, features that are
     missing in more than 40% of either domain or constant are left out (everything else is imputed and scaled inside each fold)"""
+    floor = Config().trust_weight_floor if floor is None else float(floor)           # optical-quality weight floor w_min (None: the chosen one)
     S = Y[Y.District.isin(source_names)].sort_values(["District", "Year"])
     T = Y[Y.District == target].sort_values("Year")
     keep = [f for f in feats if S[f].isna().mean() <= MAX_MISSING and T[f].isna().mean() <= MAX_MISSING and S[f].nunique() > 1 and T[f].nunique() > 1]
 
     def tab(df):
-        w = np.maximum(0.2, df.Optical_Valid_Fraction.fillna(0.2).values) if "Optical_Valid_Fraction" in df else np.ones(len(df))
+        w = np.maximum(floor, df.Optical_Valid_Fraction.fillna(floor).values) if "Optical_Valid_Fraction" in df else np.ones(len(df))
         o = pd.DataFrame({"group": df.Year.values, "unit": df.District.values, "y": df.Yield_kg_ha.values / KG})
         for f in keep:
             o[f] = df[f].values
@@ -77,9 +78,53 @@ def _wilcoxon(d):
     return float(two), float(less)
 
 
-def run_sweep(Y, F, source="MADA", cfg: Config = None, methods=None, progress=None):
-    """-> dict(pairs=DataFrame, pooled=DataFrame, granary=DataFrame, suitability=DataFrame, meta=dict). Y: granary-year table, F: ten-day table (for the domain screen)"""
+def evaluate_one(Y, F, source_names, label, tgt, feats, cfg, methods):
+    """one source set -> one target: -> (pairs rows, granary rows). `source_names` is a list (one donor or a pool); `label` names it in the output"""
     from .screening import screen_granaries
+    b, used = build_bundle(Y, list(source_names), tgt, feats, floor=cfg.trust_weight_floor)
+    if not used:
+        return [], []
+    sr = {}
+    if len(source_names) == 1:                                   # the domain screen is defined for one source-target pair
+        screen = screen_granaries(F, tgt, cfg)
+        sr = screen[screen.granary == source_names[0]]
+        sr = sr.iloc[0].to_dict() if len(sr) else {}
+    pairs, grows = [], []
+    for strat in ("loso", "forward"):
+        c = Config(**{**cfg.__dict__, "cv_strategy": strat})
+        r = evaluate(b, list(methods) + SWEEP_BASELINES, "ridge", c)
+        p = r.predictions.copy()
+        wide = p.pivot_table(index="group", columns="method", values="abs_err") * KG
+        ytrue = p.groupby("group").y_true.first() * KG
+        for m in methods:
+            if m not in wide.columns:
+                continue
+            for g, row in wide.iterrows():
+                if np.isnan(row.get(m, np.nan)):
+                    continue
+                pairs.append(dict(strategy=strat, source=label, granary=tgt, group=int(g), method=m, y_true=float(ytrue[g]), err_transfer=float(row[m]),
+                                  err_target_only=float(row.get("target_only", np.nan)), err_source_only=float(row.get("source_only", np.nan)),
+                                  err_persistence=float(row.get("persistence", np.nan)), err_season_trend=float(row.get("season_trend", np.nan)),
+                                  err_target_mean=float(row.get("target_mean", np.nan))))
+        met = r.metrics.set_index("method")
+        for m in methods:
+            if m not in met.index:
+                continue
+            rm_t, rm_p = met.RMSE.get("target_only", np.nan) * KG, met.RMSE.get("persistence", np.nan) * KG
+            base = np.nanmin([rm_t, rm_p])
+            grows.append(dict(strategy=strat, source=label, granary=tgt, method=m, n_years=int(met.loc[m, "n_test"]), RMSE_transfer=met.RMSE[m] * KG, RMSE_target_only=rm_t,
+                              RMSE_persistence=rm_p, RMSE_source_only=met.RMSE.get("source_only", np.nan) * KG,
+                              Delta_NT_vs_target_only=met.RMSE[m] * KG - rm_t, Delta_NT_gate=met.RMSE[m] * KG - base,
+                              Delta_DS=met.RMSE[m] * KG - met.RMSE.get("source_only", np.nan) * KG,
+                              AUC=sr.get("AUC_climate", np.nan), MMD2=sr.get("MMD2", np.nan), CORAL=sr.get("CORAL", np.nan), calendar_offset_days=sr.get("shift_days", np.nan),
+                              yield_CV_pct=100 * Y[Y.District == tgt].Yield_kg_ha.std() / Y[Y.District == tgt].Yield_kg_ha.mean(), n_target_years=int(Y[Y.District == tgt].Year.nunique()),
+                              mean_yield_kg_ha=float(Y[Y.District == tgt].Yield_kg_ha.mean())))
+    return pairs, grows
+
+
+def run_sweep(Y, F, source="MADA", cfg: Config = None, methods=None, progress=None):
+    """-> dict(pairs=DataFrame, pooled=DataFrame, granary=DataFrame, suitability=DataFrame, meta=dict). Y: granary-year table, F: ten-day table (for the domain screen).
+    ONE fixed donor `source` to every other granary. For a donor-agnostic design see run_donor_design() / pipeline/run_donor_agnostic_sweep.py."""
     cfg = cfg or Config()
     methods = methods or SWEEP_METHODS
     feats = stage_features(Y)
@@ -88,47 +133,79 @@ def run_sweep(Y, F, source="MADA", cfg: Config = None, methods=None, progress=No
     for i, tgt in enumerate(targets):
         if progress:
             progress(i, len(targets), tgt)
-        b, used = build_bundle(Y, [source], tgt, feats)
-        if not used:
-            continue
-        screen = screen_granaries(F, tgt, cfg)
-        sr = screen[screen.granary == source]
-        sr = sr.iloc[0].to_dict() if len(sr) else {}
-        res = {}
-        for strat in ("loso", "forward"):
-            c = Config(**{**cfg.__dict__, "cv_strategy": strat})
-            r = evaluate(b, list(methods) + SWEEP_BASELINES, "ridge", c)
-            res[strat] = r
-            p = r.predictions.copy()
-            wide = p.pivot_table(index="group", columns="method", values="abs_err") * KG
-            ytrue = p.groupby("group").y_true.first() * KG
-            for m in methods:
-                if m not in wide.columns:
-                    continue
-                for g, row in wide.iterrows():
-                    if np.isnan(row.get(m, np.nan)):
-                        continue
-                    pairs.append(dict(strategy=strat, granary=tgt, group=int(g), method=m, y_true=float(ytrue[g]), err_transfer=float(row[m]),
-                                      err_target_only=float(row.get("target_only", np.nan)), err_source_only=float(row.get("source_only", np.nan)),
-                                      err_persistence=float(row.get("persistence", np.nan))))
-            met = r.metrics.set_index("method")
-            for m in methods:
-                if m not in met.index:
-                    continue
-                rm_t, rm_p = met.RMSE.get("target_only", np.nan) * KG, met.RMSE.get("persistence", np.nan) * KG
-                base = np.nanmin([rm_t, rm_p])
-                grows.append(dict(strategy=strat, granary=tgt, method=m, n_years=int(met.loc[m, "n_test"]), RMSE_transfer=met.RMSE[m] * KG, RMSE_target_only=rm_t,
-                                  RMSE_persistence=rm_p, RMSE_source_only=met.RMSE.get("source_only", np.nan) * KG,
-                                  Delta_NT_vs_target_only=met.RMSE[m] * KG - rm_t, Delta_NT_gate=met.RMSE[m] * KG - base,
-                                  Delta_DS=met.RMSE[m] * KG - met.RMSE.get("source_only", np.nan) * KG,
-                                  AUC=sr.get("AUC_climate", np.nan), MMD2=sr.get("MMD2", np.nan), CORAL=sr.get("CORAL", np.nan), calendar_offset_days=sr.get("shift_days", np.nan),
-                                  yield_CV_pct=100 * Y[Y.District == tgt].Yield_kg_ha.std() / Y[Y.District == tgt].Yield_kg_ha.mean(), n_target_years=int(Y[Y.District == tgt].Year.nunique()),
-                                  mean_yield_kg_ha=float(Y[Y.District == tgt].Yield_kg_ha.mean())))
+        p, g = evaluate_one(Y, F, [source], source, tgt, feats, cfg, methods)
+        pairs += p
+        grows += g
     pairs, gran = pd.DataFrame(pairs), pd.DataFrame(grows)
     pooled = pool_pairs(pairs, cfg)
     suit = suitability(gran)
-    meta = dict(source=source, targets=targets, n_targets=len(targets), features=feats, bootstrap_n=cfg.bootstrap_n, note="MADA cannot be its own target: the sweep has one fewer target than granaries.")
+    meta = dict(source=source, targets=targets, n_targets=len(targets), features=feats, bootstrap_n=cfg.bootstrap_n, note="The donor cannot be its own target: the sweep has one fewer target than granaries.")
     return dict(pairs=pairs, pooled=pooled, granary=gran, suitability=suit, meta=meta)
+
+
+def donor_jobs(Y, design, sources=None):
+    """the (label, source list, target) jobs of a donor-agnostic design.
+    'logo'  : leave-one-granary-out. Each granary is a target once; ALL other granaries are pooled as the source. No donor is chosen.
+    'pairs' : every ordered donor -> target pair (g != h). The donor is a factor, so the result can be reported per donor and averaged over donors."""
+    gs = sorted(Y.District.unique())
+    if design == "logo":
+        return [("pool of all other granaries", [g for g in gs if g != t], t) for t in gs]
+    return [(s, [s], t) for s in (sources or gs) for t in gs if t != s]
+
+
+def run_donor_design(Y, F, design, cfg: Config = None, methods=None, sources=None, pairs_path=None, granary_path=None, budget=None, progress=None):
+    """Donor-agnostic benchmark ('logo' or 'pairs', see donor_jobs). Same protocol, methods, features, floor and folds as run_sweep (both use evaluate_one).
+    It RESUMES: with `pairs_path` / `granary_path` every finished source->target job is checkpointed to those csv files and skipped on the next call, and `budget` (seconds)
+    stops it cleanly, so a long design can be run in several short calls. -> dict(pairs, granary, n_done, n_pending)"""
+    import os
+    import time
+    cfg = cfg or Config()
+    methods = methods or SWEEP_METHODS
+    feats = stage_features(Y)
+    ex = lambda p: p is not None and os.path.exists(p)
+    P = pd.read_csv(pairs_path) if ex(pairs_path) else pd.DataFrame()
+    G = pd.read_csv(granary_path) if ex(granary_path) else pd.DataFrame()
+    done = set(zip(P.source, P.granary)) if len(P) else set()
+    jobs = [j for j in donor_jobs(Y, design, sources) if (j[0], j[2]) not in done]
+    t0, n_run = time.time(), 0
+    for i, (label, srcs, tgt) in enumerate(jobs):
+        if budget is not None and time.time() - t0 > budget:
+            break
+        if progress:
+            progress(i, len(jobs), f"{label} -> {tgt}")
+        p, g = evaluate_one(Y, F, srcs, label, tgt, feats, cfg, methods)
+        P, G = pd.concat([P, pd.DataFrame(p)], ignore_index=True), pd.concat([G, pd.DataFrame(g)], ignore_index=True)
+        n_run += 1
+        if pairs_path:
+            P.to_csv(pairs_path, index=False)
+        if granary_path:
+            G.to_csv(granary_path, index=False)
+    return dict(pairs=P, granary=G, n_done=len(set(zip(P.source, P.granary))) if len(P) else 0, n_pending=len(jobs) - n_run)
+
+
+def average_over_donors(P: pd.DataFrame):
+    """one row per target-season-method: the transfer and source-only errors are averaged over the donors, the target-only and persistence errors do not depend on the donor.
+    Without this, the 8 donors of one target-season would be counted as 8 independent observations in the pooled test."""
+    agg = dict(y_true=("y_true", "first"), err_transfer=("err_transfer", "mean"), err_target_only=("err_target_only", "first"),
+               err_source_only=("err_source_only", "mean"), err_persistence=("err_persistence", "first"), n_donors=("source", "nunique"))
+    for c in ("err_season_trend", "err_target_mean"):                          # donor-independent baselines, like Target-Only and Persistence
+        if c in P.columns:
+            agg[c] = (c, "first")
+    return P.groupby(["strategy", "granary", "group", "method"], as_index=False).agg(**agg)
+
+
+def by_donor_table(P: pd.DataFrame):
+    """per donor: mean paired difference against Target-Only and against Persistence (kg/ha, negative = transfer better), and the MAE"""
+    d = P.assign(d_target=P.err_transfer - P.err_target_only, d_persist=P.err_transfer - P.err_persistence)
+    return d.groupby(["strategy", "method", "source"], as_index=False).agg(n=("d_target", "size"), mean_vs_target_only=("d_target", "mean"),
+                                                                           mean_vs_persistence=("d_persist", "mean"), MAE=("err_transfer", "mean"))
+
+
+def combine_donor_design(P: pd.DataFrame, design: str, cfg: Config = None):
+    """-> dict(pooled, averaged, by_donor, n_jobs). 'logo': the pairs are used as they are. 'pairs': averaged over donors first (see average_over_donors)."""
+    cfg = cfg or Config()
+    A = average_over_donors(P) if design == "pairs" else P.copy()
+    return dict(pooled=pool_pairs(A, cfg), averaged=A, by_donor=by_donor_table(P) if design == "pairs" else None, n_jobs=len(set(zip(P.source, P.granary))))
 
 
 def pool_pairs(pairs: pd.DataFrame, cfg: Config = None):
@@ -136,7 +213,10 @@ def pool_pairs(pairs: pd.DataFrame, cfg: Config = None):
     cfg = cfg or Config()
     rows = []
     for (strat, m), d in pairs.groupby(["strategy", "method"]):
-        for tag, col in (("Delta_NT", "err_target_only"), ("Delta_DS", "err_source_only"), ("vs persistence", "err_persistence")):
+        for tag, col in (("Delta_NT", "err_target_only"), ("Delta_DS", "err_source_only"), ("vs persistence", "err_persistence"),
+                         ("vs season trend", "err_season_trend"), ("vs target mean", "err_target_mean")):
+            if col not in d.columns:                                           # result files written before these two baselines were saved
+                continue
             dd = (d.err_transfer - d[col]).dropna()
             if len(dd) < 6:
                 continue

@@ -1,7 +1,7 @@
 """Step 3 · Feature Engineering & Cross-Region Causal Transfer Model Training.
 
 Aligns crop stages relative to green-up (HST), excludes climate-incompatible donors
-(Domain AUC >= 0.90), applies optical quality weights w_t = max(0.2, Optical_Valid_Fraction_t),
+(Domain AUC >= 0.90), applies optical quality weights w_t = max(w_min, Optical_Valid_Fraction_t) (w_min = Config.trust_weight_floor),
 and fits Transfer-Weighted Causal Forest / X-Learner & Detrended Residual Transfer estimators.
 """
 from __future__ import annotations
@@ -15,8 +15,11 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import RobustScaler
 
 
-def compute_optical_quality_weights(df: pd.DataFrame, floor: float = 0.2) -> np.ndarray:
-    """Compute sample weights w_t = max(0.2, Optical_Valid_Fraction_t)."""
+def compute_optical_quality_weights(df: pd.DataFrame, floor: float | None = None) -> np.ndarray:
+    """Compute sample weights w_t = max(floor, Optical_Valid_Fraction_t); floor defaults to Config().trust_weight_floor."""
+    if floor is None:
+        from .config import Config
+        floor = Config().trust_weight_floor
     if "Optical_Valid_Fraction" in df.columns:
         frac = pd.to_numeric(df["Optical_Valid_Fraction"], errors="coerce").fillna(0.5).to_numpy(dtype=float)
     elif "Optical_observed_pct" in df.columns:

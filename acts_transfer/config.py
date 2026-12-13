@@ -10,10 +10,24 @@ Basis of the defaults (all configurable):
   r2_min_test_n 10              R2 from fewer held-out points is not reported (it is dominated by one point).
   valid_ranges                  physical plausibility, not statistical: values outside are treated as invalid, never silently kept.
 """
+import json
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Optional
 
 import pandas as pd
+
+CHOSEN_WEIGHT_FLOOR_PATH = Path(__file__).resolve().parent.parent / "data" / "chosen_weight_floor.json"
+
+
+def _load_chosen_weight_floor(default: float = 0.20) -> float:
+    """The optical-quality weight floor w_min chosen by pipeline/evaluate_weight_floor.py (data/chosen_weight_floor.json), else `default`.
+    w = max(w_min, Optical_Valid_Fraction) is a PRIOR data-reliability weight applied before training; it is unrelated to the boosting-iteration weights."""
+    try:
+        v = float(json.loads(CHOSEN_WEIGHT_FLOOR_PATH.read_text(encoding="utf-8"))["selected_w_min"])
+        return v if 0.0 < v <= 1.0 else default
+    except Exception:
+        return default
 
 
 def _ranges():
@@ -67,6 +81,7 @@ class Config:
     nt_gate: str = "delta_nt"                   # E2: 'delta_nt' = deploy when Delta_NT < 0; 'delta_nt+stats' = ALSO require the bootstrap/LOYO criteria (stricter)
     deployable: tuple = None                    # E2: the transfer methods that may be APPROVED (V8: only the Detrended Residual Transfer hybrid). None = every method. The others are benchmarks
     min_test_seasons: int = 3                   # E2: a transfer method needs at least this many held-out seasons common to it and all local/trend baselines to be approved
+    trust_weight_floor: float = field(default_factory=_load_chosen_weight_floor)   # optical-quality sample-weight floor w_min: w = max(w_min, Optical_Valid_Fraction). 1.0 = unweighted
     boost_rounds: int = 30                      # C4: boosting rounds for Two-Stage / S-TrAdaBoost.R2
     two_stage_rounds: int = 5                   # boosting rounds for the Two-Stage and Delta Two-Stage TrAdaBoost.R2 (optimisation_config: n_estimators = 5); S-TrAdaBoost keeps boost_rounds
     kmm_max_source: int = 600

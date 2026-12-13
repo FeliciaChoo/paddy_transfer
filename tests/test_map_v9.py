@@ -1,5 +1,5 @@
-"""PACE V9 Leaflet map: the granary GeoJSON, the colour classes and the data table behind the map. Run: python -m pytest tests/test_map_v9.py -q"""
-import json
+"""The dashboard map: the granary metadata, the tooltip, the colour classes, the screening conditions, the map page and the data table behind it (current tab_map API).
+Run: python -m pytest tests/test_map_v9.py -q"""
 import sys
 from pathlib import Path
 
@@ -13,90 +13,107 @@ pytest.importorskip("streamlit")
 from dashboard import tab_map            # noqa: E402
 
 DATA = ROOT / "data"
-needs_data = pytest.mark.skipif(not (DATA / "transfer_yield_dataset.csv").exists(), reason="needs data/transfer_yield_dataset.csv")
+STAGE = DATA / "transfer_stage_dataset.csv"
+needs_data = pytest.mark.skipif(not STAGE.exists(), reason="needs data/transfer_stage_dataset.csv")
+EAST = {"KADA": "Kelantan", "KETARA": "Terengganu", "IADA Kemasin Semerak": "Kelantan", "IADA Rompin": "Pahang"}
+WEST = {"MADA": "Kedah & Perlis", "IADA Pulau Pinang": "Pulau Pinang", "IADA Kerian": "Perak", "IADA Seberang Perak": "Perak", "IADA Barat Laut Selangor": "Selangor"}
 
 
-class _D:
-    DATA_DIR = DATA
-    districts = pd.read_csv(DATA / "districts.csv") if (DATA / "districts.csv").exists() else None
-
-
-@needs_data
-def test_every_granary_has_a_marker_position_a_state_and_two_planting_windows():
-    p = tab_map.granary_points(_D)
-    assert set(p.District) == set(pd.read_csv(DATA / "transfer_yield_dataset.csv").District)             # spelled as in the data (KETARA, not IADA KETARA)
-    assert p.Latitude.between(1, 7).all() and p.Longitude.between(99, 105).all()                          # Peninsular Malaysia
-    assert (p[["State", "Season_1_Window", "Season_2_Window"]] != "not recorded").all().all()
-
-
-@needs_data
-def test_a_click_is_matched_to_the_nearest_marker_within_tolerance_and_ignored_elsewhere():
-    p = tab_map.granary_points(_D)
-    r = p[p.District == "IADA Barat Laut Selangor"].iloc[0]
-    assert tab_map.nearest_granary(p, r.Latitude + 0.01, r.Longitude - 0.01) == "IADA Barat Laut Selangor"
-    assert tab_map.nearest_granary(p, 0.0, 110.0) is None
-
-
-def test_the_tooltip_carries_the_v10_fields_and_escapes_text():
-    row = {"District": "A<b>", "State": "Kedah & Perlis", "Year": 2024, "Yield_t_ha": 4.2, "Yield_kg_ha": 4200.0, "Optical_Valid_Fraction": 0.5,
-           "Season_1_Window": "Mar – Jul", "Season_2_Window": "Sep – Jan"}
-    h = tab_map.tooltip_html(row)
-    assert "4.20 t/ha (4,200 kg/ha)" in h and "50.0%" in h and "Season 1:</b> Mar – Jul" in h and "Season 2:</b> Sep – Jan" in h and "Kedah &amp; Perlis" in h and "A&lt;b&gt;" in h
-    row["Yield_t_ha"] = float("nan")
-    assert "No reference" in tab_map.tooltip_html(row)
+def _row(name, **kw):
+    meta = tab_map.GRANARY_META[name]
+    r = {"District": name, "State": meta["state"], "Condition": "Routine monitoring", "Yield_t_ha": 4.2, "Yield_kg_ha": 4200.0, "Optical_Valid_Fraction": 0.5,
+         "Last_NDVI": 0.62, "Season_1_Window": meta["s1"], "Season_2_Window": meta["s2"]}
+    r.update(kw)
+    return r
 
 
 @needs_data
-def test_marker_positions_come_from_the_metadata_file_and_fall_back_to_the_data_centre():
-    p = tab_map.granary_points(_D).set_index("District")
-    assert (p.loc["IADA Barat Laut Selangor", "Latitude"], p.loc["IADA Barat Laut Selangor", "Longitude"]) == (3.55, 101.10)        # the specified position, not the pixel centre
-    assert p.loc["KETARA", "State"] == "Terengganu" and "3 staggered phases" in p.loc["MADA", "Season_2_Window"] and "4 irrigation blocks" in p.loc["IADA Barat Laut Selangor", "Season_1_Window"]
+def test_every_granary_in_the_data_has_a_marker_position_a_state_and_two_planting_windows():
+    names = set(pd.read_csv(STAGE).District)
+    assert len(names) == 9 and names <= set(tab_map.GRANARY_META)                                   # spelled as in the data (KETARA, not IADA KETARA)
+    for g in names:
+        m = tab_map.GRANARY_META[g]
+        assert 1 <= m["coords"][0] <= 7 and 99 <= m["coords"][1] <= 105, g                           # Peninsular Malaysia
+        assert m["state"] not in ("", "Malaysia") and m["s1"] and m["s2"], g
 
 
-def test_the_granary_is_read_from_the_clicked_tooltip_text():
-    names = ["MADA", "IADA Kerian", "IADA Barat Laut Selangor", "KADA"]
-    assert tab_map.district_from_tooltip("IADA Barat Laut Selangor (Selangor)\n2024 Yield: 4.19 t/ha", names) == "IADA Barat Laut Selangor"
-    assert tab_map.district_from_tooltip("  KADA   (Kelantan) 2024 Yield", names) == "KADA"
-    assert tab_map.district_from_tooltip("something else", names) is None and tab_map.district_from_tooltip(None, names) is None
+def test_the_east_coast_and_west_coast_granaries_sit_where_chapter_3_puts_them():
+    for g, state in {**EAST, **WEST}.items():
+        assert tab_map.GRANARY_META[g]["state"] == state, g
+    assert all(tab_map.GRANARY_META[g]["coords"][1] > 102 for g in EAST)                              # the Northeast Monsoon side
+    assert all(tab_map.GRANARY_META[g]["coords"][1] < 102 for g in WEST)
 
 
-@needs_data
-def test_the_leaflet_map_has_one_marker_per_granary_one_visible_base_layer_and_sticky_tooltips():
-    import folium
-    pts = tab_map.granary_points(_D)
-    rows = pts.assign(Year=2024, Yield_kg_ha=4200.0, Yield_t_ha=4.2, Optical_Valid_Fraction=0.5)
-    m = tab_map.build_folium_map(rows, "MADA", "Yield", tab_map.FIXED_YIELD_EDGES, 1.87, 4.81, 2024)
-    kids = list(m._children.values())
-    tiles = [k for k in kids if isinstance(k, folium.TileLayer)]
-    assert [t.layer_name for t in tiles] == ["Clean Light Map (Default)", "OpenStreetMap Street View", "Satellite Imagery (Esri)"]
-    assert [t.show for t in tiles] == [True, False, False]                                           # otherwise the satellite layer would cover the default map
-    markers = [k for k in kids if isinstance(k, folium.CircleMarker)]
-    assert len(markers) == len(pts) + 1                                                              # one per granary, plus the ring round the selected one
-    tips = [t for k in markers for t in k._children.values() if isinstance(t, folium.Tooltip)]
-    assert len(tips) == len(pts) and all(t.options.get("sticky") for t in tips)
-    assert any(isinstance(k, folium.LayerControl) for k in kids)
+def test_marker_positions_are_the_specified_ones_and_the_ketara_alias_agrees():
+    assert tab_map.GRANARY_META["IADA Barat Laut Selangor"]["coords"] == [3.55, 101.10]               # the specified position, not a pixel centre
+    assert tab_map.GRANARY_META["KETARA"] == tab_map.GRANARY_META["IADA KETARA"]
+    assert "Blocks" in tab_map.GRANARY_META["IADA Barat Laut Selangor"]["s1"]
 
 
-def test_the_fixed_v10_legend_is_five_equal_bands_from_1_87_to_4_81():
+def test_the_tooltip_carries_its_fields_and_escapes_text():
+    h = tab_map._build_tooltip(_row("MADA", District="A<b>", State="Kedah & Perlis", Season_1_Window="Mar – Jul", Season_2_Window="Sep – Jan"), 2024)
+    for part in ("4.20 t/ha (4,200 kg/ha)", "50.0%", "0.62", "Annual Yield (2024)", "S1 Mar – Jul", "S2 Sep – Jan", "Routine monitoring", "Kedah &amp; Perlis", "A&lt;b&gt;"):
+        assert part in h, part
+    assert "A<b>" not in h
+    assert "No reference" in tab_map._build_tooltip(_row("MADA", Yield_t_ha=float("nan")), 2024)
+    assert "N/A" in tab_map._build_tooltip(_row("MADA", Optical_Valid_Fraction=float("nan"), Last_NDVI=float("nan")), 2024)
+
+
+def test_a_clicked_tooltip_names_its_granary_and_the_longest_matching_name_is_the_right_one():
+    names = list(tab_map.GRANARY_META)
+    for g in names:
+        tip = tab_map._build_tooltip(_row(g), 2024)
+        assert g in tip
+        assert max((n for n in names if n in tip), key=len) == g, g          # the page matches a click by name, longest first, so KETARA / IADA KETARA are told apart
+
+
+def test_the_screening_condition_rules():
+    c = lambda **kw: tab_map._derive_condition(pd.Series(kw))
+    assert c(Optical_Valid_Fraction=0.30, Recent_status="behind") == "Limited satellite visibility"      # too little clear sky beats everything else
+    assert c(Optical_Valid_Fraction=0.90, Recent_status="behind") == "Inspect declining vegetation"
+    assert c(Optical_Valid_Fraction=0.90, Recent_status="ahead") == "Maintain field surveillance"
+    assert c(Optical_Valid_Fraction=0.90, Yield_z=-1.0) == "Inspect declining vegetation"
+    assert c(Optical_Valid_Fraction=0.90, Yield_z=1.0) == "Maintain field surveillance"
+    assert c(Optical_Valid_Fraction=0.90, Yield_z=0.0) == "Routine monitoring"
+    assert c() == "Routine monitoring" and all(k in tab_map.CONDITION_META for k in ("Routine monitoring", "Limited satellite visibility"))
+
+
+def test_the_fixed_legend_is_five_equal_bands_from_1_87_to_4_81():
     e = tab_map.FIXED_YIELD_EDGES
-    assert np.allclose(np.diff([tab_map.FIXED_RANGE[0]] + e + [tab_map.FIXED_RANGE[1]]), (4.81 - 1.87) / 5, atol=0.01)
+    assert e == [2.46, 3.04, 3.63, 4.22] and len(tab_map.YIELD_COLOURS) == len(e) + 1 == 5
+    assert np.allclose(np.diff([1.87] + e + [4.81]), (4.81 - 1.87) / 5, atol=0.01)
+
+
+def test_yield_and_ndvi_colour_classes_and_missing_is_grey():
+    y, C = tab_map._yield_colour, tab_map.YIELD_COLOURS
+    assert y(1.0) == C[0] and y(2.459) == C[0] and y(2.46) == C[1] and y(3.0) == C[1] and y(3.04) == C[2] and y(3.63) == C[3] and y(4.22) == C[4] and y(6.0) == C[4]
+    n = tab_map._ndvi_colour
+    assert (n(0.2), n(0.35), n(0.50), n(0.65)) == ("#EAB308", "#86EFAC", "#15803D", "#0E7490")
+    for bad in (float("nan"), None):
+        assert y(bad) == tab_map.NO_DATA_COLOUR and n(bad) == tab_map.NO_DATA_COLOUR
+
+
+@needs_data
+def test_the_map_page_maps_every_granary_once_for_each_reference_year():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=180)
+    at.session_state["nav_mode"] = "KPKM Programme Manager"
+    at.session_state["kpkm_page_idx"] = 0
+    at.run()
+    assert not at.exception
+    assert next(m for m in at.metric if m.label == "Mapped paddy field groups").value == "9"                      # all granaries are mapped ...
+    t = at.dataframe[0].value
+    assert "Paddy Field" in t.columns and set(t["Paddy Field"]) == {at.session_state["granary"]} and set(t.State) == {next(b for b in at.selectbox if b.label == "State").value}   # ... the register opens on the selected granary's state
+    next(b for b in at.selectbox if b.label == "State").select("All States").run()
+    assert not at.exception and len(at.dataframe[0].value) == 9 and at.dataframe[0].value["Paddy Field"].nunique() == 9
+    next(b for b in at.selectbox if b.label == "Reference Year").select(2017).run()
+    assert not at.exception and next(m for m in at.metric if m.label == "Mapped paddy field groups").value == "9" and len(at.dataframe[0].value) == 9
 
 
 @needs_data
 def test_the_reference_practice_file_has_who_what_window_and_a_source_for_every_row():
     r = pd.read_csv(DATA / "advisory_reference_practice.csv")
     assert len(r) >= 3 and list(r.columns) == ["Who", "Topic", "Window", "What", "Source"] and r.notna().all().all()
-
-
-def test_yield_classes_are_five_equal_bands_over_the_data_range_and_missing_is_grey():
-    t = pd.Series([2.37, 3.1, 4.0, 5.65])
-    edges, lo, hi = tab_map._yield_edges(t)
-    assert len(edges) == 4 and edges == sorted(edges) and lo <= 2.37 and hi >= 5.65
-    assert np.allclose(np.diff([lo] + edges + [hi]), (hi - lo) / 5)
-    cols = [tab_map._class_colour(v, edges, tab_map.YIELD_COLOURS) for v in (lo, edges[0] - 1e-9, edges[0], edges[1], edges[2], edges[3], hi)]
-    assert cols[0] == cols[1] == tab_map.YIELD_COLOURS[0] and cols[2] == tab_map.YIELD_COLOURS[1] and cols[-1] == tab_map.YIELD_COLOURS[-1]
-    for bad in ("No data", None, float("nan")):
-        assert tab_map._class_colour(bad, edges, tab_map.YIELD_COLOURS) == tab_map.NO_DATA_COLOUR
 
 
 def test_the_map_table_falls_back_to_the_yield_table_and_derives_the_optical_fraction(tmp_path):
@@ -107,6 +124,7 @@ def test_the_map_table_falls_back_to_the_yield_table_and_derives_the_optical_fra
 
 
 @needs_data
-def test_the_map_table_prefers_the_growth_stage_table():
-    d = tab_map._map_table(str(DATA / "transfer_stage_dataset.csv"), str(DATA / "transfer_yield_dataset.csv"), 0.0)
-    assert len(d) == 70 and d.Optical_Valid_Fraction.between(0, 1).all()
+def test_the_map_table_prefers_the_growth_stage_table_and_has_81_granary_years():
+    d = tab_map._map_table(str(STAGE), str(DATA / "transfer_yield_dataset.csv"), 0.0)
+    assert len(d) == 81 and d.District.nunique() == 9 and sorted(d.Year.unique()) == list(range(2017, 2026))     # 9 granaries x 9 seasons
+    assert d.Optical_Valid_Fraction.between(0, 1).all()

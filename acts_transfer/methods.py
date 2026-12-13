@@ -567,7 +567,7 @@ class DetrendedResidualTransfer(_Base):
     """Detrended Residual Transfer (Hybrid Season Trend + S-TrAdaBoost.R2).
       1. trend     a regularised local linear time trend per granary, fitted on that granary's TRAINING years only (the source granaries and the target)
       2. residual  r = y - trend, across the source and the target training years; S-TrAdaBoost.R2, weighted by the optical-quality weights
-                   w = max(0.2, Optical_Valid_Fraction), learns r from the stage satellite/climate features
+                   w = max(Config.trust_weight_floor, Optical_Valid_Fraction), learns r from the stage satellite/climate features
       3. rebuild   y_hat = trend_target(season) + r_hat
     The trend carries the secular drift (a downward drift in this target); the transferred model carries only the inter-annual stress anomaly. Needs the season of
     every row to predict: ctx['group_s'] / ctx['group_t'] when fitting and ctx['group_pred'] when predicting."""

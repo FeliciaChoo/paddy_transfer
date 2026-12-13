@@ -179,7 +179,7 @@ def evaluate(bundle: HarmonisedBundle, methods, base, cfg: Config):
     Xs_all, ys_all = S[feats].values, S.y.values
     us_all = S["unit"].astype(str).values if "unit" in S else np.array(["source"] * len(S))
     gs_all = S["group"].values
-    ws_all = S["w"].values if "w" in S else np.ones(len(S))                       # optical-quality sample weights w = max(0.2, Optical_Valid_Fraction)
+    ws_all = S["w"].values if "w" in S else np.ones(len(S))                       # optical-quality sample weights w = max(cfg.trust_weight_floor, Optical_Valid_Fraction)
     T = bundle.target.dropna(subset=["y"])
     groups = sorted(T.group.unique().tolist())
     rows, info, fails, ntr = [], [], [], []

@@ -115,7 +115,7 @@ class STrAdaBoostR2:
         self.n_estimators, self.ratio, self.random_state = n_estimators, ratio, random_state
 
     def fit(self, Xs, ys, Xt, yt, sw_s=None, sw_t=None):
-        """sw_s, sw_t: optional initial row weights (here the optical-quality weights w = max(0.2, Optical_Valid_Fraction)); a low-quality row starts with less say"""
+        """sw_s, sw_t: optional initial row weights (here the optical-quality weights w = max(Config.trust_weight_floor, Optical_Valid_Fraction); the floor w_min is chosen by pipeline/evaluate_weight_floor.py and 1.00 means uniform weights); a low-quality row starts with less say. These are only the STARTING weights: the boosting updates themselves are not floored, so a donor row that contradicts the target can still decay toward zero"""
         rng = np.random.RandomState(self.random_state)
         n_s, n_t = len(Xs), len(Xt)
         N = max(int(self.n_estimators), 2)

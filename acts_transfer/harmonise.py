@@ -155,12 +155,12 @@ def harmonise(report: AssessmentReport, source: Domain, target: Domain, spec: Ha
     if "unit" not in ht:
         ht["unit"] = target.name
     def _w(dom, df, out):
-        """optical-quality sample weight w = max(0.2, Optical_Valid_Fraction); 1.0 where the domain has no quality column"""
+        """optical-quality sample weight w = max(cfg.trust_weight_floor, Optical_Valid_Fraction); 1.0 where the domain has no quality column"""
         q = dom.quality_col
         if q and q in df:
             frac = pd.to_numeric(df.loc[out.index, q], errors="coerce")
             frac = frac / 100.0 if frac.max() > 1.5 else frac                     # a percentage or a fraction
-            return np.maximum(0.2, frac.fillna(0.2).values)
+            return np.maximum(cfg.trust_weight_floor, frac.fillna(cfg.trust_weight_floor).values)
         return np.ones(len(out))
     hs = hs[["group", "unit", "y"] + feats].copy()
     ht = ht[["group", "unit", "y"] + feats].copy()
