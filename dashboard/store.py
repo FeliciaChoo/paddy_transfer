@@ -1,7 +1,7 @@
 """Storage for the decision tracker: a real database, with no setup by default.
 
 Which database
-  default     SQLite, one file: data/acts.db  (built into Python; PyCharm can open it, see README)
+  default     SQLite, one file: data/acts.db (name kept from the earlier ACTS releases; it is the CTS decision database)
   any other   set DATABASE_URL (environment variable, or .streamlit/secrets.toml) to a SQLAlchemy URL, for example
                   postgresql+psycopg2://user:password@host:5432/dbname       (pip install psycopg2-binary)
                   mysql+pymysql://user:password@host:3306/dbname             (pip install pymysql)

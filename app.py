@@ -1,5 +1,5 @@
 """
-app.py  --  PaddyTwin AI (PACE V10). Entry point only: every page lives in dashboard/.
+app.py  --  Cross-Farm Transfer System (CTS), PACE V10. Entry point only: every page lives in dashboard/.
 
     pip install -r requirements.txt
     streamlit run app.py
@@ -8,12 +8,12 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from acts_transfer.automl_runner import run_full_automl_for_granary
-from dashboard import tab_advisory, tab_map, tab_overview, tab_transfer, tab_yield
+from dashboard import explain, portfolio, tab_advisory, tab_map, tab_overview, tab_transfer, tab_yield
 from dashboard.data import load
 from dashboard.tab_governance import ROLE_KPKM, ROLE_VAL
 from dashboard.ui import inject_gemini_sidebar_css, render_gemini_nav_item
 
-st.set_page_config(page_title="PaddyTwinAI · National Paddy Intelligence", layout="wide")
+st.set_page_config(page_title="Cross-Farm Transfer System (CTS)", layout="wide")
 
 _GRANARY_STATE_LOOKUP = {
     "MADA": "Kedah & Perlis",
@@ -89,19 +89,20 @@ def apply_botanical_theme():
             line-height: 1.2 !important;
         }
 
-        /* Primary action buttons */
+        /* Primary action buttons: light green with dark text for readability on every page */
         section[data-testid="stMain"] div.stButton > button {
-            background-color: #9FCE34;
+            background-color: #DCEFC2;
             color: #0B2117 !important;
             font-weight: 700;
-            border: none;
+            border: 1px solid #9DB387;
             border-radius: 10px;
             padding: 0.65rem 1.2rem;
             transition: 0.2s ease;
         }
         section[data-testid="stMain"] div.stButton > button:hover {
-            background-color: #769D18;
-            color: #FFFFFF !important;
+            background-color: #C9E49A;
+            border-color: #769D18;
+            color: #0B2117 !important;
         }
         section[data-testid="stMain"] div.stButton > button:disabled {
             background-color: #DCE3D3;
@@ -146,28 +147,17 @@ def apply_botanical_theme():
     inject_gemini_sidebar_css()
 
 
-def _granary_state(D, granary):
-    g_state = _GRANARY_STATE_LOOKUP.get(granary)
-    if g_state is None and hasattr(D, "districts") and "State" in D.districts.columns:
-        m = D.districts[D.districts["District"] == granary]
-        if len(m):
-            g_state = str(m.iloc[0]["State"])
-    return g_state
-
-
-def _sync_sidebar_granary_to_map(D):
+def _sync_sidebar_granary(D):
     cur = st.session_state.get("granary")
     prev = st.session_state.get("_last_synced_granary")
     if cur and cur != prev:
         for k in ["tl_bundle", "tl_assessment", "tl_eval_results", "tl_choice", "tl_all_donor_ranking", "automl_summary"]:
             st.session_state.pop(k, None)
-        g_state = _granary_state(D, cur)
-        if g_state:
-            st.session_state["map_state_filter"] = g_state
         st.session_state["_last_synced_granary"] = cur
 
 
 apply_botanical_theme()
+explain.inject_css()
 D = load()
 
 if "_pending_granary" in st.session_state:
@@ -187,9 +177,8 @@ st.session_state.setdefault("nav_mode", OVERVIEW_MODE)
 if st.session_state["nav_mode"] in ("Overview", "Overview · Summary & Model Status") or st.session_state["nav_mode"] not in VALID_MODES:
     st.session_state["nav_mode"] = OVERVIEW_MODE
 
-st.session_state.setdefault("kpkm_page_idx", 0)
+st.session_state.setdefault("kpkm_page_idx", -1)          # -1 = the All-Granary Overview (the Programme Manager starts there); 0-3 = Pages 1-4
 st.session_state.setdefault("validator_step", 1)
-st.session_state.setdefault("map_state_filter", _granary_state(D, st.session_state["granary"]) or "All States")
 st.session_state.setdefault("_last_synced_granary", st.session_state["granary"])
 st.session_state.setdefault("scroll_top", False)
 
@@ -219,7 +208,7 @@ STEP_TITLES = {
 # Sidebar Navigation
 # ----------------------------------------------------------------------
 with st.sidebar:
-    st.markdown('<div class="sb-tagline">A clearer view.<br>Better field decisions.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sb-tagline">Cross-Farm Transfer<br>System (CTS)</div>', unsafe_allow_html=True)
 
     if render_gemini_nav_item(
         OVERVIEW_MODE,
@@ -231,11 +220,12 @@ with st.sidebar:
         st.rerun()
 
     st.session_state["granary"] = st.selectbox(
-        "Selected Granary",
+        "Granary under investigation",
         D.ALL,
+        help="Pages 1 to 4 all follow this granary. You can also choose one by clicking a marker on a map or a row in the overview.",
         index=D.ALL.index(st.session_state["granary"]),
     )
-    _sync_sidebar_granary_to_map(D)
+    _sync_sidebar_granary(D)
 
     cur_mode = st.session_state["nav_mode"]
     role_idx = WORKSPACE_ROLES.index(cur_mode) if cur_mode in WORKSPACE_ROLES else None
@@ -244,6 +234,7 @@ with st.sidebar:
         WORKSPACE_ROLES,
         index=role_idx,
         placeholder="Select a role workspace...",
+        help="KPKM Programme Manager: the decision-support pages (overview, map, yield and accuracy, forecast, actions). Model Validator & Data Steward: check data and models, and sign them off.",
     )
     if chosen_role is not None and chosen_role != cur_mode:
         st.session_state["nav_mode"] = chosen_role
@@ -253,7 +244,16 @@ with st.sidebar:
     mode = st.session_state["nav_mode"]
 
     if mode == "KPKM Programme Manager":
-        st.markdown('<div class="sb-section">PAGES</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sb-section">START HERE</div>', unsafe_allow_html=True)
+        if render_gemini_nav_item(
+            "All-Granary Overview",
+            key="nav_kpkm_ov",
+            active=(st.session_state["kpkm_page_idx"] == -1),
+        ):
+            st.session_state["kpkm_page_idx"] = -1
+            st.session_state["scroll_top"] = True
+            st.rerun()
+        st.markdown('<div class="sb-section">THEN INVESTIGATE ONE GRANARY</div>', unsafe_allow_html=True)
         for idx, label in enumerate(KPKM_PAGES):
             if render_gemini_nav_item(
                 label,
@@ -263,7 +263,7 @@ with st.sidebar:
                 st.session_state["kpkm_page_idx"] = idx
                 st.session_state["scroll_top"] = True
                 st.rerun()
-        role_title, role_desc = "PROGRAMME MANAGER", "Monitor paddy fields, coordinate field teams and review programme evidence."
+        role_title, role_desc = "PROGRAMME MANAGER", "Start with the overview of all granaries, then investigate one: map, yield and forecast accuracy, what-if scenarios, and suggested actions."
 
     elif mode == "Model Validator & Data Steward":
         st.markdown('<div class="sb-section">STEPS</div>', unsafe_allow_html=True)
@@ -379,14 +379,18 @@ if mode == OVERVIEW_MODE:
 
 elif mode == "KPKM Programme Manager":
     page_idx = st.session_state["kpkm_page_idx"]
-    if page_idx == 0:
-        tab_map.render_leaflet_map(D, role="kpkm")
-    elif page_idx == 1:
-        tab_yield.render_yield_view("historical", D)
-    elif page_idx == 2:
-        tab_yield.render_yield_view("outlook", D)
+    if page_idx == -1:
+        portfolio.render_overview(D)
+    elif page_idx == 0:
+        tab_map.render_leaflet_map(D, role="kpkm")                      # draws its own granary banner
     else:
-        tab_advisory.render_decision_brief(D)
+        portfolio.render_granary_banner(D, "Reference year applies to the overview and map; this page covers all seasons" if page_idx in (1, 2) else None)
+        if page_idx == 1:
+            tab_yield.render_yield_view("historical", D)
+        elif page_idx == 2:
+            tab_yield.render_yield_view("outlook", D)
+        else:
+            tab_advisory.render_decision_brief(D)
 
 else:
     # Locked CSV ingestion & continuous retraining panel (set allow_upload=True to unlock)

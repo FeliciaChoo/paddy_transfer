@@ -1,6 +1,6 @@
 """Decision tracker: what KPKM decided about each proposed intervention, and what happened next.
 
-Every save APPENDS rows to the database (dashboard/store.py: SQLite file data/acts.db by default, or the DATABASE_URL you set); nothing is overwritten, so the file is a history. The CURRENT state of an item is
+Every save APPENDS rows to the database (dashboard/store.py: SQLite file data/acts.db by default (the CTS decision database), or the DATABASE_URL you set); nothing is overwritten, so the file is a history. The CURRENT state of an item is
 its latest row. An item is identified by  granary | rule id | data-as-of date,  so a decision belongs to the advice that was given
 for that data; when the data is refreshed and new advice appears, it starts as Pending again instead of inheriting an old decision.
 

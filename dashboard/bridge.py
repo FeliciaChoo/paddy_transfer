@@ -16,6 +16,7 @@ from . import adminmap
 from .ui import pct
 
 LEVELS = ["low", "medium", "high"]
+DATA_RULE_IDS = {"R07", "R08", "R09", "R10", "R11", "R12"}   # rules about data currency, quality and verification (not about the crop); used only to GROUP the action list
 HEAT_C = 33.0          # mean daily maximum over the last 3 decades; the literature puts 33 C as where production starts to fall (T1)
 WARM_NIGHT_Z = 1.5     # unusually warm nights (T2, T3)
 LOW_SOLAR_Z = -1.0     # unusually little sunshine (L1, L2): only matters in the reproductive / ripening stages (see the rule)
@@ -191,6 +192,8 @@ def build_case(D, g, today=None):
             signal=str(s.Signal) if pd.notna(s.Signal) else "weak",
             as_of=as_of_str,
             stale_days=age,
+            date_known=bool(pd.notna(ts)),
+            has_ndvi=bool(pd.notna(s.Last_NDVI) and pd.notna(s.Forecast_30d)),
             last_ndvi=float(s.Last_NDVI) if pd.notna(s.Last_NDVI) else 0.0,
             f30=float(s.Forecast_30d) if pd.notna(s.Forecast_30d) else 0.0,
             lo30=float(s.Lower_30d) if pd.notna(s.Lower_30d) else 0.0,
@@ -240,10 +243,11 @@ def confidence(case):
             lvl = n
         why.append(text)
 
+    age_txt = f"the newest satellite data is {case['stale_days']} days old" if case.get("date_known", True) else "the satellite observation date is not recorded"
     if case["stale_days"] > 90:
-        cap(0, f"the newest satellite data is {case['stale_days']} days old")
+        cap(0, age_txt)
     elif case["stale_days"] > 45:
-        cap(1, f"the newest satellite data is {case['stale_days']} days old")
+        cap(1, age_txt)
     sk = case["skill"].get(3)
     if sk is None:
         cap(1, "too few held-out decades to judge this granary's own forecast skill")
@@ -296,8 +300,10 @@ class _Safe(dict):
 
 def interventions(case, rules):
     """matching rules, most urgent first: [(action, owner, timing, why, rule_id, review_status)]"""
-    fill = _Safe(granary=case["granary"], stage=case.get("stage", "n/a"), as_of=case.get("as_of", "n/a"),
-                 stale_days=case.get("stale_days", "n/a"), years=", ".join(map(str, case.get("jump_years", []))),
+    fill = _Safe(granary=case["granary"], stage=case.get("stage", "n/a"),
+                 as_of=case.get("as_of", "n/a") if case.get("date_known", True) else "date not recorded",
+                 stale_days=case.get("stale_days", "n/a") if case.get("date_known", True) else "an unrecorded number of",
+                 years=", ".join(map(str, case.get("jump_years", []))),
                  partners=case.get("partners", ""), conf_reasons="; ".join(case["conf_reasons"]),
                  max_temp=f"{case['ctx']['max_temp']:.1f}" if case.get("ctx") else "n/a",
                  ph=f"{case['ctx']['ph']:.1f}" if case.get("ctx") else "n/a", longest=case.get("longest_run", "n/a"),
@@ -329,11 +335,12 @@ def evidence(D, case):
     """numbered evidence items. The AI memo may use ONLY these; the memo's numbers are checked against them."""
     ev = []
     if case["has_sat"]:
-        ev += [("E1", f"Crop status of {case['granary']} on {case['as_of']}: {case['status']}; "
+        when = f"on {case['as_of']}" if case.get("date_known", True) else "(observation date not recorded)"
+        ndvi_txt = (f"NDVI was {case['last_ndvi']:.2f}; the 30-day forecast is {case['f30']:.2f} (80% range {case['lo30']:.2f} to {case['hi30']:.2f}); trend: {case['trend']}. "
+                    if case.get("has_ndvi", True) else "No NDVI reading or NDVI forecast is on file for this granary (missing data, not a low value). ")
+        ev += [("E1", f"Crop status of {case['granary']} {when}: {case['status']}; "
                       f"{case['below']} of the last {case['checked']} decades were below the forecast range and {case['above']} above."),
-               ("E2", f"NDVI was {case['last_ndvi']:.2f}; the 30-day forecast is {case['f30']:.2f} (80% range {case['lo30']:.2f} to "
-                      f"{case['hi30']:.2f}); trend: {case['trend']}. Estimated stage in 30 days: {case['stage']} (from the planting "
-                      "calendar, not observed)."),
+               ("E2", ndvi_txt + f"Estimated stage in 30 days: {case['stage']} (from the planting calendar, not observed)."),
                ("E3", f"In {D.FINAL_TEST_YEAR}, {pct(case['below_share'])} of decades were below the 10-day forecast range "
                       "(about 10% is expected by chance).")]
     else:
@@ -387,6 +394,7 @@ def summary_text(D, case):
     g, out = case["granary"], []
     if case["has_sat"]:
         s = case["status"]
+        case = dict(case, as_of=case["as_of"] if case.get("date_known", True) else "an unrecorded date")
         if s == "behind":
             out.append(f"As of {case['as_of']}, {case['below']} of the last {case['checked']} ten-day periods in {g} were below the "
                        "greenness range expected for this stage, so the crop looks behind schedule.")
@@ -395,9 +403,12 @@ def summary_text(D, case):
                        "expected greenness range; the crop looks ahead of schedule, which needs confirming (for example earlier planting).")
         else:
             out.append(f"As of {case['as_of']}, recent greenness in {g} is inside the range expected for this stage, so the crop looks on track.")
-        out.append(f"In 30 days the crop is estimated to be at the {case['stage']} stage (estimated from the planting calendar, not observed). "
-                   f"NDVI is expected to move from {case['last_ndvi']:.2f} to {case['f30']:.2f} (80% range {case['lo30']:.2f} to "
-                   f"{case['hi30']:.2f}); the trend is {case['trend']}.")
+        if case.get("has_ndvi", True):
+            out.append(f"In 30 days the crop is estimated to be at the {case['stage']} stage (estimated from the planting calendar, not observed). "
+                       f"NDVI is expected to move from {case['last_ndvi']:.2f} to {case['f30']:.2f} (80% range {case['lo30']:.2f} to "
+                       f"{case['hi30']:.2f}); the trend is {case['trend']}.")
+        else:
+            out.append("No NDVI reading or forecast is on file for this granary, so no greenness value is shown (missing data, not a low value).")
     else:
         out.append(f"No satellite forecast exists for {g}; only yield history is available.")
     if "res_class" in case:

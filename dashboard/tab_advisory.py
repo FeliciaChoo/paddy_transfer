@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from . import bridge, report, tracker
+from . import bridge, explain, report, tracker
 from .llm import generate_manager_insight, narrate_counterfactual_cards
 from .ui import selected_granary
 
@@ -306,10 +306,106 @@ def _render_counterfactual_cards(granary: str, registry_path: str = "results/gov
             st.caption("Verify these ungrounded numbers against the table above: " + ", ".join(bad_nums))
 
 
+# which numbered evidence items (bridge.evidence) support which rule: makes every recommendation traceable
+RULE_EVIDENCE = {"R01": ["E1", "E2"], "R02": ["E1", "E2"], "R03": ["E1"], "R04": ["E2"], "R05": ["E2"], "R06": ["E2"], "R07": ["E1", "E2"], "R08": ["E5"],
+                 "R09": ["E5"], "R10": ["E1"], "R11": ["E5"], "R12": ["E7"], "R13": ["E1"], "R14": ["E10"], "R15": ["E10"], "R16": ["E10"], "R17": ["E10"],
+                 "R18": ["E10"], "R19": ["E10"], "R20": ["E9"], "R21": ["E9"]}
+
+
+def _priority_kind(label, is_data_rule):
+    if label == "Urgent":
+        return "review" if is_data_rule else "critical"
+    return "review" if label == "Soon" else "ok"
+
+
+def _source_text(codes):
+    from .knowledge import REFERENCES
+    ids = [c.strip() for c in str(codes).split(",") if c.strip()]
+    if not ids:
+        return "No external source: this rule is about the quality or age of CTS's own data."
+    return " · ".join(f"{i} ({REFERENCES[i][0]})" if i in REFERENCES else i for i in ids)
+
+
+def _action_card(D, a, evid):
+    """one rule-based action: what, who, when, why, the evidence behind it, where the rule comes from, and what still needs a human"""
+    from .knowledge import REFERENCES
+    rid, label = a[4], bridge.priority_label(a[7])
+    is_data = rid in bridge.DATA_RULE_IDS
+    with st.container(border=True):
+        st.markdown(f'{explain.badge(_priority_kind(label, is_data), label)} &nbsp; <span class="acts-chip">Rule {html.escape(rid)}</span>'
+                    f'<span class="acts-chip">{html.escape(a[5])}: not yet approved by KPKM</span>', unsafe_allow_html=True)
+        st.markdown(f"**{a[0]}**")
+        st.caption(f"**Who:** {a[1]} · **When:** {a[2]}")
+        st.markdown(f"**Why it matters:** {a[3]}")
+        ev = [f"{k}: {evid[k]}" for k in RULE_EVIDENCE.get(rid, []) if k in evid]
+        if ev:
+            with st.expander("Evidence behind this action"):
+                for e in ev:
+                    st.markdown(f"- {e}")
+        st.caption(f"**Where this rule comes from:** {_source_text(a[6])}")
+
+
+def _render_action_plan(D, g, case, eff, acts):
+    """Issue -> evidence -> why it matters -> suggested actions -> what still needs a human. Shown immediately: no button."""
+    from . import portfolio as P
+    year = P.ref_year(D)
+    row = P.assess(D, year).query("Granary == @g").iloc[0]
+    evid = dict(bridge.evidence(D, case))
+    crop = [a for a in acts if a[4] not in bridge.DATA_RULE_IDS]
+    data = [a for a in acts if a[4] in bridge.DATA_RULE_IDS]
+
+    st.markdown("### 1 · Where this granary stands")
+    k = st.columns(4)
+    k[0].markdown(f"**Status ({year})**<br>{explain.badge(P.LEVEL_KIND[row.Level], P.LEVEL_NAME[row.Level])}", unsafe_allow_html=True)
+    if not P.has(row.Crop) and not case.get("has_sat"):
+        crop_txt = "not available"
+    elif not case.get("date_known", True):
+        crop_txt = f"{P.CROP_TEXT.get(case.get('status'), case.get('status'))} (date not recorded)"
+    else:
+        crop_txt = f"{P.CROP_TEXT.get(case.get('status'), case.get('status'))} (as of {case['as_of']})"
+    k[1].markdown(f"**Satellite crop-condition check**<br>{html.escape(crop_txt)}", unsafe_allow_html=True)
+    k[2].markdown(f"**Forecast source**<br>{html.escape(row.Forecast_source)}", unsafe_allow_html=True)
+    k[3].markdown(f"**Confidence in the satellite alert**<br>{html.escape(case['confidence'].title())}", unsafe_allow_html=True)
+    if row.Reasons:
+        st.markdown("**Why this status:** " + " ".join(f"{html.escape(x[2])}" for x in row.Reasons), unsafe_allow_html=True)
+    else:
+        st.markdown(f"**Why this status:** nothing in the current evidence for {html.escape(g)} calls for extra attention in {year}.", unsafe_allow_html=True)
+    if case["has_sat"] and case["stale_days"] > 45:
+        explain.warn("The satellite crop-condition evidence is old or undated" + (f": the newest reading is dated {case['as_of']}, {case['stale_days']} days ago." if case.get("date_known", True)
+                     else ": this granary's reading has no recorded observation date.") + " Anything below that relies on crop condition describes the past, not today.")
+
+    st.markdown("### 2 · Suggested actions, and the evidence for each")
+    explain.wwsn(
+        what="Actions come from CTS's written intervention rules (R01 to R21). Each card shows the rule, who would act, by when, the evidence that triggered it, and the sources behind it.",
+        why="Every suggestion is traceable to a rule and to numbers in this app, so a manager can check it and challenge it.",
+        so_what="Priority comes from the rule itself. 'Urgent' on a data item means 'fix the data first', not 'the crop is in trouble'.",
+        next_="Read the crop and field actions first, then the data checks. Record your decision in the log below.", card=True)
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        st.markdown("#### Crop and field actions")
+        if crop:
+            for a in crop:
+                _action_card(D, a, evid)
+        else:
+            st.success("No crop or field rule is triggered by the current evidence.")
+    with c2:
+        st.markdown("#### Data and verification checks")
+        if data:
+            for a in data:
+                _action_card(D, a, evid)
+            if any(a[4] in ("R07", "R12") for a in data):
+                st.caption("Why do most granaries show these two? The satellite data ends " + str(D.AS_OF) + " and several granaries have no recorded observation date, so every granary currently triggers the data-age rule (R07) and the low-confidence rule (R12).")
+        else:
+            st.success("No data check is triggered.")
+    st.markdown("### 3 · What still needs a human")
+    explain.warn("CTS has not verified any field condition. All rules are currently marked DRAFT, meaning KPKM domain experts have not yet approved them. "
+                 "Treat every card as a prompt for a field officer to verify, never as an instruction. Record what you decide in the decision log below.")
+
+
 def render(D):
     from . import tab_governance as G
-
-    st.subheader("Programme Manager Decision Brief")
+    explain.page_header("Prescriptive Action Plan",
+                        "Turns the findings for this granary into suggested next steps: what the issue is, the evidence for it, why it matters, who could act, and what still needs verifying.")
     g = selected_granary()
     eff = G.gov.effective(g)
     has_pred = bool(eff["entry"])
@@ -322,14 +418,6 @@ def render(D):
             else "🔒 no validator-reviewed yield forecast for this granary, so the advice below uses crop condition and the local baseline only"
         )
     )
-    st.markdown(f"Selected granary: **{g}**. Change it in the sidebar or by clicking a granary on a map, then press the button.")
-
-    # Button gate: nothing renders until pressed
-    if st.button(f"Get insight for {g}", type="primary", key="get_advisory"):
-        st.session_state["advisory_for"] = g
-    if st.session_state.get("advisory_for") != g:
-        st.caption("Nothing is shown until you press the button.")
-        return
 
     case = bridge.build_case(D, g)
     rows, label, _ = G._served(eff, "Normal") if eff["published"] else (None, None, False)
@@ -337,12 +425,14 @@ def render(D):
         r0 = rows[0]
         case["pred_line"] = f"Yield outlook {r0['season']}: {r0['predicted']:,.0f} kg/ha ({r0['low']:,.0f} to {r0['high']:,.0f}) from {label} [{eff['badge']}]"
     acts = bridge.interventions(case, D.irules)
+    _render_action_plan(D, g, case, eff, acts)
 
-    if case["has_sat"] and case["stale_days"] > 45:
-        st.warning(
-            f"The satellite data ends {case['as_of']}, {case['stale_days']} days ago, so this advice describes that date and not "
-            "today. Refresh the data before acting on it."
-        )
+    st.markdown("### 4 · Decision log, written brief and Word report")
+    st.caption("Optional and on request: an AI-assisted written brief (only if an API key is set; otherwise a rule-based one), your decision log, and downloadable reports.")
+    if st.button(f"Open the decision log, brief and report for {g}", type="primary", key="get_advisory"):
+        st.session_state["advisory_for"] = g
+    if st.session_state.get("advisory_for") != g:
+        return
 
     # Pull granary irrigation schedule + stage-matched official practices
     schedule_info, schedule_df = _load_granary_schedule(D, g)
@@ -462,7 +552,8 @@ def render(D):
                 c1, c2, c3, c4, c5 = st.columns(5)
                 c1.metric("Crop status", case["status"].upper(), f"{case['below']} of {case['checked']} recent periods below range", delta_color="off")
                 c2.metric("Stage in 30 days", stage_detail, "estimated", delta_color="off")
-                c3.metric("NDVI trend", case["trend"], f"{case['last_ndvi']:.2f} to {case['f30']:.2f} in 30 days", delta_color="off")
+                c3.metric("NDVI trend", case["trend"] if case.get("has_ndvi", True) else "not available",
+                          f"{case['last_ndvi']:.2f} to {case['f30']:.2f} in 30 days" if case.get("has_ndvi", True) else "no NDVI reading on file (missing data)", delta_color="off")
                 c4.metric("Confidence", case["confidence"].upper(), help="; ".join(case["conf_reasons"]))
                 if "res_class" in case:
                     c5.metric("Resilience", case["res_class"].upper(), f"index {case['res_index']:.0f} of 100", delta_color="off")

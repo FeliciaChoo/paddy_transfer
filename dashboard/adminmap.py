@@ -115,3 +115,69 @@ def bounds_of(granary=None):
         return None
     xy = np.array([pt for poly in p.polygon for pt in poly[0]])
     return (*xy.min(0), *xy.max(0))
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# individual paddy-field parcels (geo/paddy_planmalaysia.geojson, associated to granaries by geo/granary_scheme_map.csv)
+# The ORIGINAL parcel geometries are kept exactly as stored (no simplification): the acceptance test compares the
+# rendered polygons against the stored coordinates. See geo/README.txt for the fields and provenance.
+@st.cache_data(show_spinner=False)
+def load_parcels():
+    """DataFrame with one row per paddy-field parcel: District (granary), scheme, state, area_ha, rings (the
+    polygon's rings exactly as stored in the GeoJSON, [lon, lat]), centroid. None when the geo files are missing."""
+    try:
+        paddy = json.load(open(GEO / "paddy_planmalaysia.geojson", encoding="utf-8"))
+        sm = pd.read_csv(GEO / "granary_scheme_map.csv")
+    except (OSError, ValueError):
+        return None
+    schemes = {str(r.Scheme).strip(): str(r.Granary).strip() for r in sm.itertuples()}
+    unnamed = {str(r.Granary).strip() for r in sm.itertuples() if str(r.Scheme).strip() == "unnamed"}
+    rows = []
+    for f in paddy["features"]:
+        props = f["properties"] or {}
+        nm = str(props.get("nmskim") or "").strip()
+        granary = schemes.get(nm)
+        if granary is None and nm == "" and str(props.get("negeri")) == "Pahang" and str(props.get("jelapang")) == "Dalam":
+            # the 13 unnamed Pahang parcels are shared by the granaries mapped to 'unnamed' (see geo/README.txt)
+            hits = {schemes.get("unnamed"), *unnamed} - {None}
+            granary = None if len(hits) > 1 else next(iter(hits), None)
+        if granary is None:
+            continue
+        geom = f["geometry"]
+        if geom is None:
+            continue
+        parts = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+        for i, poly in enumerate(parts):
+            rings = [list(ring) for ring in poly]                       # exact stored coordinates, unmodified
+            xs = [pt[0] for ring in rings for pt in ring]
+            ys = [pt[1] for ring in rings for pt in ring]
+            rows.append(dict(District=granary, scheme=nm or "unnamed", state=str(props.get("negeri") or ""),
+                             area_ha=float(props.get("luhek")) if props.get("luhek") is not None else np.nan,
+                             parcel_id=f"{granary}#{len(rows)}", part=i, rings=rings,
+                             Longitude=float(np.mean(xs)), Latitude=float(np.mean(ys))))
+    return pd.DataFrame(rows) if rows else None
+
+
+@st.cache_data(show_spinner=False)
+def load_granary_boundary(granary: str):
+    """The granary's boundary EXACTLY as stored in geo/malaysia_districts.geojson: list of outer rings, each a list
+    of [lon, lat] points, unmodified (no simplification, no rounding). None when the geo files are missing."""
+    try:
+        dist = json.load(open(GEO / "malaysia_districts.geojson", encoding="utf-8"))
+        mp = pd.read_csv(GEO / "granary_districts.csv")
+    except (OSError, ValueError):
+        return None
+    by_name = {f["properties"]["name"]: f for f in dist["features"]}
+    rows = mp[mp.Granary == granary]
+    if rows.empty:
+        return None
+    rings = []
+    admin = ", ".join(r.District for r in rows.itertuples())
+    for r in rows.itertuples():
+        f = by_name.get(r.District)
+        if f is None:
+            continue
+        g = f["geometry"]
+        for poly in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+            rings.append((r.District, poly[0]))                 # the OUTER ring, exactly as stored
+    return rings if rings else None, admin

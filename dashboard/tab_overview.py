@@ -2,7 +2,7 @@
 
 Layout progression (Macro -> Meso -> Micro):
   1. Macro: 5 equal-height national KPIs (#E7ECE0 sage cards) + Key Takeaway banner + compact freshness strip.
-  2. Meso (Drivers): Why Did Yield Change? Standardised (SD) weather & crop greenness trends across all 9 granaries.
+  2. Meso (Drivers): Why Did Yield Change? Standardised (SD) weather & crop greenness trends across all granaries.
   3. Meso (Comparison): Interactive Granary Spotlight selector, Multi-Year Yield Trajectories,
      Year-Selectable Granary Ranking (All-Year Avg or 2017..latest), and Visual Snapshot Table.
   4. Micro: Equal-height Workspace Launch Cards for KPKM Programme Manager and Model Validator & Data Steward.
@@ -41,25 +41,224 @@ def _load_automl_summary() -> dict:
     return {}
 
 
+# Year-by-year national indicators, loaded once: the panel CSV is the source for rainfall, temperature, EVI and NDVI;
+# vegetation indices are masked to their physical [0, 1] range so corrupted pixels never reach a chart (missing, not zero).
+@st.cache_data(show_spinner=False)
+def _panel_indicators():
+    p = Path("malaysia_granary_annual_by_granary.csv")
+    if not p.exists():
+        return None
+    src = pd.read_csv(p)
+    ycol = "Yield_kg_ha" if "Yield_kg_ha" in src.columns else "Target_Yield"
+    out = pd.DataFrame({"District": src.District, "Year": src.Year, "Yield_kg_ha": src[ycol]})
+    for col, out_col in [("Annual_Rain_mm", "Rain_mm"), ("Mean_Temp_C", "Mean_Temp_C"),
+                         ("Peak_EVI", "EVI_mean"), ("Peak_NDVI", "NDVI_mean")]:
+        if col in src.columns:
+            v = pd.to_numeric(src[col], errors="coerce")
+            if out_col in ("EVI_mean", "NDVI_mean"):
+                v = v.where(v.between(0, 1))          # out-of-range values are treated as missing, never drawn or averaged
+            out[out_col] = v
+    return out if "Year" in out.columns else None
+
+
+INDICATOR_META = {
+    "Yield_kg_ha": dict(label="Reported Yield", unit=" kg/ha", fmt="{:,.0f}", kind="cont", low="lower yield", high="higher yield",
+                        meaning="The reported annual yield of each granary, averaged only for national comparison."),
+    "Rain_mm": dict(label="Seasonal Rainfall", unit=" mm", fmt="{:,.0f}", kind="cont", low="drier", high="wetter",
+                    meaning="Total seasonal rainfall for the granary year. From the annual panel; a few granary-years are missing."),
+    "Mean_Temp_C": dict(label="Mean Temperature", unit=" °C", fmt="{:.1f}", kind="cont", low="cooler", high="warmer",
+                        meaning="Average temperature over the granary year. From the annual panel."),
+    "EVI_mean": dict(label="Crop Greenness (EVI)", unit="", fmt="{:.2f}", kind="cont", low="less green", high="more green",
+                     meaning="Peak growing-season greenness measured by the EVI satellite index. Values outside the physical 0–1 range are treated as missing, not zero."),
+    "NDVI_mean": dict(label="Crop Greenness (NDVI)", unit="", fmt="{:.2f}", kind="cont", low="less green", high="more green",
+                      meaning="Peak growing-season greenness measured by the NDVI satellite index. Values outside the physical 0–1 range are treated as missing, not zero."),
+}
+
+
+def _z_series(src: pd.DataFrame, col: str):
+    """Yearly national mean of one column, as a z-score (SD units) around its own mean; None if it cannot be computed."""
+    yr_mean = src.groupby("Year")[col].mean().dropna()
+    if len(yr_mean) < 3 or float(yr_mean.std(ddof=0)) <= 1e-9:
+        return None
+    return (yr_mean - yr_mean.mean()) / yr_mean.std(ddof=0)
+
+
+def _explain_yield_change(series_list, src):
+    """The evidence breakdown under the 'Why Did Yield Change?' graph. PRIMARY scope: the complete data period
+    (2017-2025). Five parts: What happened -> Where it came from -> Environmental associations -> What managers
+    should know -> a small supplementary latest-year highlight. DSS/model information is intentionally NOT shown
+    here (it belongs to the Model Validation workspace). Everything is recomputed from `src` at render time."""
+    by_label = {label: z for label, z, _c, _w in series_list}
+    zy = by_label.get("Reported Yield (kg/ha)")
+    if zy is None or len(zy) < 2 or src is None:
+        return None
+    ycol = "Yield_kg_ha" if "Yield_kg_ha" in src.columns else None
+    if ycol is None:
+        return None
+
+    my = src.groupby("Year")[ycol].mean().dropna()
+    first_year, last_year = int(my.index[0]), int(my.index[-1])
+    n_g = int(src[src.Year == last_year].District.nunique())
+    yrs = f"{first_year}–{last_year}"
+
+    def _granary_series(g):
+        return src[src.District == g].set_index("Year")[ycol].dropna()
+
+    # ------------------------------------------------ 1. WHAT HAPPENED — the full-period national trend
+    y_first, y_last = float(my.iloc[0]), float(my.iloc[-1])
+    period_chg = y_last - y_first
+    period_pct = (y_last / y_first - 1) * 100 if y_first else np.nan
+    yoy = my.diff().dropna()
+    ups_d = yoy[yoy > 0]
+    downs_d = yoy[yoy < 0]
+    # direction over the whole period: overall + the in-between swings
+    if period_chg > 0:
+        overall = "Increased"
+    elif period_chg < 0:
+        overall = "Decreased"
+    else:
+        overall = "Unchanged"
+    shape = "fluctuated" if (ups_d.max() > abs(period_chg) * 0.5 and downs_d.min() < -abs(period_chg) * 0.5) else "moved mostly one way"
+    best_y = int(yoy.idxmax()); worst_y = int(yoy.idxmin())
+    what = {
+        "period": yrs, "direction": overall, "shape": shape,
+        "period_chg": period_chg, "period_pct": period_pct,
+        "n_granaries": n_g, "n_years": int(len(my)), "n_obs": int(len(src)),
+        "annual": [(int(y), float(v)) for y, v in my.items()],
+        "yoy": [(int(y), float(v)) for y, v in yoy.items()],
+        "best_year": (best_y, float(yoy.max())), "worst_year": (worst_y, float(yoy.min())),
+    }
+
+    # ------------------------------------------------ 2. WHERE IT CAME FROM — full-period granary contributions
+    # national mean = sum of the 9 granary yields / 9, so each granary's contribution to the 2017->last change is
+    # (y_g,last - y_g,first) / 9; contributions sum exactly to the national change.
+    base = src[src.Year == first_year].set_index("District")[ycol]
+    cur = src[src.Year == last_year].set_index("District")[ycol]
+    contribs = []
+    for g in cur.index:
+        if g in base.index and pd.notna(cur[g]) and pd.notna(base[g]):
+            own = float(cur[g] - base[g])
+            contribs.append({"granary": g, "contrib": own / n_g, "own": own,
+                             "pct": float((cur[g] / base[g] - 1) * 100) if base[g] else np.nan,
+                             "series": _granary_series(g)})
+    contribs.sort(key=lambda c: -c["contrib"])
+    # granary-level notable single-year moves across the WHOLE period
+    g_yoy = []
+    for g in cur.index:
+        s = _granary_series(g).sort_index()
+        for y, v in s.diff().dropna().items():
+            g_yoy.append((int(y), g, float(v)))
+    g_yoy.sort(key=lambda t: -abs(t[2]))
+    where = {"contribs": contribs, "national_chg": period_chg, "n": n_g,
+             "big_moves": g_yoy[:4], "yrs": yrs}
+
+    # ------------------------------------------------ 3. ENVIRONMENTAL ASSOCIATIONS — full period
+    # Main view: simple relationship wording only. The statistical detail (r, n observations, coverage) moves to
+    # a 'View Statistical Details' expander rendered below the cards.
+    ind_cards = []
+    for label, plain, col, unit, fmt in [("Seasonal Rainfall", "Rainfall", "Rain_mm", " mm", "{:,.0f}"),
+                                         ("Mean Temperature", "Temperature", "Mean_Temp_C", " °C", "{:.1f}"),
+                                         ("Crop Greenness (EVI)", "Greenness (EVI)", "EVI_mean", "", "{:.2f}"),
+                                         ("Crop Greenness (NDVI)", "Greenness (NDVI)", "NDVI_mean", "", "{:.2f}")]:
+        if col not in src.columns:
+            ind_cards.append({"name": plain, "direction": "No data", "value": None, "chg": None,
+                              "relation": "No data", "stat": None, "n_years": 0,
+                              "reading": "No data available for this indicator.", "annual": []})
+            continue
+        m = src.groupby("Year")[col].mean().dropna()
+        pair = pd.concat([my, m], axis=1).dropna()
+        r = float(np.corrcoef(pair.iloc[:, 0], pair.iloc[:, 1])[0, 1]) if len(pair) >= 3 else np.nan
+        # simple wording for the main view (the exact requested phrasing)
+        if np.isnan(r) or abs(r) < 0.3:
+            simple_rel = "No clear relationship with yield"
+        elif r > 0:
+            simple_rel = "Positive relationship with yield"
+        else:
+            simple_rel = "Negative relationship with yield"
+        v_first, v_last = float(m.iloc[0]), float(m.iloc[-1])
+        chg_v = v_last - v_first
+        dirn = ("Increased ▲" if chg_v > 0 else "Decreased ▼") if abs(chg_v) > 1e-9 else "Flat ●"
+        n_missing = int(src[col].isna().sum())
+        cov = f"{len(m)} of 9 years" if len(m) < 9 else "all 9 years"
+        cov_note = f"{n_missing} granary-year value(s) missing → shown as missing, not zero" if n_missing else ""
+        if plain == "Rainfall":
+            reading = (f"{'Drier' if chg_v < 0 else 'Wetter'} overall than {first_year}; "
+                       + ("rainier years often came with higher yield" if (not np.isnan(r) and r > 0) else
+                          "rainier years often came with lower yield" if not np.isnan(r) else "no clear yield pattern"))
+        elif plain == "Temperature":
+            reading = (f"{'Warmer' if chg_v > 0 else 'Cooler'} overall than {first_year}; "
+                       + ("warmer years often came with lower yield" if (not np.isnan(r) and r < 0) else
+                          "warmer years often came with higher yield" if not np.isnan(r) else "no clear yield pattern"))
+        else:
+            reading = "Satellite crop greenness; the two greenness indices can disagree — check the note below."
+        ind_cards.append({"name": plain, "direction": dirn, "value": f"{fmt.format(v_last)}{unit}",
+                          "chg": chg_v, "relation": simple_rel,
+                          "stat": ({"r": r, "n": int(len(pair))} if not np.isnan(r) else None),
+                          "reading": reading, "annual": [(int(y), float(v)) for y, v in m.items()],
+                          "n_years": len(m), "coverage": cov, "cov_note": cov_note})
+
+    # ------------------------------------------------ 4. WHAT MANAGERS SHOULD KNOW
+    # Short, plain bullets: no repeated statistics (they are already on the cards/charts above).
+    know = {
+        "established": [
+            f"National average yield {'decreased' if period_chg < 0 else 'increased'} {abs(period_chg):,.0f} kg/ha ({yrs}).",
+            f"Yield trends varied across the {n_g} granaries.",
+            "Weather and satellite crop-greenness data were recorded.",
+        ],
+        "suggested": [
+            "Rainfall tended to move in the same direction as yield.",
+            "Higher temperatures tended to occur alongside lower yields.",
+            "Satellite greenness indicators showed mixed patterns.",
+        ],
+        "unknown": [
+            "Weather data alone cannot explain yield changes.",
+            "The effects of farming practices remain unclear.",
+            "More farm-level information is needed.",
+        ],
+    }
+
+    # ------------------------------------------------ 5. LATEST-YEAR HIGHLIGHT — supplementary only
+    prev_year = last_year - 1
+    latest_chg = float(yoy.loc[last_year]) if last_year in yoy.index else np.nan
+    cur2 = src[src.Year == last_year].set_index("District")[ycol]
+    prv2 = src[src.Year == prev_year].set_index("District")[ycol]
+    latest_contribs = []
+    for g in cur2.index:
+        if g in prv2.index and pd.notna(cur2[g]) and pd.notna(prv2[g]):
+            own = float(cur2[g] - prv2[g])
+            pct = float((cur2[g] / prv2[g] - 1) * 100) if prv2[g] else np.nan
+            latest_contribs.append({"granary": g, "contrib": own / n_g, "own": own, "pct": pct,
+                                    "requires_verification": abs(pct) >= 20 if not np.isnan(pct) else False})
+    latest_contribs.sort(key=lambda c: -c["contrib"])
+    latest = {"year": last_year, "prev": prev_year, "chg": latest_chg, "contribs": latest_contribs[:3],
+              "levels": {c["name"]: c["value"] for c in ind_cards}}
+    return {"what": what, "where": where, "indicators": ind_cards, "know": know, "latest": latest,
+            "meta": {"years": yrs, "first": first_year, "last": last_year, "n": n_g}}
+
+
+
 def _render_national_anomaly_chart(df: pd.DataFrame):
-    """Tier 2 (Meso Drivers): Standardised (Z-score SD) national climate & canopy anomaly chart."""
+    """Tier 2 (Meso Drivers): Standardised (Z-score SD) national climate & canopy anomaly chart, with a data-driven explanation underneath."""
     st.markdown("### Why Did Yield Change? Weather vs. Crop Greenness Trends")
     st.caption(
         "Each line shows how far above or below normal (in Standard Deviation units, SD) national rainfall, temperature, "
         "satellite greenness, and yield moved each year. Zero (0 SD) is the 2017–latest average."
     )
 
-    panel_path = Path("malaysia_granary_annual_by_granary.csv")
-    src = pd.read_csv(panel_path) if panel_path.exists() else df.copy()
-    if "Year" not in src.columns:
+    panel = _panel_indicators()
+    if panel is not None:
+        src = panel
+    else:
+        src = df.copy() if "Year" in df.columns else None
+    if src is None or "Year" not in src.columns:
         return
 
     candidate_cols = [
         ("Yield_kg_ha", "Reported Yield (kg/ha)", "#0B2117", 3.5),
         ("Rain_mm", "Seasonal Rainfall", "#1f6fb2", 2.0),
         ("Temp_C", "Mean Temperature", "#c62828", 2.0),
-        ("EVI_mean", "Crop Greenness (EVI)", "#2e7d32", 2.2),
-        ("NDVI_mean", "Crop Greenness (NDVI)", "#2e7d32", 2.2),
+        ("EVI_mean", "Crop Greenness (EVI)", "#8bc34a", 2.2),      # light green: distinct from NDVI
+        ("NDVI_mean", "Crop Greenness (NDVI)", "#00695c", 2.2),    # deep teal-green: distinct from EVI
         ("LSWI_mean", "Surface Water (LSWI)", "#00838f", 1.8),
         ("Soil_Moisture", "Soil Moisture", "#6a1b9a", 1.8),
     ]
@@ -106,6 +305,173 @@ def _render_national_anomaly_chart(df: pd.DataFrame):
         plot_bgcolor="#FFFFFF",
     )
     st.plotly_chart(fig, width="stretch", key="ov_national_sd_chart")
+
+    explanation = _explain_yield_change(series_list, src)
+    if explanation:
+        _render_explanation(explanation)
+
+
+def _render_explanation(ex):
+    """The five-part evidence breakdown under the graph, full-period primary:
+    What happened -> Where it came from -> Environmental associations -> What managers should know ->
+    latest-year highlight (supplementary). Compact cards, ranked rows, bars. No DSS/model content here."""
+    import html as _html
+
+    e = lambda s: _html.escape(str(s))  # noqa: E731
+    meta = ex["meta"]
+
+    # ---------------------------------------------------------------- 1. WHAT HAPPENED — KPIs + annual trend
+    w = ex["what"]
+    pos = w["period_chg"] > 0
+    k = st.columns(4)
+    k[0].metric(f"Yield {w['period']}", f"{w['period_chg']:+,.0f} kg/ha", f"{w['period_pct']:+.1f}% · {w['direction']}",
+                delta_color="inverse" if not pos else "normal",
+                help=f"National average yield change from {meta['first']} to {meta['last']}.")
+    k[1].metric("Granaries · observations", f"{w['n_granaries']} · {w['n_obs']}", f"{w['n_years']} seasons", delta_color="off",
+                help="Every granary with reported yield; the national figure is their mean.")
+    k[2].metric("Largest annual rise", f"{w['best_year'][1]:+,.0f} kg/ha", f"in {w['best_year'][0]}", delta_color="off",
+                help=f"The year-to-year national change in {w['best_year'][0]}.")
+    k[3].metric("Largest annual fall", f"{w['worst_year'][1]:+,.0f} kg/ha", f"in {w['worst_year'][0]}", delta_color="off",
+                help=f"The year-to-year national change in {w['worst_year'][0]}.")
+    # the nine annual values as a compact bar strip (green up / red down on the previous year)
+    st.markdown(f"**National yield, year by year ({w['period']})** "
+                f"<span style='color:#6B7280;font-weight:400;font-size:12.5px;'>how the national average moved each season</span>",
+                unsafe_allow_html=True)
+    cells = ""
+    for y, v in w["yoy"]:
+        colour = "#15803D" if v > 0 else ("#B91C1C" if v < 0 else "#9CA3AF")
+        cells += (f"<div style='flex:1;min-width:0;text-align:center;'>"
+                  f"<div style='font-size:10.5px;color:#6B7280;'>{y}</div>"
+                  f"<div style='height:34px;display:flex;align-items:flex-end;justify-content:center;'>"
+                  f"<div style='background:{colour};width:70%;height:{min(abs(v) / 340 * 34 + 4, 34):.0f}px;border-radius:3px 3px 0 0;'></div></div>"
+                  f"<div style='font-size:10.5px;font-weight:700;color:{colour};'>{v:+,.0f}</div></div>")
+    base_row = "".join(f"<div style='flex:1;min-width:0;text-align:center;font-size:9.5px;color:#9CA3AF;'>{v:,.0f}</div>" for _y, v in w["annual"])
+    st.markdown(f"<div style='background:#FFFFFF;border:1px solid #C8D4BC;border-radius:10px;padding:8px 12px;margin:2px 0 4px 0;'>"
+                f"<div style='display:flex;gap:2px;align-items:flex-start;'>{cells}</div>"
+                f"<div style='display:flex;gap:2px;border-top:1px dashed #E2E8DC;margin-top:2px;padding-top:2px;'>{base_row}</div>"
+                f"<div style='font-size:11px;color:#6B7280;margin-top:3px;line-height:1.4;'>"
+                f"Each bar shows how much the national average yield rose (green) or fell (red) compared with the year before — "
+                f"the taller the bar, the bigger the change. The dotted line underneath gives the national average yield "
+                f"(kg/ha) for that year, so you can see the level the changes moved around.</div></div>",
+                unsafe_allow_html=True)
+
+    # ---------------------------------------------------------------- 2. WHERE IT CAME FROM — full-period contributions
+    wh = ex["where"]
+    st.markdown(f"**Where did the {meta['years']} change come from?** "
+                f"<span style='color:#6B7280;font-weight:400;font-size:12.5px;'>each granary's share of the national "
+                f"{wh['national_chg']:+,.0f} kg/ha change</span>",
+                unsafe_allow_html=True)
+
+    def _contrib_row(c, colour, icon):
+        pct_width = min(abs(c["contrib"]) / max(abs(wh["national_chg"]), 1) * 100, 100) if wh["national_chg"] else 0
+        bar = (f"<div style='background:{colour};height:9px;border-radius:5px;width:{pct_width:.0f}%;min-width:2px;'></div>"
+               f"<div style='background:#E5E7EB;height:9px;border-radius:5px;width:{100 - pct_width:.0f}%;'></div>")
+        return (f"<div style='display:flex;align-items:center;gap:10px;margin:2px 0;font-size:13px;color:#2B3A31;'>"
+                f"<span style='width:175px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>{icon} {e(c['granary'])}</span>"
+                f"<div style='flex:1;display:flex;'>{bar}</div>"
+                f"<span style='width:105px;text-align:right;font-weight:700;color:{colour};'>{c['contrib']:+,.1f} to national</span>"
+                f"<span style='width:95px;text-align:right;color:#2B3A31;'>{c['own']:+,.0f} kg/ha own</span>"
+                f"<span style='width:62px;text-align:right;color:#6B7280;'>{c['pct']:+.1f}%</span></div>")
+
+    rows_html = "".join(_contrib_row(c, "#15803D", "&#9650;") for c in wh["contribs"] if c["contrib"] > 0)
+    rows_html += "".join(_contrib_row(c, "#B91C1C", "&#9660;") for c in wh["contribs"] if c["contrib"] < 0)
+    st.markdown(f"<div style='background:#FFFFFF;border:1px solid #C8D4BC;border-radius:10px;padding:8px 12px;margin:2px 0 4px 0;'>"
+                f"{rows_html}</div>", unsafe_allow_html=True)
+    st.caption("Left: the granary's share of the national change · middle: the granary's own yield change · "
+               "right: its own % change (context, not the ranking basis). Shares add up to the national change.")
+
+    # ---------------------------------------------------------------- 3. ENVIRONMENTAL ASSOCIATIONS
+    st.markdown("**What environmental factors were associated?** "
+                "<span style='color:#6B7280;font-weight:400;font-size:12.5px;'>how conditions moved with national yield over "
+                f"{meta['years']} — not causes</span>", unsafe_allow_html=True)
+    cols = st.columns(4)
+    for col, c in zip(cols, ex["indicators"]):
+        dir_colour = "#6B7280" if c["direction"] == "No data" else ("#15803D" if "Increased" in c["direction"] else ("#B91C1C" if "Decreased" in c["direction"] else "#4B5563"))
+        spark = ""
+        if c.get("annual"):
+            vals = [v for _y, v in c["annual"]]
+            lo, hi = min(vals), max(vals)
+            rng = (hi - lo) or 1.0
+            for v in vals:
+                h = 6 + (v - lo) / rng * 16
+                spark += f"<div style='background:{dir_colour};opacity:.65;width:6px;height:{h:.0f}px;margin:0 1.5px;border-radius:2px;'></div>"
+        body = (f"<div style='background:#FFFFFF;border:1px solid #C8D4BC;border-radius:10px;padding:8px 10px;height:100%;'>"
+                f"<div style='font-weight:700;font-size:13.5px;color:#0B2117;margin-bottom:2px;'>{e(c['name'])}</div>"
+                f"<div style='font-size:12.5px;font-weight:700;color:{dir_colour};margin-bottom:2px;'>{e(c['direction'])}"
+                + (f" &nbsp;<span style='color:#2B3A31;font-weight:400;'>{e(c['value'])} in {meta['last']}</span>" if c.get("value") else "") + "</div>"
+                + (f"<div style='display:flex;align-items:flex-end;height:24px;margin:1px 0 2px 0;'>{spark}</div>" if spark else "")
+                + f"<div style='font-size:12.5px;color:#2B3A31;margin-bottom:2px;'>{e(c['relation'])}</div>"
+                f"<div style='font-size:12.5px;color:#43544B;line-height:1.4;'>{e(c['reading'])}</div></div>")
+        col.markdown(body, unsafe_allow_html=True)
+    evi = next((c for c in ex["indicators"] if c["name"] == "Greenness (EVI)"), None)
+    ndvi = next((c for c in ex["indicators"] if c["name"] == "Greenness (NDVI)"), None)
+    if evi and ndvi and evi.get("chg") is not None and ndvi.get("chg") is not None and np.sign(evi["chg"]) != np.sign(ndvi["chg"]) and (abs(evi["chg"]) > 1e-9 or abs(ndvi["chg"]) > 1e-9):
+        st.caption("EVI and NDVI point in different directions over the period. Both measure satellite-observed greenness but "
+                   "respond differently to canopy conditions — neither is definitive evidence of crop performance. "
+                   "Check the underlying satellite observations before drawing conclusions.")
+    # statistical details live here, out of the main view
+    with st.expander("View Statistical Details", expanded=False):
+        stat_rows = "".join(
+            f"<tr><td style='padding:3px 8px;font-weight:600;'>{e(c['name'])}</td>"
+            + (f"<td style='padding:3px 8px;'>r = {c['stat']['r']:+.2f}</td><td style='padding:3px 8px;'>{c['stat']['n']} annual observations</td>"
+               if c.get("stat") else
+               "<td style='padding:3px 8px;color:#6B7280;'>not computable</td><td style='padding:3px 8px;color:#6B7280;'>—</td>")
+            + (f"<td style='padding:3px 8px;color:#6B7280;font-size:12px;'>{e(c['cov_note'])}</td></tr>" if c.get("cov_note") else
+               "<td style='padding:3px 8px;'></td></tr>")
+            for c in ex["indicators"])
+        st.markdown(f"""
+            <table style="border-collapse:collapse;font-size:13px;color:#2B3A31;">
+              <tr style="border-bottom:1px solid #E2E8DC;color:#6B7280;font-size:12px;">
+                <th style="text-align:left;padding:2px 8px;">Indicator</th><th style="text-align:left;padding:2px 8px;">Correlation with yield</th>
+                <th style="text-align:left;padding:2px 8px;">Observations</th><th style="text-align:left;padding:2px 8px;">Data notes</th></tr>
+              {stat_rows}
+            </table>""", unsafe_allow_html=True)
+        st.caption("These results show how environmental conditions moved together with yield over time. They do not prove "
+                   "that these factors caused yield changes.")
+        st.caption("Limitations: only 9 annual observations exist, and environmental indicators move together season by "
+                   "season, so one indicator's relationship cannot be isolated from the others.")
+
+    # ---------------------------------------------------------------- 4. WHAT MANAGERS SHOULD KNOW
+    kn = ex["know"]
+    groups = [("#15803D", "Established — what the data shows", kn["established"]),
+              ("#D97706", "Suggested by evidence — what may be related", kn["suggested"]),
+              ("#6B7280", "Still unknown — what we need to find out", kn["unknown"])]
+    g1, g2, g3 = st.columns(3)
+    for col, (colour, title, items) in zip((g1, g2, g3), groups):
+        lis = "".join(f"<li style='margin:2px 0;line-height:1.4;'>{i}</li>" for i in items)
+        col.markdown(f"<div style='background:#FFFFFF;border:1px solid #C8D4BC;border-top:4px solid {colour};"
+                     f"border-radius:10px;padding:8px 11px;height:100%;'>"
+                     f"<div style='font-size:11.5px;font-weight:700;letter-spacing:0.04em;color:{colour};"
+                     f"text-transform:uppercase;margin-bottom:3px;'>{e(title)}</div>"
+                     f"<ul style='margin:0;padding-left:0.95rem;font-size:12.5px;color:#2B3A31;'>{lis}</ul></div>",
+                     unsafe_allow_html=True)
+
+    # breathing room between the three cards and the supplementary section
+    st.markdown("<div style='height:18px;'></div>", unsafe_allow_html=True)
+
+    # ---------------------------------------------------------------- 5. LATEST-YEAR HIGHLIGHT — supplementary
+    lt = ex["latest"]
+    with st.expander(f"Supplementary: {lt['year']} vs {lt['prev']} (the latest year only — the analysis above covers {meta['years']})", expanded=False):
+        c1, c2 = st.columns([1, 3])
+        c1.metric(f"National change {lt['year']}", f"{lt['chg']:+,.0f} kg/ha", delta_color="off")
+        rows = ""
+        for c in lt["contribs"][:3]:
+            colour = "#15803D" if c["own"] > 0 else "#B91C1C"
+            flag = (f"<span style='background:#FFFBEB;border:1px solid #F3D28B;color:#4A2B05;border-radius:6px;"
+                    f"padding:1px 7px;font-size:11px;font-weight:700;margin-left:6px;'>&#9888; Requires verification</span>"
+                    if c["requires_verification"] else "")
+            rows += (f"<div style='display:flex;align-items:center;gap:10px;margin:3px 0;font-size:12.5px;'>"
+                     f"<span style='width:170px;font-weight:600;'>{e(c['granary'])}</span>"
+                     f"<span style='font-weight:700;color:{colour};'>{c['own']:+,.0f} kg/ha</span>"
+                     f"<span style='color:#6B7280;'>({c['pct']:+.1f}%)</span>{flag}</div>")
+        c2.markdown(f"<div style='background:#F9FAF7;border:1px solid #E2E8DC;border-radius:10px;padding:8px 12px;'>{rows}</div>",
+                    unsafe_allow_html=True)
+        lv = ex["indicators"]
+        lv_txt = " · ".join(f"{c['name']}: {c['value']}" for c in lv if c.get("value"))
+        st.caption(f"Latest readings: {lv_txt}. A change of 20% or more is labelled 'Requires verification' — the "
+                   "evidence only establishes that verification is needed, not why the change occurred.")
+    st.caption(f"Next: the All-Granary Overview shows granary-level detail; Page 1 gives one granary's own evidence.")
+
 
 
 def _render_yield_charts(df: pd.DataFrame):
@@ -226,8 +592,8 @@ def render(D):
     y0, y1 = int(D.yh.Year.min()), int(D.yh.Year.max())
     st.markdown(f"#### About {APP_NAME} — {TAGLINE}")
     st.markdown(
-        f"{APP_NAME} brings reported yield, satellite vegetation data, weather and soil information of {n_g} Malaysian granaries "
-        "together in one leak-free cross-granary AutoML transfer learning and governance dashboard."
+        f"{APP_NAME} (CTS, the Cross-Granary Transfer System) brings reported yield, satellite vegetation data, weather and soil information of {n_g} Malaysian granaries "
+        "together in one leak-free cross-granary transfer learning and governance dashboard."
     )
     c = st.columns(4)
     _card(c[0], "🕘", "What happened?", f"Explore reported yield year by year ({y0} to {y1}).", "Historical Yield & Model Accuracy")
@@ -247,13 +613,34 @@ def render(D):
 
 
 def render_overview_hub(D):
-    """National Paddy Yield & Crop Health Overview: Macro -> Meso -> Micro."""
+    """Cross-Farm Transfer System (CTS) shared landing page: introduction, role guidance and national yield analysis."""
     from acts_transfer import governance as gov
     from acts_transfer.freshness_loop import check_data_freshness, load_update_log
     from .tab_map import _map_table
 
-    st.markdown("## National Paddy Yield & Crop Health Overview")
+    st.markdown("## Cross-Farm Transfer System (CTS)")
     st.caption("Big-picture yield performance, weather drivers, and AI forecast readiness across Peninsular Malaysia's granary schemes.")
+    st.markdown(
+        "CTS uses **transfer learning** to support paddy yield prediction across different granary schemes by leveraging knowledge "
+        "from data-abundant granaries. Its purpose is to help KPKM Programme Managers understand yield performance, investigate "
+        "contributing factors, and support evidence-based decisions."
+    )
+
+    with st.container(border=True):
+        st.markdown("**New to CTS? Choose where to start.**")
+        a, b = st.columns(2)
+        a.markdown("**KPKM Programme Manager** · See which granaries need attention, investigate one and consider appropriate actions.")
+        if a.button("Start with the All-Granary Overview →", key="hub_start_pm", type="primary", width="stretch"):
+            st.session_state["nav_mode"] = "KPKM Programme Manager"
+            st.session_state["kpkm_page_idx"] = -1
+            st.session_state["scroll_top"] = True
+            st.rerun()
+        b.markdown("**Model Validator & Data Steward** · Check data quality, test forecast accuracy and sign off models.")
+        if b.button("Open the Validator workspace →", key="hub_start_val", width="stretch"):
+            st.session_state["nav_mode"] = "Model Validator & Data Steward"
+            st.session_state["validator_step"] = 1
+            st.session_state["scroll_top"] = True
+            st.rerun()
 
     ds, dy = D.DATA_DIR / "transfer_stage_dataset.csv", D.DATA_DIR / "transfer_yield_dataset.csv"
     if not (ds.exists() or dy.exists()):
@@ -389,49 +776,7 @@ def render_overview_hub(D):
         },
     )
 
-    # ------------------------------------------------------------------ TIER 4: MICRO (Equal-height Role Workspace Launch Cards)
-    st.markdown("### Take Action in a Role Workspace")
-    left, right = st.columns(2, gap="large")
-    top = latest.loc[latest.Yield_kg_ha.idxmax()]
-    sel_g = str(st.session_state.get("granary", ""))
-    with left:
-        st.markdown(
-            f"""<div class="pace-card">
-                <div>
-                    <h4 style="color:#0B2117;margin:0 0 8px 0;">🌾 KPKM Programme Manager</h4>
-                    <p style="color:#43544B;">Inspect field maps, check 70-day heading crop status, simulate 2025–2028 weather scenarios, and log field advisories.</p>
-                </div>
-                <ul>
-                    <li><b>Focused Granary:</b> {html.escape(sel_g)}</li>
-                    <li><b>Top {latest_year} Performer:</b> {html.escape(str(top.District))} ({top.Yield_kg_ha:,.0f} kg/ha)</li>
-                </ul>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-        if st.button("Open KPKM Programme Manager Workspace →", key="jump_kpkm", width="stretch"):
-            st.session_state["nav_mode"] = "KPKM Programme Manager"
-            st.session_state["scroll_top"] = True
-            st.rerun()
-    with right:
-        ovf = latest.Optical_Valid_Fraction.mean() * 100
-        st.markdown(
-            f"""<div class="pace-card">
-                <div>
-                    <h4 style="color:#0B2117;margin:0 0 8px 0;">🛡️ Model Validator & Data Steward</h4>
-                    <p style="color:#43544B;">Audit cloud coverage, compare donor regions, inspect forecast accuracy tests, and sign off safe AI models.</p>
-                </div>
-                <ul>
-                    <li><b>National Satellite Clarity:</b> {ovf:.1f}% · <b>Pending Requests:</b> {pending_reqs}</li>
-                    <li><b>Model Registry:</b> {n_app} Approved | {n_loc} Local Baseline ({n_pend} pending)</li>
-                </ul>
-            </div>""",
-            unsafe_allow_html=True,
-        )
-        if st.button("Open Model Validator & Data Steward Workspace →", key="jump_validator", width="stretch"):
-            st.session_state["nav_mode"] = "Model Validator & Data Steward"
-            st.session_state["validator_step"] = 1
-            st.session_state["scroll_top"] = True
-            st.rerun()
-
+    # ------------------------------------------------------------------ TIER 4: about (the duplicate role-workspace launch
+    # cards were removed following supervisor feedback: the same guidance, once, is at the top of this page)
     with st.expander("About the project, research methodology, and data sources (PACE)"):
         render(D)

@@ -1,4 +1,4 @@
-# ACTS transfer-learning workflow: guide
+# CTS transfer-learning workflow: guide
 
 Everything below describes code that exists and was tested. Where something is only proposed, it says so.
 

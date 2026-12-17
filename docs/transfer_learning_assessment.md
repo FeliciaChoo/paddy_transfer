@@ -1,4 +1,4 @@
-# Transfer learning assessment: ACTS granaries
+# Transfer learning assessment: CTS granaries
 
 Built from the project's own result files (data/pre_transfer_*.csv, transfer_methods_*.csv, yield_methods_*.csv, transfer_error_diagnosis.csv) and the earlier benchmarks.
 Scripts: `pre_transfer_assessment.py`, `transfer_methods.py`, `yield_dynamics_methods.py`, `transfer_error_diagnosis.py`, plus the earlier `transfer_benchmark.py` and `yield_dynamics_transfer.py`.
@@ -31,7 +31,7 @@ Scripts: `pre_transfer_assessment.py`, `transfer_methods.py`, `yield_dynamics_me
 - **Data quality**: share of periods with a real optical observation, and the share interpolated.
 - **Label behaviour (only where labels exist)**: mean, variation and large jumps of yield. Used to flag unstable labels, not to compute the distance.
 
-### 1.4 Which scenario each ACTS task is
+### 1.4 Which scenario each CTS task is
 | Task | Scenario | What was tried | Outcome |
 |---|---|---|---|
 | NDVI forecast for a granary with 1 to 3 years of labels | S0 / S1, with S5 for KETARA and S3 for Rompin | pooled (normal), TrAdaBoost, feature-based, parameter-based, source selection and weighting | modest gains from distance weighting and per-granary intercepts; section 3 |

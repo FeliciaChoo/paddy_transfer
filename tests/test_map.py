@@ -41,11 +41,15 @@ def test_yield_and_ndvi_colour_bands_handle_missing_values():
     assert tab_map._yield_colour(5.0) == tab_map.YIELD_COLOURS[-1]
     assert len(tab_map.FIXED_YIELD_EDGES) == 4 and tab_map.FIXED_YIELD_EDGES == sorted(tab_map.FIXED_YIELD_EDGES)
 
+    # the map spec's group-sample NDVI bins (0–1, six bands) plus grey for missing
     assert tab_map._ndvi_colour(float("nan")) == tab_map.NO_DATA_COLOUR
-    assert tab_map._ndvi_colour(0.25) == "#EAB308"
-    assert tab_map._ndvi_colour(0.45) == "#86EFAC"
-    assert tab_map._ndvi_colour(0.60) == "#15803D"
-    assert tab_map._ndvi_colour(0.75) == "#0E7490"
+    assert tab_map._ndvi_colour(-0.1) == "#E2E8F0"
+    assert tab_map._ndvi_colour(0.1) == "#CBD5E1"
+    assert tab_map._ndvi_colour(0.25) == "#93C5FD"
+    assert tab_map._ndvi_colour(0.45) == "#6EE7B7"
+    assert tab_map._ndvi_colour(0.65) == "#16A34A"
+    assert tab_map._ndvi_colour(0.85) == "#14532D"
+    assert tab_map._ndvi_colour(0.75) == "#16A34A" and tab_map._ndvi_colour(0.95) == "#14532D"
 
 
 def test_tooltip_escapes_html_and_formats_yield_and_windows():
@@ -101,5 +105,5 @@ def test_map_table_prefers_growth_stage_table():
         assert not at.exception
         t = _text(at)
         assert "Review a paddy field · IADA Kerian" in t
-        assert "Mapped paddy field groups" in [m.label for m in at.metric]
+        assert "Granaries covered" in [m.label for m in at.metric]
         assert "Pending review" not in t and any("Season 1" in m.value for m in at.markdown)

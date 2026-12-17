@@ -1,4 +1,4 @@
-# ACTS granary dashboard (for KPKM / granary administrators)
+# CTS granary dashboard (for KPKM / granary administrators)
 
 Streamlit dashboard for paddy granaries. The unit everywhere is the **granary**, drawn on the maps as the administrative
 district(s) it covers. Eight tabs:
@@ -119,7 +119,7 @@ recorded decisions and the overall conclusion.
 
 ## Database
 Decisions are stored with SQLAlchemy (`dashboard/store.py`). Nothing to set up: by default it creates the SQLite file `data/acts.db` on
-first use, and imports an old `decision_tracker.csv` once if there is one. To use another database, set `DATABASE_URL` in
+first use (the file name is kept from the earlier ACTS releases; it is the CTS decision database), and imports an old `decision_tracker.csv` once if there is one. To use another database, set `DATABASE_URL` in
 `.streamlit/secrets.toml` (or as an environment variable); the table `decision_tracker` is created for you:
 
 ```toml

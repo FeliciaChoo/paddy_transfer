@@ -88,26 +88,40 @@ def test_yield_and_ndvi_colour_classes_and_missing_is_grey():
     y, C = tab_map._yield_colour, tab_map.YIELD_COLOURS
     assert y(1.0) == C[0] and y(2.459) == C[0] and y(2.46) == C[1] and y(3.0) == C[1] and y(3.04) == C[2] and y(3.63) == C[3] and y(4.22) == C[4] and y(6.0) == C[4]
     n = tab_map._ndvi_colour
-    assert (n(0.2), n(0.35), n(0.50), n(0.65)) == ("#EAB308", "#86EFAC", "#15803D", "#0E7490")
+    # the map spec's group-sample NDVI bins
+    assert (n(0.1), n(0.2), n(0.4), n(0.6), n(0.8), n(0.9)) == ("#CBD5E1", "#93C5FD", "#6EE7B7", "#16A34A", "#14532D", "#14532D")
+    assert n(-0.1) == "#E2E8F0"
     for bad in (float("nan"), None):
         assert y(bad) == tab_map.NO_DATA_COLOUR and n(bad) == tab_map.NO_DATA_COLOUR
 
 
 @needs_data
-def test_the_map_page_maps_every_granary_once_for_each_reference_year():
+def test_page_1_shows_only_the_selected_granary_and_switching_refreshes_everything():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=180)
     at.session_state["nav_mode"] = "KPKM Programme Manager"
     at.session_state["kpkm_page_idx"] = 0
     at.run()
     assert not at.exception
-    assert next(m for m in at.metric if m.label == "Mapped paddy field groups").value == "9"                      # all granaries are mapped ...
-    t = at.dataframe[0].value
-    assert "Paddy Field" in t.columns and set(t["Paddy Field"]) == {at.session_state["granary"]} and set(t.State) == {next(b for b in at.selectbox if b.label == "State").value}   # ... the register opens on the selected granary's state
-    next(b for b in at.selectbox if b.label == "State").select("All States").run()
-    assert not at.exception and len(at.dataframe[0].value) == 9 and at.dataframe[0].value["Paddy Field"].nunique() == 9
+    radio = next(r for r in at.radio if "Colour map by" in r.label)
+    assert list(radio.options) == ["Reported Yield", "Seasonal Rainfall", "Mean Temperature",
+                                   "Crop Greenness (EVI)", "Crop Greenness (NDVI)"]
+    md = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
+    g = at.session_state["granary"]
+    assert f"{g} · field map" in md                                                        # the map section is labelled with the granary
+    assert any(m.label.startswith(f"{g} · Yield") for m in at.metric)                      # the KPI cards carry its own values
+    assert "Review a paddy field" in md and g in md
+    for other in ("KADA", "MADA", "IADA Rompin"):                                        # switching refreshes the whole page
+        at.session_state["granary"] = other
+        at.run()
+        assert not at.exception
+        md = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
+        assert f"{other} · field map" in md, other
+        assert any(m.label.startswith(f"{other} · Yield") for m in at.metric), other
+        assert any(m.label.startswith(f"{other} · Seasonal rainfall") for m in at.metric), other
+        assert f"Review a paddy field · {other}" in md, other
     next(b for b in at.selectbox if b.label == "Reference Year").select(2017).run()
-    assert not at.exception and next(m for m in at.metric if m.label == "Mapped paddy field groups").value == "9" and len(at.dataframe[0].value) == 9
+    assert not at.exception                                                              # other years render too
 
 
 @needs_data
