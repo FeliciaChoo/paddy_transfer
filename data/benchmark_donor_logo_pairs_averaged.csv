@@ -1,0 +1,1144 @@
+strategy,source,granary,group,method,y_true,err_transfer,err_target_only,err_source_only,err_persistence,err_season_trend,err_target_mean
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,detrended_residual_transfer,4510.0,272.2114,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,detrended_residual_transfer,4731.0,249.3096,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,detrended_residual_transfer,4756.0,229.7936,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,detrended_residual_transfer,4431.0,47.7623,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,detrended_residual_transfer,4337.0,151.5651,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,detrended_residual_transfer,4319.0,103.7883,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,detrended_residual_transfer,4577.0,266.0543,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,detrended_residual_transfer,4185.0,184.2871,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,detrended_residual_transfer,4292.0,28.7374,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,granary_intercept_ridge,4510.0,24.0448,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,granary_intercept_ridge,4731.0,452.9172,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,granary_intercept_ridge,4756.0,443.7648,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,granary_intercept_ridge,4431.0,89.8619,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,granary_intercept_ridge,4337.0,234.2998,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,granary_intercept_ridge,4319.0,131.7543,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,granary_intercept_ridge,4577.0,37.7944,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,granary_intercept_ridge,4185.0,309.1341,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,granary_intercept_ridge,4292.0,203.7918,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,kmm_ridge,4510.0,78.61,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,kmm_ridge,4731.0,768.1952,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,kmm_ridge,4756.0,852.2853,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,kmm_ridge,4431.0,546.593,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,kmm_ridge,4337.0,160.9704,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,kmm_ridge,4319.0,1025.9279,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,kmm_ridge,4577.0,325.7096,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,kmm_ridge,4185.0,101.9733,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,kmm_ridge,4292.0,468.1012,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,two_stage_tradaboost_r2,4510.0,135.3108,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,two_stage_tradaboost_r2,4731.0,464.2141,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,two_stage_tradaboost_r2,4756.0,499.057,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,two_stage_tradaboost_r2,4431.0,94.7382,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,two_stage_tradaboost_r2,4337.0,9.4223,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,two_stage_tradaboost_r2,4319.0,100.6637,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,two_stage_tradaboost_r2,4577.0,46.993,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,two_stage_tradaboost_r2,4185.0,241.7593,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,two_stage_tradaboost_r2,4292.0,42.0574,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,s_tradaboost_r2,4510.0,74.3421,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,s_tradaboost_r2,4731.0,374.0339,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,s_tradaboost_r2,4756.0,460.002,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,s_tradaboost_r2,4431.0,102.922,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,s_tradaboost_r2,4337.0,144.4616,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,s_tradaboost_r2,4319.0,136.1811,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,s_tradaboost_r2,4577.0,77.9988,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,s_tradaboost_r2,4185.0,301.0702,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,s_tradaboost_r2,4292.0,77.8748,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,delta_two_stage_tradaboost_r2,4510.0,56.5,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,delta_two_stage_tradaboost_r2,4731.0,258.3001,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,delta_two_stage_tradaboost_r2,4756.0,106.6315,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,delta_two_stage_tradaboost_r2,4431.0,373.1548,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,delta_two_stage_tradaboost_r2,4337.0,151.4025,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,delta_two_stage_tradaboost_r2,4319.0,5.3592,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,delta_two_stage_tradaboost_r2,4577.0,305.0514,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,delta_two_stage_tradaboost_r2,4185.0,356.5634,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,delta_two_stage_tradaboost_r2,4292.0,161.6167,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,z_anomaly_transfer,4510.0,22.744,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,z_anomaly_transfer,4731.0,341.7843,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,z_anomaly_transfer,4756.0,394.9279,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,z_anomaly_transfer,4431.0,10.9359,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,z_anomaly_transfer,4337.0,283.5629,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,z_anomaly_transfer,4319.0,236.9297,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,z_anomaly_transfer,4577.0,0.5057,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,z_anomaly_transfer,4185.0,265.0904,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,z_anomaly_transfer,4292.0,261.0942,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Barat Laut Selangor,2017,tradaboost_r2,4510.0,305.3813,36.9175,674.9651,,238.5714,56.5
+loso,pool of all other granaries,IADA Barat Laut Selangor,2018,tradaboost_r2,4731.0,334.0478,16.8342,754.4154,221.0,165.4135,305.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2019,tradaboost_r2,4756.0,700.6272,226.963,897.932,25.0,239.4595,333.25
+loso,pool of all other granaries,IADA Barat Laut Selangor,2020,tradaboost_r2,4431.0,303.7913,345.7893,111.7452,325.0,89.9363,32.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2021,tradaboost_r2,4337.0,53.8976,177.7641,296.8915,94.0,138.125,138.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2022,tradaboost_r2,4319.0,22.552,80.0009,258.5356,18.0,104.4586,158.375
+loso,pool of all other granaries,IADA Barat Laut Selangor,2023,tradaboost_r2,4577.0,144.2014,299.8114,497.2674,258.0,263.3784,131.875
+loso,pool of all other granaries,IADA Barat Laut Selangor,2024,tradaboost_r2,4185.0,627.317,252.8338,182.5683,392.0,170.2256,309.125
+loso,pool of all other granaries,IADA Barat Laut Selangor,2025,tradaboost_r2,4292.0,326.221,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2019,detrended_residual_transfer,4756.0,74.9667,306.1328,596.2697,25.0,,135.5
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,detrended_residual_transfer,4431.0,382.5559,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,detrended_residual_transfer,4337.0,204.0605,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,detrended_residual_transfer,4319.0,96.0813,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,detrended_residual_transfer,4577.0,374.9692,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,detrended_residual_transfer,4185.0,170.5198,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,detrended_residual_transfer,4292.0,28.7374,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2019,granary_intercept_ridge,4756.0,1081.8526,306.1328,596.2697,25.0,,135.5
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,granary_intercept_ridge,4431.0,8.143,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,granary_intercept_ridge,4337.0,152.1486,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,granary_intercept_ridge,4319.0,128.9425,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,granary_intercept_ridge,4577.0,177.7949,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,granary_intercept_ridge,4185.0,280.2261,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,granary_intercept_ridge,4292.0,203.7918,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2019,kmm_ridge,4756.0,3324.8016,306.1328,596.2697,25.0,,135.5
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,kmm_ridge,4431.0,189.1608,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,kmm_ridge,4337.0,58.5833,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,kmm_ridge,4319.0,1147.5915,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,kmm_ridge,4577.0,775.2128,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,kmm_ridge,4185.0,18.9306,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,kmm_ridge,4292.0,468.1012,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2019,two_stage_tradaboost_r2,4756.0,886.763,306.1328,596.2697,25.0,,135.5
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,two_stage_tradaboost_r2,4431.0,67.7892,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,two_stage_tradaboost_r2,4337.0,105.8941,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,two_stage_tradaboost_r2,4319.0,101.0781,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,two_stage_tradaboost_r2,4577.0,154.308,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,two_stage_tradaboost_r2,4185.0,222.259,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,two_stage_tradaboost_r2,4292.0,42.0574,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2019,s_tradaboost_r2,4756.0,502.7913,306.1328,596.2697,25.0,,135.5
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,s_tradaboost_r2,4431.0,13.8728,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,s_tradaboost_r2,4337.0,225.4954,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,s_tradaboost_r2,4319.0,109.367,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,s_tradaboost_r2,4577.0,5.6386,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,s_tradaboost_r2,4185.0,304.6129,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,s_tradaboost_r2,4292.0,77.8748,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,delta_two_stage_tradaboost_r2,4431.0,419.6176,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,delta_two_stage_tradaboost_r2,4337.0,228.7673,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,delta_two_stage_tradaboost_r2,4319.0,113.244,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,delta_two_stage_tradaboost_r2,4577.0,446.3941,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,delta_two_stage_tradaboost_r2,4185.0,399.0021,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,delta_two_stage_tradaboost_r2,4292.0,161.6167,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2019,z_anomaly_transfer,4756.0,1973.6737,306.1328,596.2697,25.0,,135.5
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,z_anomaly_transfer,4431.0,340.4275,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,z_anomaly_transfer,4337.0,207.5968,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,z_anomaly_transfer,4319.0,94.5907,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,z_anomaly_transfer,4577.0,28.341,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,z_anomaly_transfer,4185.0,289.4185,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,z_anomaly_transfer,4292.0,261.0942,156.2189,271.3422,107.0,49.6429,188.75
+forward,pool of all other granaries,IADA Barat Laut Selangor,2019,tradaboost_r2,4756.0,923.8735,306.1328,596.2697,25.0,,135.5
+forward,pool of all other granaries,IADA Barat Laut Selangor,2020,tradaboost_r2,4431.0,42.263,135.6347,844.9881,325.0,480.6667,234.6667
+forward,pool of all other granaries,IADA Barat Laut Selangor,2021,tradaboost_r2,4337.0,223.0308,271.5839,345.9989,94.0,217.0,270.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2022,tradaboost_r2,4319.0,14.4095,215.4738,352.0014,18.0,40.2,234.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2023,tradaboost_r2,4577.0,144.1388,94.8575,1255.6805,258.0,309.2,63.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2024,tradaboost_r2,4185.0,546.6423,267.9344,596.9856,392.0,189.1429,338.0
+forward,pool of all other granaries,IADA Barat Laut Selangor,2025,tradaboost_r2,4292.0,326.221,156.2189,271.3422,107.0,49.6429,188.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,detrended_residual_transfer,3779.0,193.79,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,detrended_residual_transfer,4079.0,337.3529,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,detrended_residual_transfer,3733.0,136.3089,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,detrended_residual_transfer,3666.0,101.1261,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,detrended_residual_transfer,3656.0,146.9952,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,detrended_residual_transfer,3673.0,89.7381,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,detrended_residual_transfer,3790.0,50.9026,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,detrended_residual_transfer,3896.0,241.7667,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,detrended_residual_transfer,3790.0,60.2726,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,granary_intercept_ridge,3779.0,151.034,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,granary_intercept_ridge,4079.0,320.998,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,granary_intercept_ridge,3733.0,86.7428,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,granary_intercept_ridge,3666.0,83.6409,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,granary_intercept_ridge,3656.0,269.3504,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,granary_intercept_ridge,3673.0,282.6998,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,granary_intercept_ridge,3790.0,81.8167,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,granary_intercept_ridge,3896.0,26.4339,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,granary_intercept_ridge,3790.0,36.1234,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,kmm_ridge,3779.0,274.5209,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,kmm_ridge,4079.0,203.3491,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,kmm_ridge,3733.0,249.6993,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,kmm_ridge,3666.0,149.4499,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,kmm_ridge,3656.0,461.2156,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,kmm_ridge,3673.0,798.5273,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,kmm_ridge,3790.0,991.5028,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,kmm_ridge,3896.0,467.6853,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,kmm_ridge,3790.0,454.3315,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,two_stage_tradaboost_r2,3779.0,417.2826,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,two_stage_tradaboost_r2,4079.0,15.5838,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,two_stage_tradaboost_r2,3733.0,337.9574,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,two_stage_tradaboost_r2,3666.0,368.9729,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,two_stage_tradaboost_r2,3656.0,393.7959,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,two_stage_tradaboost_r2,3673.0,611.7658,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,two_stage_tradaboost_r2,3790.0,450.7118,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,two_stage_tradaboost_r2,3896.0,302.5932,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,two_stage_tradaboost_r2,3790.0,157.0799,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,s_tradaboost_r2,3779.0,288.5304,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,s_tradaboost_r2,4079.0,98.924,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,s_tradaboost_r2,3733.0,193.2487,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,s_tradaboost_r2,3666.0,246.086,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,s_tradaboost_r2,3656.0,200.3476,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,s_tradaboost_r2,3673.0,421.3416,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,s_tradaboost_r2,3790.0,245.3984,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,s_tradaboost_r2,3896.0,81.433,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,s_tradaboost_r2,3790.0,164.2986,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,delta_two_stage_tradaboost_r2,3779.0,6.375,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,delta_two_stage_tradaboost_r2,4079.0,337.0326,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,delta_two_stage_tradaboost_r2,3733.0,253.222,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,delta_two_stage_tradaboost_r2,3666.0,99.1734,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,delta_two_stage_tradaboost_r2,3656.0,17.6329,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,delta_two_stage_tradaboost_r2,3673.0,16.4114,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,delta_two_stage_tradaboost_r2,3790.0,182.0745,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,delta_two_stage_tradaboost_r2,3896.0,218.4129,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,delta_two_stage_tradaboost_r2,3790.0,92.1859,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,z_anomaly_transfer,3779.0,42.601,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,z_anomaly_transfer,4079.0,369.1399,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,z_anomaly_transfer,3733.0,15.3938,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,z_anomaly_transfer,3666.0,147.6402,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,z_anomaly_transfer,3656.0,205.2745,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,z_anomaly_transfer,3673.0,100.3935,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,z_anomaly_transfer,3790.0,44.3246,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,z_anomaly_transfer,3896.0,130.128,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,z_anomaly_transfer,3790.0,81.669,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2017,tradaboost_r2,3779.0,190.553,165.4128,408.5328,,50.25,6.375
+loso,pool of all other granaries,IADA Kemasin Semerak,2018,tradaboost_r2,4079.0,294.184,140.4282,83.0555,300.0,372.3609,331.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2019,tradaboost_r2,3733.0,124.1077,71.8794,390.8431,346.0,78.4054,58.125
+loso,pool of all other granaries,IADA Kemasin Semerak,2020,tradaboost_r2,3666.0,81.8532,29.0505,272.4112,67.0,143.3885,133.5
+loso,pool of all other granaries,IADA Kemasin Semerak,2021,tradaboost_r2,3656.0,74.3297,73.0979,418.3894,10.0,144.75,144.75
+loso,pool of all other granaries,IADA Kemasin Semerak,2022,tradaboost_r2,3673.0,202.4464,91.7296,582.4156,17.0,120.6879,125.625
+loso,pool of all other granaries,IADA Kemasin Semerak,2023,tradaboost_r2,3790.0,100.7041,12.6066,676.1741,117.0,22.0541,6.0
+loso,pool of all other granaries,IADA Kemasin Semerak,2024,tradaboost_r2,3896.0,16.5573,19.5019,597.6631,106.0,176.6617,125.25
+loso,pool of all other granaries,IADA Kemasin Semerak,2025,tradaboost_r2,3790.0,52.4314,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2019,detrended_residual_transfer,3733.0,351.6242,666.1208,1295.9207,346.0,,196.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,detrended_residual_transfer,3666.0,115.0488,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,detrended_residual_transfer,3656.0,15.8757,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,detrended_residual_transfer,3673.0,96.3564,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,detrended_residual_transfer,3790.0,247.9563,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,detrended_residual_transfer,3896.0,241.8892,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,detrended_residual_transfer,3790.0,60.2726,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2019,granary_intercept_ridge,3733.0,1630.3246,666.1208,1295.9207,346.0,,196.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,granary_intercept_ridge,3666.0,57.4965,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,granary_intercept_ridge,3656.0,107.9024,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,granary_intercept_ridge,3673.0,351.1415,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,granary_intercept_ridge,3790.0,158.2047,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,granary_intercept_ridge,3896.0,87.498,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,granary_intercept_ridge,3790.0,36.1234,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2019,kmm_ridge,3733.0,2157.8084,666.1208,1295.9207,346.0,,196.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,kmm_ridge,3666.0,492.6802,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,kmm_ridge,3656.0,559.8737,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,kmm_ridge,3673.0,1823.4255,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,kmm_ridge,3790.0,1092.1841,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,kmm_ridge,3896.0,307.6573,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,kmm_ridge,3790.0,454.3315,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2019,two_stage_tradaboost_r2,3733.0,1864.9785,666.1208,1295.9207,346.0,,196.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,two_stage_tradaboost_r2,3666.0,262.6619,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,two_stage_tradaboost_r2,3656.0,299.4982,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,two_stage_tradaboost_r2,3673.0,686.7276,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,two_stage_tradaboost_r2,3790.0,568.1812,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,two_stage_tradaboost_r2,3896.0,321.0105,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,two_stage_tradaboost_r2,3790.0,157.0799,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2019,s_tradaboost_r2,3733.0,1101.8771,666.1208,1295.9207,346.0,,196.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,s_tradaboost_r2,3666.0,285.2302,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,s_tradaboost_r2,3656.0,124.5791,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,s_tradaboost_r2,3673.0,628.2885,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,s_tradaboost_r2,3790.0,368.498,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,s_tradaboost_r2,3896.0,81.1935,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,s_tradaboost_r2,3790.0,164.2986,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,delta_two_stage_tradaboost_r2,3666.0,266.4675,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,delta_two_stage_tradaboost_r2,3656.0,105.6821,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,delta_two_stage_tradaboost_r2,3673.0,188.7467,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,delta_two_stage_tradaboost_r2,3790.0,209.5536,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,delta_two_stage_tradaboost_r2,3896.0,149.8525,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,delta_two_stage_tradaboost_r2,3790.0,92.1859,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2019,z_anomaly_transfer,3733.0,3491.5997,666.1208,1295.9207,346.0,,196.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,z_anomaly_transfer,3666.0,45.865,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,z_anomaly_transfer,3656.0,117.7473,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,z_anomaly_transfer,3673.0,185.526,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,z_anomaly_transfer,3790.0,62.4293,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,z_anomaly_transfer,3896.0,68.2976,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,z_anomaly_transfer,3790.0,81.669,43.2236,168.4114,106.0,49.7143,6.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2019,tradaboost_r2,3733.0,1393.5823,666.1208,1295.9207,346.0,,196.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2020,tradaboost_r2,3666.0,296.7195,174.9689,272.7365,67.0,151.6667,197.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2021,tradaboost_r2,3656.0,73.3262,377.6852,354.6372,10.0,13.0,158.25
+forward,pool of all other granaries,IADA Kemasin Semerak,2022,tradaboost_r2,3673.0,356.1521,241.1462,654.8842,17.0,88.1,109.6
+forward,pool of all other granaries,IADA Kemasin Semerak,2023,tradaboost_r2,3790.0,113.7351,42.2131,833.5777,117.0,212.2667,25.6667
+forward,pool of all other granaries,IADA Kemasin Semerak,2024,tradaboost_r2,3896.0,15.0421,62.578,689.6438,106.0,250.2857,128.0
+forward,pool of all other granaries,IADA Kemasin Semerak,2025,tradaboost_r2,3790.0,52.4314,43.2236,168.4114,106.0,49.7143,6.0
+loso,pool of all other granaries,IADA Kerian,2017,detrended_residual_transfer,4087.0,471.8853,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,detrended_residual_transfer,3957.0,158.3295,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,detrended_residual_transfer,3584.0,155.9468,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,detrended_residual_transfer,3223.0,561.8005,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,detrended_residual_transfer,3830.0,226.0456,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,detrended_residual_transfer,3372.0,344.3627,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,detrended_residual_transfer,3400.0,259.4172,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,detrended_residual_transfer,3449.0,226.2195,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,detrended_residual_transfer,4405.0,1226.5762,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Kerian,2017,granary_intercept_ridge,4087.0,396.7041,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,granary_intercept_ridge,3957.0,278.1276,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,granary_intercept_ridge,3584.0,175.4357,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,granary_intercept_ridge,3223.0,601.8961,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,granary_intercept_ridge,3830.0,60.7253,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,granary_intercept_ridge,3372.0,507.2076,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,granary_intercept_ridge,3400.0,410.8304,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,granary_intercept_ridge,3449.0,443.0289,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,granary_intercept_ridge,4405.0,933.5914,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Kerian,2017,kmm_ridge,4087.0,681.219,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,kmm_ridge,3957.0,235.8516,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,kmm_ridge,3584.0,485.0399,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,kmm_ridge,3223.0,1204.0809,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,kmm_ridge,3830.0,466.6539,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,kmm_ridge,3372.0,1438.9518,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,kmm_ridge,3400.0,1472.9479,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,kmm_ridge,3449.0,1340.7431,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,kmm_ridge,4405.0,1263.8418,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Kerian,2017,two_stage_tradaboost_r2,4087.0,114.8554,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,two_stage_tradaboost_r2,3957.0,120.4664,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,two_stage_tradaboost_r2,3584.0,505.8553,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,two_stage_tradaboost_r2,3223.0,921.5405,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,two_stage_tradaboost_r2,3830.0,293.7077,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,two_stage_tradaboost_r2,3372.0,907.8483,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,two_stage_tradaboost_r2,3400.0,961.8284,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,two_stage_tradaboost_r2,3449.0,910.5872,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,two_stage_tradaboost_r2,4405.0,250.2816,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Kerian,2017,s_tradaboost_r2,4087.0,71.7438,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,s_tradaboost_r2,3957.0,32.1192,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,s_tradaboost_r2,3584.0,340.8347,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,s_tradaboost_r2,3223.0,730.2028,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,s_tradaboost_r2,3830.0,34.4204,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,s_tradaboost_r2,3372.0,566.3481,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,s_tradaboost_r2,3400.0,577.8743,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,s_tradaboost_r2,3449.0,564.6223,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,s_tradaboost_r2,4405.0,453.6853,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Kerian,2017,delta_two_stage_tradaboost_r2,4087.0,434.5,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,delta_two_stage_tradaboost_r2,3957.0,131.7083,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,delta_two_stage_tradaboost_r2,3584.0,373.0574,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,delta_two_stage_tradaboost_r2,3223.0,425.8629,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,delta_two_stage_tradaboost_r2,3830.0,579.5956,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,delta_two_stage_tradaboost_r2,3372.0,525.0079,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,delta_two_stage_tradaboost_r2,3400.0,158.4252,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,delta_two_stage_tradaboost_r2,3449.0,99.0139,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,delta_two_stage_tradaboost_r2,4405.0,1020.738,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Kerian,2017,z_anomaly_transfer,4087.0,572.0567,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,z_anomaly_transfer,3957.0,227.6407,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,z_anomaly_transfer,3584.0,166.6949,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,z_anomaly_transfer,3223.0,576.3043,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,z_anomaly_transfer,3830.0,262.3702,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,z_anomaly_transfer,3372.0,437.8933,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,z_anomaly_transfer,3400.0,270.386,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,z_anomaly_transfer,3449.0,292.6738,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,z_anomaly_transfer,4405.0,1087.4035,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Kerian,2017,tradaboost_r2,4087.0,253.474,275.7322,322.8041,,570.25,434.5
+loso,pool of all other granaries,IADA Kerian,2018,tradaboost_r2,3957.0,274.9324,9.3591,460.971,130.0,314.8947,288.25
+loso,pool of all other granaries,IADA Kerian,2019,tradaboost_r2,3584.0,62.0823,34.9107,693.1565,373.0,161.1216,131.375
+loso,pool of all other granaries,IADA Kerian,2020,tradaboost_r2,3223.0,547.0093,30.3009,1248.0938,361.0,556.7707,537.5
+loso,pool of all other granaries,IADA Kerian,2021,tradaboost_r2,3830.0,599.4093,470.9774,540.1298,607.0,145.375,145.375
+loso,pool of all other granaries,IADA Kerian,2022,tradaboost_r2,3372.0,225.9914,391.7497,1402.3053,458.0,367.9427,369.875
+loso,pool of all other granaries,IADA Kerian,2023,tradaboost_r2,3400.0,116.4812,280.6709,1540.6962,28.0,346.7162,338.375
+loso,pool of all other granaries,IADA Kerian,2024,tradaboost_r2,3449.0,467.9893,559.3497,1580.6743,49.0,308.8797,283.25
+loso,pool of all other granaries,IADA Kerian,2025,tradaboost_r2,4405.0,884.4264,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2019,detrended_residual_transfer,3584.0,404.0133,169.2511,378.4758,373.0,,438.0
+forward,pool of all other granaries,IADA Kerian,2020,detrended_residual_transfer,3223.0,290.416,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,detrended_residual_transfer,3830.0,719.7227,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,detrended_residual_transfer,3372.0,105.1593,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,detrended_residual_transfer,3400.0,135.9079,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,detrended_residual_transfer,3449.0,223.9943,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,detrended_residual_transfer,4405.0,1226.5762,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2019,granary_intercept_ridge,3584.0,616.7018,169.2511,378.4758,373.0,,438.0
+forward,pool of all other granaries,IADA Kerian,2020,granary_intercept_ridge,3223.0,713.242,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,granary_intercept_ridge,3830.0,201.6754,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,granary_intercept_ridge,3372.0,712.7178,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,granary_intercept_ridge,3400.0,500.3453,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,granary_intercept_ridge,3449.0,431.7429,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,granary_intercept_ridge,4405.0,933.5914,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2019,kmm_ridge,3584.0,1811.1179,169.2511,378.4758,373.0,,438.0
+forward,pool of all other granaries,IADA Kerian,2020,kmm_ridge,3223.0,1024.7608,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,kmm_ridge,3830.0,601.7912,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,kmm_ridge,3372.0,2070.9767,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,kmm_ridge,3400.0,1949.936,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,kmm_ridge,3449.0,1666.7946,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,kmm_ridge,4405.0,1263.8418,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2019,two_stage_tradaboost_r2,3584.0,939.7743,169.2511,378.4758,373.0,,438.0
+forward,pool of all other granaries,IADA Kerian,2020,two_stage_tradaboost_r2,3223.0,1172.0325,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,two_stage_tradaboost_r2,3830.0,577.566,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,two_stage_tradaboost_r2,3372.0,1147.2018,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,two_stage_tradaboost_r2,3400.0,1162.6428,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,two_stage_tradaboost_r2,3449.0,921.1532,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,two_stage_tradaboost_r2,4405.0,250.2816,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2019,s_tradaboost_r2,3584.0,410.6527,169.2511,378.4758,373.0,,438.0
+forward,pool of all other granaries,IADA Kerian,2020,s_tradaboost_r2,3223.0,872.4022,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,s_tradaboost_r2,3830.0,99.7706,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,s_tradaboost_r2,3372.0,717.0436,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,s_tradaboost_r2,3400.0,626.8585,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,s_tradaboost_r2,3449.0,421.3408,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,s_tradaboost_r2,4405.0,453.6853,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2020,delta_two_stage_tradaboost_r2,3223.0,428.2842,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,delta_two_stage_tradaboost_r2,3830.0,613.8842,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,delta_two_stage_tradaboost_r2,3372.0,578.685,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,delta_two_stage_tradaboost_r2,3400.0,136.2057,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,delta_two_stage_tradaboost_r2,3449.0,82.0304,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,delta_two_stage_tradaboost_r2,4405.0,1020.738,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2019,z_anomaly_transfer,3584.0,1319.8292,169.2511,378.4758,373.0,,438.0
+forward,pool of all other granaries,IADA Kerian,2020,z_anomaly_transfer,3223.0,1113.8325,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,z_anomaly_transfer,3830.0,334.8757,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,z_anomaly_transfer,3372.0,1073.2856,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,z_anomaly_transfer,3400.0,201.9223,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,z_anomaly_transfer,3449.0,263.0773,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,z_anomaly_transfer,4405.0,1087.4035,2764.2966,446.5098,956.0,1182.25,792.25
+forward,pool of all other granaries,IADA Kerian,2019,tradaboost_r2,3584.0,1194.8313,169.2511,378.4758,373.0,,438.0
+forward,pool of all other granaries,IADA Kerian,2020,tradaboost_r2,3223.0,619.1886,45.2938,1229.5711,361.0,150.0,653.0
+forward,pool of all other granaries,IADA Kerian,2021,tradaboost_r2,3830.0,51.084,932.3248,774.2255,607.0,858.5,117.25
+forward,pool of all other granaries,IADA Kerian,2022,tradaboost_r2,3372.0,216.9338,247.3554,1590.6985,458.0,10.2,364.2
+forward,pool of all other granaries,IADA Kerian,2023,tradaboost_r2,3400.0,9.8157,59.9296,1757.8909,28.0,156.2,275.5
+forward,pool of all other granaries,IADA Kerian,2024,tradaboost_r2,3449.0,390.8276,420.1532,1633.9318,49.0,239.2857,187.1429
+forward,pool of all other granaries,IADA Kerian,2025,tradaboost_r2,4405.0,884.4264,2764.2966,446.5098,956.0,1182.25,792.25
+loso,pool of all other granaries,IADA Pulau Pinang,2017,detrended_residual_transfer,5737.0,526.8139,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,detrended_residual_transfer,5228.0,351.1464,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,detrended_residual_transfer,5012.0,332.7496,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,detrended_residual_transfer,5022.0,128.2622,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,detrended_residual_transfer,5655.0,569.6942,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,detrended_residual_transfer,5052.0,37.5705,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,detrended_residual_transfer,5054.0,220.1799,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,detrended_residual_transfer,4808.0,22.1898,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,detrended_residual_transfer,4708.0,113.803,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Pulau Pinang,2017,granary_intercept_ridge,5737.0,838.5191,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,granary_intercept_ridge,5228.0,174.1383,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,granary_intercept_ridge,5012.0,74.4817,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,granary_intercept_ridge,5022.0,53.6081,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,granary_intercept_ridge,5655.0,801.1373,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,granary_intercept_ridge,5052.0,92.8156,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,granary_intercept_ridge,5054.0,56.8278,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,granary_intercept_ridge,4808.0,431.5521,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,granary_intercept_ridge,4708.0,394.3345,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Pulau Pinang,2017,kmm_ridge,5737.0,488.8874,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,kmm_ridge,5228.0,1146.4461,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,kmm_ridge,5012.0,807.9564,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,kmm_ridge,5022.0,3785.7978,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,kmm_ridge,5655.0,1810.4387,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,kmm_ridge,5052.0,643.1896,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,kmm_ridge,5054.0,398.0155,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,kmm_ridge,4808.0,210.8761,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,kmm_ridge,4708.0,496.7936,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Pulau Pinang,2017,two_stage_tradaboost_r2,5737.0,1441.6391,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,two_stage_tradaboost_r2,5228.0,613.7874,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,two_stage_tradaboost_r2,5012.0,471.8319,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,two_stage_tradaboost_r2,5022.0,767.2084,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,two_stage_tradaboost_r2,5655.0,1413.6378,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,two_stage_tradaboost_r2,5052.0,386.3203,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,two_stage_tradaboost_r2,5054.0,202.3684,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,two_stage_tradaboost_r2,4808.0,33.314,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,two_stage_tradaboost_r2,4708.0,258.4476,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Pulau Pinang,2017,s_tradaboost_r2,5737.0,1064.4841,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,s_tradaboost_r2,5228.0,191.4659,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,s_tradaboost_r2,5012.0,49.2142,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,s_tradaboost_r2,5022.0,886.1411,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,s_tradaboost_r2,5655.0,913.1306,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,s_tradaboost_r2,5052.0,41.2518,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,s_tradaboost_r2,5054.0,34.1038,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,s_tradaboost_r2,4808.0,372.3219,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,s_tradaboost_r2,4708.0,182.4651,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Pulau Pinang,2017,delta_two_stage_tradaboost_r2,5737.0,669.625,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,delta_two_stage_tradaboost_r2,5228.0,503.5473,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,delta_two_stage_tradaboost_r2,5012.0,115.6287,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,delta_two_stage_tradaboost_r2,5022.0,238.2294,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,delta_two_stage_tradaboost_r2,5655.0,665.1895,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,delta_two_stage_tradaboost_r2,5052.0,625.7618,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,delta_two_stage_tradaboost_r2,5054.0,155.1369,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,delta_two_stage_tradaboost_r2,4808.0,192.2231,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,delta_two_stage_tradaboost_r2,4708.0,96.8968,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Pulau Pinang,2017,z_anomaly_transfer,5737.0,617.6442,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,z_anomaly_transfer,5228.0,40.5892,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,z_anomaly_transfer,5012.0,93.433,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,z_anomaly_transfer,5022.0,538.8072,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,z_anomaly_transfer,5655.0,485.3349,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,z_anomaly_transfer,5052.0,148.6374,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,z_anomaly_transfer,5054.0,7.9763,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,z_anomaly_transfer,4808.0,357.1006,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,z_anomaly_transfer,4708.0,559.0305,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Pulau Pinang,2017,tradaboost_r2,5737.0,677.7706,550.3956,1394.3874,,392.8214,669.625
+loso,pool of all other granaries,IADA Pulau Pinang,2018,tradaboost_r2,5228.0,93.8748,43.9594,625.8997,509.0,239.3835,97.0
+loso,pool of all other granaries,IADA Pulau Pinang,2019,tradaboost_r2,5012.0,133.4421,29.9317,617.0525,216.0,371.1622,146.0
+loso,pool of all other granaries,IADA Pulau Pinang,2020,tradaboost_r2,5022.0,1117.6438,460.0845,505.536,10.0,237.8726,134.75
+loso,pool of all other granaries,IADA Pulau Pinang,2021,tradaboost_r2,5655.0,689.6192,627.4817,1665.6839,633.0,577.375,577.375
+loso,pool of all other granaries,IADA Pulau Pinang,2022,tradaboost_r2,5052.0,500.7365,418.0296,474.0097,603.0,2.3822,101.0
+loso,pool of all other granaries,IADA Pulau Pinang,2023,tradaboost_r2,5054.0,416.8268,136.082,149.2489,2.0,106.5676,98.75
+loso,pool of all other granaries,IADA Pulau Pinang,2024,tradaboost_r2,4808.0,520.7568,105.0411,200.7329,246.0,95.6541,375.5
+loso,pool of all other granaries,IADA Pulau Pinang,2025,tradaboost_r2,4708.0,674.2821,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2019,detrended_residual_transfer,5012.0,510.8622,234.4973,163.4481,216.0,,470.5
+forward,pool of all other granaries,IADA Pulau Pinang,2020,detrended_residual_transfer,5022.0,352.3459,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,detrended_residual_transfer,5655.0,919.1651,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,detrended_residual_transfer,5052.0,233.3115,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,detrended_residual_transfer,5054.0,35.7768,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,detrended_residual_transfer,4808.0,170.7978,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,detrended_residual_transfer,4708.0,113.803,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2019,granary_intercept_ridge,5012.0,1063.517,234.4973,163.4481,216.0,,470.5
+forward,pool of all other granaries,IADA Pulau Pinang,2020,granary_intercept_ridge,5022.0,1214.3528,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,granary_intercept_ridge,5655.0,837.3198,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,granary_intercept_ridge,5052.0,197.7254,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,granary_intercept_ridge,5054.0,207.2925,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,granary_intercept_ridge,4808.0,580.9278,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,granary_intercept_ridge,4708.0,394.3345,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2019,kmm_ridge,5012.0,603.1915,234.4973,163.4481,216.0,,470.5
+forward,pool of all other granaries,IADA Pulau Pinang,2020,kmm_ridge,5022.0,588.7423,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,kmm_ridge,5655.0,146.8944,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,kmm_ridge,5052.0,203.2671,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,kmm_ridge,5054.0,102.0259,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,kmm_ridge,4808.0,61.3763,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,kmm_ridge,4708.0,496.7936,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2019,two_stage_tradaboost_r2,5012.0,547.7797,234.4973,163.4481,216.0,,470.5
+forward,pool of all other granaries,IADA Pulau Pinang,2020,two_stage_tradaboost_r2,5022.0,1123.6179,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,two_stage_tradaboost_r2,5655.0,1242.1071,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,two_stage_tradaboost_r2,5052.0,140.8268,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,two_stage_tradaboost_r2,5054.0,15.9547,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,two_stage_tradaboost_r2,4808.0,109.6163,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,two_stage_tradaboost_r2,4708.0,258.4476,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2019,s_tradaboost_r2,5012.0,1093.1308,234.4973,163.4481,216.0,,470.5
+forward,pool of all other granaries,IADA Pulau Pinang,2020,s_tradaboost_r2,5022.0,934.383,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,s_tradaboost_r2,5655.0,904.9178,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,s_tradaboost_r2,5052.0,53.1304,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,s_tradaboost_r2,5054.0,148.0833,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,s_tradaboost_r2,4808.0,438.9902,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,s_tradaboost_r2,4708.0,182.4651,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2020,delta_two_stage_tradaboost_r2,5022.0,481.8336,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,delta_two_stage_tradaboost_r2,5655.0,582.457,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,delta_two_stage_tradaboost_r2,5052.0,747.3463,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,delta_two_stage_tradaboost_r2,5054.0,194.834,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,delta_two_stage_tradaboost_r2,4808.0,246.6543,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,delta_two_stage_tradaboost_r2,4708.0,96.8968,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2019,z_anomaly_transfer,5012.0,729.4605,234.4973,163.4481,216.0,,470.5
+forward,pool of all other granaries,IADA Pulau Pinang,2020,z_anomaly_transfer,5022.0,1872.2174,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,z_anomaly_transfer,5655.0,608.7656,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,z_anomaly_transfer,5052.0,229.6168,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,z_anomaly_transfer,5054.0,170.8827,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,z_anomaly_transfer,4808.0,438.7523,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,z_anomaly_transfer,4708.0,559.0305,448.9276,311.4323,100.0,133.3571,488.0
+forward,pool of all other granaries,IADA Pulau Pinang,2019,tradaboost_r2,5012.0,2869.7231,234.4973,163.4481,216.0,,470.5
+forward,pool of all other granaries,IADA Pulau Pinang,2020,tradaboost_r2,5022.0,3449.9947,2343.0203,1293.7027,10.0,421.3333,303.6667
+forward,pool of all other granaries,IADA Pulau Pinang,2021,tradaboost_r2,5655.0,191.4288,676.9891,1391.0473,633.0,995.5,405.25
+forward,pool of all other granaries,IADA Pulau Pinang,2022,tradaboost_r2,5052.0,90.6111,300.3602,44.5838,603.0,167.8,278.8
+forward,pool of all other granaries,IADA Pulau Pinang,2023,tradaboost_r2,5054.0,364.6938,156.6146,111.1987,2.0,16.9333,230.3333
+forward,pool of all other granaries,IADA Pulau Pinang,2024,tradaboost_r2,4808.0,363.9118,335.7594,262.5355,246.0,192.2857,443.4286
+forward,pool of all other granaries,IADA Pulau Pinang,2025,tradaboost_r2,4708.0,674.2821,448.9276,311.4323,100.0,133.3571,488.0
+loso,pool of all other granaries,IADA Rompin,2017,detrended_residual_transfer,3338.0,140.5073,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,detrended_residual_transfer,2910.0,815.4527,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,detrended_residual_transfer,2373.0,1288.6676,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,detrended_residual_transfer,4156.0,574.9277,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,detrended_residual_transfer,4610.0,910.3976,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,detrended_residual_transfer,4431.0,374.8879,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,detrended_residual_transfer,4466.0,426.4046,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,detrended_residual_transfer,3533.0,1023.3621,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,detrended_residual_transfer,4290.0,344.6117,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Rompin,2017,granary_intercept_ridge,3338.0,547.8495,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,granary_intercept_ridge,2910.0,1353.512,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,granary_intercept_ridge,2373.0,1640.085,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,granary_intercept_ridge,4156.0,449.5398,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,granary_intercept_ridge,4610.0,924.8356,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,granary_intercept_ridge,4431.0,666.1901,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,granary_intercept_ridge,4466.0,723.654,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,granary_intercept_ridge,3533.0,491.3375,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,granary_intercept_ridge,4290.0,528.485,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Rompin,2017,kmm_ridge,3338.0,471.9597,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,kmm_ridge,2910.0,709.2605,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,kmm_ridge,2373.0,1942.4089,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,kmm_ridge,4156.0,675.889,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,kmm_ridge,4610.0,537.1318,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,kmm_ridge,4431.0,1768.1463,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,kmm_ridge,4466.0,489.8731,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,kmm_ridge,3533.0,482.7011,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,kmm_ridge,4290.0,455.7019,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Rompin,2017,two_stage_tradaboost_r2,3338.0,504.3621,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,two_stage_tradaboost_r2,2910.0,1017.4787,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,two_stage_tradaboost_r2,2373.0,1691.3727,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,two_stage_tradaboost_r2,4156.0,316.6678,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,two_stage_tradaboost_r2,4610.0,726.5542,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,two_stage_tradaboost_r2,4431.0,804.2391,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,two_stage_tradaboost_r2,4466.0,643.1877,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,two_stage_tradaboost_r2,3533.0,375.8747,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,two_stage_tradaboost_r2,4290.0,328.1651,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Rompin,2017,s_tradaboost_r2,3338.0,479.8828,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,s_tradaboost_r2,2910.0,906.3365,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,s_tradaboost_r2,2373.0,1788.2964,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,s_tradaboost_r2,4156.0,178.3818,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,s_tradaboost_r2,4610.0,847.8462,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,s_tradaboost_r2,4431.0,851.1665,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,s_tradaboost_r2,4466.0,699.8993,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,s_tradaboost_r2,3533.0,228.2179,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,s_tradaboost_r2,4290.0,340.0566,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Rompin,2017,delta_two_stage_tradaboost_r2,3338.0,508.125,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,delta_two_stage_tradaboost_r2,2910.0,425.6522,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,delta_two_stage_tradaboost_r2,2373.0,639.4163,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,delta_two_stage_tradaboost_r2,4156.0,1549.2598,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,delta_two_stage_tradaboost_r2,4610.0,408.7681,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,delta_two_stage_tradaboost_r2,4431.0,158.5719,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,delta_two_stage_tradaboost_r2,4466.0,49.7132,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,delta_two_stage_tradaboost_r2,3533.0,904.1129,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,delta_two_stage_tradaboost_r2,4290.0,741.0864,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Rompin,2017,z_anomaly_transfer,3338.0,767.5208,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,z_anomaly_transfer,2910.0,1404.6179,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,z_anomaly_transfer,2373.0,1520.1078,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,z_anomaly_transfer,4156.0,135.2097,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,z_anomaly_transfer,4610.0,1378.4083,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,z_anomaly_transfer,4431.0,610.3155,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,z_anomaly_transfer,4466.0,785.7378,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,z_anomaly_transfer,3533.0,303.9217,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,z_anomaly_transfer,4290.0,779.872,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Rompin,2017,tradaboost_r2,3338.0,110.0809,420.0047,473.1851,,360.3214,508.125
+loso,pool of all other granaries,IADA Rompin,2018,tradaboost_r2,2910.0,2606.4366,961.386,1003.912,428.0,504.4962,989.625
+loso,pool of all other granaries,IADA Rompin,2019,tradaboost_r2,2373.0,1755.1731,4711.746,1778.8626,537.0,1311.973,1593.75
+loso,pool of all other granaries,IADA Rompin,2020,tradaboost_r2,4156.0,2024.8971,986.2217,636.5306,1783.0,613.7197,412.125
+loso,pool of all other granaries,IADA Rompin,2021,tradaboost_r2,4610.0,1181.1137,1105.946,749.7323,454.0,922.875,922.875
+loso,pool of all other granaries,IADA Rompin,2022,tradaboost_r2,4431.0,298.5898,1241.9071,804.2781,179.0,541.5669,721.5
+loso,pool of all other granaries,IADA Rompin,2023,tradaboost_r2,4466.0,1381.9543,514.4963,451.0874,35.0,411.5676,760.875
+loso,pool of all other granaries,IADA Rompin,2024,tradaboost_r2,3533.0,2829.881,1026.97,334.9161,933.0,1033.3985,288.75
+loso,pool of all other granaries,IADA Rompin,2025,tradaboost_r2,4290.0,440.5968,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2019,detrended_residual_transfer,2373.0,810.6211,977.3725,2209.7983,537.0,,751.0
+forward,pool of all other granaries,IADA Rompin,2020,detrended_residual_transfer,4156.0,1884.2005,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,detrended_residual_transfer,4610.0,1088.9577,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,detrended_residual_transfer,4431.0,288.4225,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,detrended_residual_transfer,4466.0,252.6049,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,detrended_residual_transfer,3533.0,1454.4287,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,detrended_residual_transfer,4290.0,344.6117,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2019,granary_intercept_ridge,2373.0,2302.4408,977.3725,2209.7983,537.0,,751.0
+forward,pool of all other granaries,IADA Rompin,2020,granary_intercept_ridge,4156.0,1046.2331,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,granary_intercept_ridge,4610.0,1312.1629,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,granary_intercept_ridge,4431.0,1228.8264,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,granary_intercept_ridge,4466.0,690.2462,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,granary_intercept_ridge,3533.0,530.0341,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,granary_intercept_ridge,4290.0,528.485,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2019,kmm_ridge,2373.0,3805.434,977.3725,2209.7983,537.0,,751.0
+forward,pool of all other granaries,IADA Rompin,2020,kmm_ridge,4156.0,316.9794,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,kmm_ridge,4610.0,155.709,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,kmm_ridge,4431.0,2344.1665,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,kmm_ridge,4466.0,134.842,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,kmm_ridge,3533.0,12.9846,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,kmm_ridge,4290.0,455.7019,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2019,two_stage_tradaboost_r2,2373.0,2724.7722,977.3725,2209.7983,537.0,,751.0
+forward,pool of all other granaries,IADA Rompin,2020,two_stage_tradaboost_r2,4156.0,535.1583,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,two_stage_tradaboost_r2,4610.0,938.6516,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,two_stage_tradaboost_r2,4431.0,1137.6217,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,two_stage_tradaboost_r2,4466.0,535.9384,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,two_stage_tradaboost_r2,3533.0,396.3777,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,two_stage_tradaboost_r2,4290.0,328.1651,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2019,s_tradaboost_r2,2373.0,2607.5727,977.3725,2209.7983,537.0,,751.0
+forward,pool of all other granaries,IADA Rompin,2020,s_tradaboost_r2,4156.0,772.0107,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,s_tradaboost_r2,4610.0,1368.3296,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,s_tradaboost_r2,4431.0,934.6295,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,s_tradaboost_r2,4466.0,650.1889,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,s_tradaboost_r2,3533.0,405.8234,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,s_tradaboost_r2,4290.0,340.0566,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2020,delta_two_stage_tradaboost_r2,4156.0,1546.58,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,delta_two_stage_tradaboost_r2,4610.0,561.9234,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,delta_two_stage_tradaboost_r2,4431.0,321.8469,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,delta_two_stage_tradaboost_r2,4466.0,14.1208,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,delta_two_stage_tradaboost_r2,3533.0,971.049,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,delta_two_stage_tradaboost_r2,4290.0,741.0864,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2019,z_anomaly_transfer,2373.0,1171.7793,977.3725,2209.7983,537.0,,751.0
+forward,pool of all other granaries,IADA Rompin,2020,z_anomaly_transfer,4156.0,794.466,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,z_anomaly_transfer,4610.0,1999.9406,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,z_anomaly_transfer,4431.0,1941.2999,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,z_anomaly_transfer,4466.0,883.5985,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,z_anomaly_transfer,3533.0,387.0146,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,z_anomaly_transfer,4290.0,779.872,118.0604,470.6306,757.0,282.1071,562.875
+forward,pool of all other granaries,IADA Rompin,2019,tradaboost_r2,2373.0,3934.0176,977.3725,2209.7983,537.0,,751.0
+forward,pool of all other granaries,IADA Rompin,2020,tradaboost_r2,4156.0,508.6793,1028.8701,146.3682,1783.0,2247.3333,1282.3333
+forward,pool of all other granaries,IADA Rompin,2021,tradaboost_r2,4610.0,2053.4323,1213.7158,588.5663,454.0,936.5,1415.75
+forward,pool of all other granaries,IADA Rompin,2022,tradaboost_r2,4431.0,551.4146,958.4247,1435.0503,179.0,183.4,953.6
+forward,pool of all other granaries,IADA Rompin,2023,tradaboost_r2,4466.0,1498.3845,253.7157,499.8268,35.0,405.1333,829.6667
+forward,pool of all other granaries,IADA Rompin,2024,tradaboost_r2,3533.0,3035.4626,2365.5649,306.4136,933.0,1459.4286,221.8571
+forward,pool of all other granaries,IADA Rompin,2025,tradaboost_r2,4290.0,440.5968,118.0604,470.6306,757.0,282.1071,562.875
+loso,pool of all other granaries,IADA Seberang Perak,2017,detrended_residual_transfer,3180.0,346.2485,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,detrended_residual_transfer,3417.0,536.7148,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,detrended_residual_transfer,2923.0,199.561,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,detrended_residual_transfer,2774.0,569.5112,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,detrended_residual_transfer,2613.0,1063.9456,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,detrended_residual_transfer,3918.0,313.1525,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,detrended_residual_transfer,4479.0,751.5957,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,detrended_residual_transfer,3716.0,464.8601,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,detrended_residual_transfer,4603.0,637.9234,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,IADA Seberang Perak,2017,granary_intercept_ridge,3180.0,585.0497,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,granary_intercept_ridge,3417.0,79.9277,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,granary_intercept_ridge,2923.0,597.1945,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,granary_intercept_ridge,2774.0,804.1294,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,granary_intercept_ridge,2613.0,1098.3054,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,granary_intercept_ridge,3918.0,391.0885,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,granary_intercept_ridge,4479.0,989.8063,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,granary_intercept_ridge,3716.0,94.4722,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,granary_intercept_ridge,4603.0,1083.1516,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,IADA Seberang Perak,2017,kmm_ridge,3180.0,2279.248,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,kmm_ridge,3417.0,683.8729,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,kmm_ridge,2923.0,301.2686,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,kmm_ridge,2774.0,895.3181,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,kmm_ridge,2613.0,1481.8598,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,kmm_ridge,3918.0,8.0183,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,kmm_ridge,4479.0,509.2215,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,kmm_ridge,3716.0,112.5003,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,kmm_ridge,4603.0,118.2152,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,IADA Seberang Perak,2017,two_stage_tradaboost_r2,3180.0,843.6827,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,two_stage_tradaboost_r2,3417.0,438.1506,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,two_stage_tradaboost_r2,2923.0,782.8047,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,two_stage_tradaboost_r2,2774.0,1222.7972,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,two_stage_tradaboost_r2,2613.0,1159.0862,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,two_stage_tradaboost_r2,3918.0,145.2134,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,two_stage_tradaboost_r2,4479.0,586.5555,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,two_stage_tradaboost_r2,3716.0,197.204,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,two_stage_tradaboost_r2,4603.0,523.753,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,IADA Seberang Perak,2017,s_tradaboost_r2,3180.0,636.3059,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,s_tradaboost_r2,3417.0,229.8254,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,s_tradaboost_r2,2923.0,611.3256,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,s_tradaboost_r2,2774.0,1050.2562,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,s_tradaboost_r2,2613.0,907.717,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,s_tradaboost_r2,3918.0,345.6396,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,s_tradaboost_r2,4479.0,777.7778,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,s_tradaboost_r2,3716.0,98.0826,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,s_tradaboost_r2,4603.0,693.3922,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,IADA Seberang Perak,2017,delta_two_stage_tradaboost_r2,3180.0,375.375,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,delta_two_stage_tradaboost_r2,3417.0,199.348,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,delta_two_stage_tradaboost_r2,2923.0,470.2213,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,delta_two_stage_tradaboost_r2,2774.0,227.1769,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,delta_two_stage_tradaboost_r2,2613.0,259.7462,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,delta_two_stage_tradaboost_r2,3918.0,1245.559,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,delta_two_stage_tradaboost_r2,4479.0,572.803,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,delta_two_stage_tradaboost_r2,3716.0,770.0341,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,delta_two_stage_tradaboost_r2,4603.0,899.1891,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,IADA Seberang Perak,2017,z_anomaly_transfer,3180.0,712.9584,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,z_anomaly_transfer,3417.0,226.3613,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,z_anomaly_transfer,2923.0,704.9002,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,z_anomaly_transfer,2774.0,591.5707,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,z_anomaly_transfer,2613.0,1567.0099,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,z_anomaly_transfer,3918.0,492.3208,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,z_anomaly_transfer,4479.0,1057.1037,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,z_anomaly_transfer,3716.0,103.3384,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,z_anomaly_transfer,4603.0,1478.9035,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,IADA Seberang Perak,2017,tradaboost_r2,3180.0,813.3252,729.0287,1447.3775,,625.7143,375.375
+loso,pool of all other granaries,IADA Seberang Perak,2018,tradaboost_r2,3417.0,201.1924,1168.6416,866.8123,237.0,603.0451,108.75
+loso,pool of all other granaries,IADA Seberang Perak,2019,tradaboost_r2,2923.0,609.9659,443.9641,1021.4983,494.0,278.7162,664.5
+loso,pool of all other granaries,IADA Seberang Perak,2020,tradaboost_r2,2774.0,1701.4864,1370.3967,1671.1512,149.0,640.7962,832.125
+loso,pool of all other granaries,IADA Seberang Perak,2021,tradaboost_r2,2613.0,1727.849,1298.3636,1494.9367,161.0,1013.25,1013.25
+loso,pool of all other granaries,IADA Seberang Perak,2022,tradaboost_r2,3918.0,633.3017,569.0684,68.6394,1305.0,256.3376,454.875
+loso,pool of all other granaries,IADA Seberang Perak,2023,tradaboost_r2,4479.0,737.0855,344.9377,396.0619,561.0,734.3919,1086.0
+loso,pool of all other granaries,IADA Seberang Perak,2024,tradaboost_r2,3716.0,692.6419,494.6846,418.9194,763.0,460.0376,227.625
+loso,pool of all other granaries,IADA Seberang Perak,2025,tradaboost_r2,4603.0,863.2576,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2019,detrended_residual_transfer,2923.0,432.3143,259.5274,746.3016,494.0,,375.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,detrended_residual_transfer,2774.0,189.1656,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,detrended_residual_transfer,2613.0,38.4346,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,detrended_residual_transfer,3918.0,1384.7209,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,detrended_residual_transfer,4479.0,1274.4819,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,detrended_residual_transfer,3716.0,263.1927,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,detrended_residual_transfer,4603.0,637.9234,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2019,granary_intercept_ridge,2923.0,1089.0785,259.5274,746.3016,494.0,,375.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,granary_intercept_ridge,2774.0,688.2995,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,granary_intercept_ridge,2613.0,344.8561,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,granary_intercept_ridge,3918.0,799.6703,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,granary_intercept_ridge,4479.0,1164.72,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,granary_intercept_ridge,3716.0,138.8999,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,granary_intercept_ridge,4603.0,1083.1516,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2019,kmm_ridge,2923.0,163.3547,259.5274,746.3016,494.0,,375.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,kmm_ridge,2774.0,2146.8517,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,kmm_ridge,2613.0,1058.3314,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,kmm_ridge,3918.0,207.8714,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,kmm_ridge,4479.0,620.1045,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,kmm_ridge,3716.0,226.365,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,kmm_ridge,4603.0,118.2152,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2019,two_stage_tradaboost_r2,2923.0,1899.0875,259.5274,746.3016,494.0,,375.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,two_stage_tradaboost_r2,2774.0,1318.7755,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,two_stage_tradaboost_r2,2613.0,895.6112,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,two_stage_tradaboost_r2,3918.0,189.6958,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,two_stage_tradaboost_r2,4479.0,536.9127,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,two_stage_tradaboost_r2,3716.0,205.8756,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,two_stage_tradaboost_r2,4603.0,523.753,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2019,s_tradaboost_r2,2923.0,1482.1213,259.5274,746.3016,494.0,,375.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,s_tradaboost_r2,2774.0,672.2189,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,s_tradaboost_r2,2613.0,418.2689,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,s_tradaboost_r2,3918.0,804.4943,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,s_tradaboost_r2,4479.0,845.3725,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,s_tradaboost_r2,3716.0,157.4452,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,s_tradaboost_r2,4603.0,693.3922,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,delta_two_stage_tradaboost_r2,2774.0,169.8545,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,delta_two_stage_tradaboost_r2,2613.0,84.7675,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,delta_two_stage_tradaboost_r2,3918.0,1249.6993,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,delta_two_stage_tradaboost_r2,4479.0,619.4567,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,delta_two_stage_tradaboost_r2,3716.0,836.4478,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,delta_two_stage_tradaboost_r2,4603.0,899.1891,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2019,z_anomaly_transfer,2923.0,1877.0439,259.5274,746.3016,494.0,,375.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,z_anomaly_transfer,2774.0,571.0171,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,z_anomaly_transfer,2613.0,74.1426,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,z_anomaly_transfer,3918.0,1135.32,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,z_anomaly_transfer,4479.0,1346.5282,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,z_anomaly_transfer,3716.0,226.2637,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,z_anomaly_transfer,4603.0,1478.9035,1032.4514,390.8322,887.0,588.75,1225.5
+forward,pool of all other granaries,IADA Seberang Perak,2019,tradaboost_r2,2923.0,594.7784,259.5274,746.3016,494.0,,375.5
+forward,pool of all other granaries,IADA Seberang Perak,2020,tradaboost_r2,2774.0,1779.0376,484.583,2135.231,149.0,142.3333,399.3333
+forward,pool of all other granaries,IADA Seberang Perak,2021,tradaboost_r2,2613.0,219.3766,481.7794,703.7509,161.0,32.5,460.5
+forward,pool of all other granaries,IADA Seberang Perak,2022,tradaboost_r2,3918.0,1200.5701,1242.4393,59.7844,1305.0,1469.7,936.6
+forward,pool of all other granaries,IADA Seberang Perak,2023,tradaboost_r2,4479.0,553.613,919.0329,398.7642,561.0,1228.6,1341.5
+forward,pool of all other granaries,IADA Seberang Perak,2024,tradaboost_r2,3716.0,815.7973,477.9842,454.0597,763.0,268.7143,386.8571
+forward,pool of all other granaries,IADA Seberang Perak,2025,tradaboost_r2,4603.0,863.2576,1032.4514,390.8322,887.0,588.75,1225.5
+loso,pool of all other granaries,KADA,2017,detrended_residual_transfer,4448.0,472.5031,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,detrended_residual_transfer,4695.0,352.1564,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,detrended_residual_transfer,4032.0,434.2852,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,detrended_residual_transfer,4621.0,293.9945,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,detrended_residual_transfer,4874.0,654.9711,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,detrended_residual_transfer,4096.0,353.7437,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,detrended_residual_transfer,4095.0,23.1271,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,detrended_residual_transfer,3729.0,290.597,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,detrended_residual_transfer,3890.0,68.4458,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KADA,2017,granary_intercept_ridge,4448.0,130.4821,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,granary_intercept_ridge,4695.0,608.2995,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,granary_intercept_ridge,4032.0,190.2124,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,granary_intercept_ridge,4621.0,460.6753,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,granary_intercept_ridge,4874.0,606.2403,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,granary_intercept_ridge,4096.0,531.5047,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,granary_intercept_ridge,4095.0,222.674,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,granary_intercept_ridge,3729.0,598.0505,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,granary_intercept_ridge,3890.0,407.015,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KADA,2017,kmm_ridge,4448.0,174.4452,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,kmm_ridge,4695.0,816.1116,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,kmm_ridge,4032.0,182.7391,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,kmm_ridge,4621.0,770.6216,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,kmm_ridge,4874.0,893.5219,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,kmm_ridge,4096.0,645.6678,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,kmm_ridge,4095.0,567.689,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,kmm_ridge,3729.0,992.9189,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,kmm_ridge,3890.0,405.5075,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KADA,2017,two_stage_tradaboost_r2,4448.0,223.2776,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,two_stage_tradaboost_r2,4695.0,577.297,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,two_stage_tradaboost_r2,4032.0,43.0856,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,two_stage_tradaboost_r2,4621.0,534.3868,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,two_stage_tradaboost_r2,4874.0,669.3125,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,two_stage_tradaboost_r2,4096.0,399.3589,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,two_stage_tradaboost_r2,4095.0,113.2393,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,two_stage_tradaboost_r2,3729.0,521.0534,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,two_stage_tradaboost_r2,3890.0,221.1121,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KADA,2017,s_tradaboost_r2,4448.0,346.0965,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,s_tradaboost_r2,4695.0,623.8016,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,s_tradaboost_r2,4032.0,50.3429,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,s_tradaboost_r2,4621.0,532.4282,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,s_tradaboost_r2,4874.0,715.8711,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,s_tradaboost_r2,4096.0,398.8677,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,s_tradaboost_r2,4095.0,166.8159,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,s_tradaboost_r2,3729.0,517.488,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,s_tradaboost_r2,3890.0,233.3274,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KADA,2017,delta_two_stage_tradaboost_r2,4448.0,194.0,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,delta_two_stage_tradaboost_r2,4695.0,294.0835,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,delta_two_stage_tradaboost_r2,4032.0,554.3685,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,delta_two_stage_tradaboost_r2,4621.0,447.9724,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,delta_two_stage_tradaboost_r2,4874.0,280.1842,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,delta_two_stage_tradaboost_r2,4096.0,827.381,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,delta_two_stage_tradaboost_r2,4095.0,152.5462,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,delta_two_stage_tradaboost_r2,3729.0,220.6633,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,delta_two_stage_tradaboost_r2,3890.0,119.8601,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KADA,2017,z_anomaly_transfer,4448.0,367.2704,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,z_anomaly_transfer,4695.0,588.0692,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,z_anomaly_transfer,4032.0,260.2445,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,z_anomaly_transfer,4621.0,432.8891,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,z_anomaly_transfer,4874.0,744.9788,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,z_anomaly_transfer,4096.0,223.5629,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,z_anomaly_transfer,4095.0,335.6118,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,z_anomaly_transfer,3729.0,621.7211,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,z_anomaly_transfer,3890.0,458.8686,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KADA,2017,tradaboost_r2,4448.0,2149.4135,238.2691,328.4689,,315.25,194.0
+loso,pool of all other granaries,KADA,2018,tradaboost_r2,4695.0,1033.6928,629.5344,612.417,247.0,193.5263,471.875
+loso,pool of all other granaries,KADA,2019,tradaboost_r2,4032.0,231.2531,37.3705,103.9179,663.0,520.3649,274.0
+loso,pool of all other granaries,KADA,2020,tradaboost_r2,4621.0,162.2792,395.4864,610.9281,589.0,290.4013,388.625
+loso,pool of all other granaries,KADA,2021,tradaboost_r2,4874.0,656.2219,667.1576,695.3662,253.0,673.25,673.25
+loso,pool of all other granaries,KADA,2022,tradaboost_r2,4096.0,1183.5783,926.3959,358.0611,778.0,100.2102,202.0
+loso,pool of all other granaries,KADA,2023,tradaboost_r2,4095.0,842.4851,1.272,83.3082,1.0,4.5541,203.125
+loso,pool of all other granaries,KADA,2024,tradaboost_r2,3729.0,727.6698,613.3178,567.1365,366.0,365.5564,614.875
+loso,pool of all other granaries,KADA,2025,tradaboost_r2,3890.0,904.3527,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2019,detrended_residual_transfer,4032.0,750.083,730.722,939.0357,663.0,,539.5
+forward,pool of all other granaries,KADA,2020,detrended_residual_transfer,4621.0,519.6896,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,detrended_residual_transfer,4874.0,504.88,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,detrended_residual_transfer,4096.0,704.792,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,detrended_residual_transfer,4095.0,294.173,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,detrended_residual_transfer,3729.0,344.0,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,detrended_residual_transfer,3890.0,68.4458,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2019,granary_intercept_ridge,4032.0,1842.0276,730.722,939.0357,663.0,,539.5
+forward,pool of all other granaries,KADA,2020,granary_intercept_ridge,4621.0,512.1734,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,granary_intercept_ridge,4874.0,458.5914,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,granary_intercept_ridge,4096.0,603.9747,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,granary_intercept_ridge,4095.0,399.9307,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,granary_intercept_ridge,3729.0,796.8834,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,granary_intercept_ridge,3890.0,407.015,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2019,kmm_ridge,4032.0,1463.0107,730.722,939.0357,663.0,,539.5
+forward,pool of all other granaries,KADA,2020,kmm_ridge,4621.0,503.3023,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,kmm_ridge,4874.0,3319.6512,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,kmm_ridge,4096.0,148.4372,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,kmm_ridge,4095.0,737.6464,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,kmm_ridge,3729.0,1396.712,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,kmm_ridge,3890.0,405.5075,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2019,two_stage_tradaboost_r2,4032.0,1898.8227,730.722,939.0357,663.0,,539.5
+forward,pool of all other granaries,KADA,2020,two_stage_tradaboost_r2,4621.0,481.9273,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,two_stage_tradaboost_r2,4874.0,668.5234,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,two_stage_tradaboost_r2,4096.0,266.941,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,two_stage_tradaboost_r2,4095.0,213.1175,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,two_stage_tradaboost_r2,3729.0,550.2222,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,two_stage_tradaboost_r2,3890.0,221.1121,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2019,s_tradaboost_r2,4032.0,1504.6404,730.722,939.0357,663.0,,539.5
+forward,pool of all other granaries,KADA,2020,s_tradaboost_r2,4621.0,251.5816,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,s_tradaboost_r2,4874.0,615.8411,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,s_tradaboost_r2,4096.0,534.2937,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,s_tradaboost_r2,4095.0,463.7719,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,s_tradaboost_r2,3729.0,553.5445,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,s_tradaboost_r2,3890.0,233.3274,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2020,delta_two_stage_tradaboost_r2,4621.0,462.8001,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,delta_two_stage_tradaboost_r2,4874.0,370.6102,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,delta_two_stage_tradaboost_r2,4096.0,931.5356,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,delta_two_stage_tradaboost_r2,4095.0,58.2606,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,delta_two_stage_tradaboost_r2,3729.0,265.7347,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,delta_two_stage_tradaboost_r2,3890.0,119.8601,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2019,z_anomaly_transfer,4032.0,2196.2879,730.722,939.0357,663.0,,539.5
+forward,pool of all other granaries,KADA,2020,z_anomaly_transfer,4621.0,350.2104,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,z_anomaly_transfer,4874.0,406.0536,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,z_anomaly_transfer,4096.0,531.0282,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,z_anomaly_transfer,4095.0,562.8902,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,z_anomaly_transfer,3729.0,758.5969,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,z_anomaly_transfer,3890.0,458.8686,692.9279,116.5445,161.0,27.25,433.75
+forward,pool of all other granaries,KADA,2019,tradaboost_r2,4032.0,249.1952,730.722,939.0357,663.0,,539.5
+forward,pool of all other granaries,KADA,2020,tradaboost_r2,4621.0,314.0833,156.6152,942.5033,589.0,645.3333,229.3333
+forward,pool of all other granaries,KADA,2021,tradaboost_r2,4874.0,352.8873,509.6885,654.0637,253.0,461.0,425.0
+forward,pool of all other granaries,KADA,2022,tradaboost_r2,4096.0,892.8211,950.4378,359.0414,778.0,671.4,438.0
+forward,pool of all other granaries,KADA,2023,tradaboost_r2,4095.0,1142.4756,575.537,207.4567,1.0,302.6,366.0
+forward,pool of all other granaries,KADA,2024,tradaboost_r2,3729.0,527.4199,645.2539,680.743,366.0,477.5714,679.7143
+forward,pool of all other granaries,KADA,2025,tradaboost_r2,3890.0,904.3527,692.9279,116.5445,161.0,27.25,433.75
+loso,pool of all other granaries,KETARA,2017,detrended_residual_transfer,5172.0,326.0683,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,detrended_residual_transfer,5349.0,158.2331,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,detrended_residual_transfer,5162.0,37.4406,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,detrended_residual_transfer,5407.0,792.3512,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,detrended_residual_transfer,5218.0,523.0062,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,detrended_residual_transfer,4410.0,241.5318,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,detrended_residual_transfer,3884.0,773.7165,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,detrended_residual_transfer,4059.0,195.6459,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,detrended_residual_transfer,4157.0,197.2168,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,KETARA,2017,granary_intercept_ridge,5172.0,513.8111,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,granary_intercept_ridge,5349.0,934.3842,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,granary_intercept_ridge,5162.0,438.8212,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,granary_intercept_ridge,5407.0,969.7346,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,granary_intercept_ridge,5218.0,593.1304,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,granary_intercept_ridge,4410.0,634.4447,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,granary_intercept_ridge,3884.0,1063.3276,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,granary_intercept_ridge,4059.0,962.9502,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,granary_intercept_ridge,4157.0,503.8598,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,KETARA,2017,kmm_ridge,5172.0,378.654,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,kmm_ridge,5349.0,1872.6917,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,kmm_ridge,5162.0,1582.3136,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,kmm_ridge,5407.0,592.5559,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,kmm_ridge,5218.0,876.5066,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,kmm_ridge,4410.0,680.1543,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,kmm_ridge,3884.0,970.0158,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,kmm_ridge,4059.0,1366.1638,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,kmm_ridge,4157.0,293.9519,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,KETARA,2017,two_stage_tradaboost_r2,5172.0,907.4438,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,two_stage_tradaboost_r2,5349.0,1247.0732,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,two_stage_tradaboost_r2,5162.0,753.528,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,two_stage_tradaboost_r2,5407.0,936.1963,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,two_stage_tradaboost_r2,5218.0,1103.4411,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,two_stage_tradaboost_r2,4410.0,336.5595,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,two_stage_tradaboost_r2,3884.0,794.8306,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,two_stage_tradaboost_r2,4059.0,740.9032,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,two_stage_tradaboost_r2,4157.0,103.4448,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,KETARA,2017,s_tradaboost_r2,5172.0,794.0416,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,s_tradaboost_r2,5349.0,1060.8163,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,s_tradaboost_r2,5162.0,635.2718,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,s_tradaboost_r2,5407.0,1139.2817,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,s_tradaboost_r2,5218.0,871.4557,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,s_tradaboost_r2,4410.0,205.4457,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,s_tradaboost_r2,3884.0,912.1832,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,s_tradaboost_r2,4059.0,870.6531,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,s_tradaboost_r2,4157.0,273.3154,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,KETARA,2017,delta_two_stage_tradaboost_r2,5172.0,466.25,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,delta_two_stage_tradaboost_r2,5349.0,232.2554,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,delta_two_stage_tradaboost_r2,5162.0,175.0604,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,delta_two_stage_tradaboost_r2,5407.0,507.8457,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,delta_two_stage_tradaboost_r2,5218.0,145.5593,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,delta_two_stage_tradaboost_r2,4410.0,716.2,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,delta_two_stage_tradaboost_r2,3884.0,392.949,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,delta_two_stage_tradaboost_r2,4059.0,177.0358,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,delta_two_stage_tradaboost_r2,4157.0,135.2954,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,KETARA,2017,z_anomaly_transfer,5172.0,560.4459,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,z_anomaly_transfer,5349.0,642.9412,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,z_anomaly_transfer,5162.0,518.7283,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,z_anomaly_transfer,5407.0,955.1058,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,z_anomaly_transfer,5218.0,233.4896,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,z_anomaly_transfer,4410.0,432.273,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,z_anomaly_transfer,3884.0,1074.647,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,z_anomaly_transfer,4059.0,821.7757,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,z_anomaly_transfer,4157.0,593.6082,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,KETARA,2017,tradaboost_r2,5172.0,573.897,315.7161,1213.3283,,564.25,466.25
+loso,pool of all other granaries,KETARA,2018,tradaboost_r2,5349.0,639.4841,297.2229,1426.9451,177.0,23.406,665.375
+loso,pool of all other granaries,KETARA,2019,tradaboost_r2,5162.0,246.4257,824.9011,623.4557,187.0,26.3649,455.0
+loso,pool of all other granaries,KETARA,2020,tradaboost_r2,5407.0,1478.6322,1514.0493,613.1421,245.0,525.1656,730.625
+loso,pool of all other granaries,KETARA,2021,tradaboost_r2,5218.0,825.1218,330.6238,1399.3113,189.0,518.0,518.0
+loso,pool of all other granaries,KETARA,2022,tradaboost_r2,4410.0,543.019,537.1017,458.4593,808.0,179.051,391.0
+loso,pool of all other granaries,KETARA,2023,tradaboost_r2,3884.0,1865.0927,2205.0907,686.9507,526.0,596.9054,982.75
+loso,pool of all other granaries,KETARA,2024,tradaboost_r2,4059.0,1017.0091,1397.5386,1056.1909,175.0,168.3684,785.875
+loso,pool of all other granaries,KETARA,2025,tradaboost_r2,4157.0,107.1405,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2019,detrended_residual_transfer,5162.0,226.0471,1084.861,500.1321,187.0,,98.5
+forward,pool of all other granaries,KETARA,2020,detrended_residual_transfer,5407.0,215.3729,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,detrended_residual_transfer,5218.0,158.3026,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,detrended_residual_transfer,4410.0,935.0181,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,detrended_residual_transfer,3884.0,906.5487,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,detrended_residual_transfer,4059.0,106.1279,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,detrended_residual_transfer,4157.0,197.2168,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2019,granary_intercept_ridge,5162.0,1029.9284,1084.861,500.1321,187.0,,98.5
+forward,pool of all other granaries,KETARA,2020,granary_intercept_ridge,5407.0,457.3767,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,granary_intercept_ridge,5218.0,431.9314,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,granary_intercept_ridge,4410.0,1016.1568,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,granary_intercept_ridge,3884.0,1149.69,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,granary_intercept_ridge,4059.0,1098.5263,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,granary_intercept_ridge,4157.0,503.8598,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2019,kmm_ridge,5162.0,2698.2146,1084.861,500.1321,187.0,,98.5
+forward,pool of all other granaries,KETARA,2020,kmm_ridge,5407.0,855.9199,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,kmm_ridge,5218.0,856.2397,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,kmm_ridge,4410.0,1295.1396,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,kmm_ridge,3884.0,1822.0915,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,kmm_ridge,4059.0,2138.7613,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,kmm_ridge,4157.0,293.9519,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2019,two_stage_tradaboost_r2,5162.0,193.0235,1084.861,500.1321,187.0,,98.5
+forward,pool of all other granaries,KETARA,2020,two_stage_tradaboost_r2,5407.0,429.1436,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,two_stage_tradaboost_r2,5218.0,1057.8914,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,two_stage_tradaboost_r2,4410.0,491.5343,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,two_stage_tradaboost_r2,3884.0,758.5441,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,two_stage_tradaboost_r2,4059.0,792.5556,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,two_stage_tradaboost_r2,4157.0,103.4448,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2019,s_tradaboost_r2,5162.0,49.3984,1084.861,500.1321,187.0,,98.5
+forward,pool of all other granaries,KETARA,2020,s_tradaboost_r2,5407.0,564.0009,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,s_tradaboost_r2,5218.0,749.1849,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,s_tradaboost_r2,4410.0,572.2994,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,s_tradaboost_r2,3884.0,961.8672,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,s_tradaboost_r2,4059.0,853.7639,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,s_tradaboost_r2,4157.0,273.3154,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2020,delta_two_stage_tradaboost_r2,5407.0,268.3734,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,delta_two_stage_tradaboost_r2,5218.0,175.4166,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,delta_two_stage_tradaboost_r2,4410.0,1012.9103,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,delta_two_stage_tradaboost_r2,3884.0,395.061,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,delta_two_stage_tradaboost_r2,4059.0,207.7559,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,delta_two_stage_tradaboost_r2,4157.0,135.2954,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2019,z_anomaly_transfer,5162.0,989.1927,1084.861,500.1321,187.0,,98.5
+forward,pool of all other granaries,KETARA,2020,z_anomaly_transfer,5407.0,90.8116,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,z_anomaly_transfer,5218.0,5.8435,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,z_anomaly_transfer,4410.0,896.1993,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,z_anomaly_transfer,3884.0,1242.9222,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,z_anomaly_transfer,4059.0,902.538,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,z_anomaly_transfer,4157.0,593.6082,385.0565,86.6201,98.0,265.1429,675.625
+forward,pool of all other granaries,KETARA,2019,tradaboost_r2,5162.0,664.474,1084.861,500.1321,187.0,,98.5
+forward,pool of all other granaries,KETARA,2020,tradaboost_r2,5407.0,1529.7501,301.8331,882.087,245.0,189.3333,179.3333
+forward,pool of all other granaries,KETARA,2021,tradaboost_r2,5218.0,24.571,67.1602,1278.9638,189.0,184.0,54.5
+forward,pool of all other granaries,KETARA,2022,tradaboost_r2,4410.0,795.1157,812.8783,699.0918,808.0,896.6,851.6
+forward,pool of all other granaries,KETARA,2023,tradaboost_r2,3884.0,2262.823,2115.4942,509.1079,526.0,839.8667,1235.6667
+forward,pool of all other granaries,KETARA,2024,tradaboost_r2,4059.0,1087.2705,1167.5187,1087.5181,175.0,71.8571,884.1429
+forward,pool of all other granaries,KETARA,2025,tradaboost_r2,4157.0,107.1405,385.0565,86.6201,98.0,265.1429,675.625
+loso,pool of all other granaries,MADA,2017,detrended_residual_transfer,4841.0,393.9407,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,detrended_residual_transfer,5111.0,375.0835,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,detrended_residual_transfer,4933.0,225.1831,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,detrended_residual_transfer,4833.0,234.5793,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,detrended_residual_transfer,4192.0,267.836,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,detrended_residual_transfer,4240.0,179.2541,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,detrended_residual_transfer,3878.0,242.2161,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,detrended_residual_transfer,3949.0,46.8892,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,detrended_residual_transfer,4014.0,264.7164,274.412,118.8425,65.0,327.3571,483.125
+loso,pool of all other granaries,MADA,2017,granary_intercept_ridge,4841.0,505.5522,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,granary_intercept_ridge,5111.0,482.7729,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,granary_intercept_ridge,4933.0,593.2614,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,granary_intercept_ridge,4833.0,607.5203,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,granary_intercept_ridge,4192.0,226.4443,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,granary_intercept_ridge,4240.0,392.1305,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,granary_intercept_ridge,3878.0,671.7436,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,granary_intercept_ridge,3949.0,424.6675,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,granary_intercept_ridge,4014.0,462.8504,274.412,118.8425,65.0,327.3571,483.125
+loso,pool of all other granaries,MADA,2017,kmm_ridge,4841.0,616.5641,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,kmm_ridge,5111.0,1207.0645,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,kmm_ridge,4933.0,245.1476,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,kmm_ridge,4833.0,231.7388,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,kmm_ridge,4192.0,64.9718,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,kmm_ridge,4240.0,629.7898,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,kmm_ridge,3878.0,2474.7171,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,kmm_ridge,3949.0,295.6292,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,kmm_ridge,4014.0,311.3228,274.412,118.8425,65.0,327.3571,483.125
+loso,pool of all other granaries,MADA,2017,two_stage_tradaboost_r2,4841.0,646.7073,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,two_stage_tradaboost_r2,5111.0,684.584,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,two_stage_tradaboost_r2,4933.0,564.2079,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,two_stage_tradaboost_r2,4833.0,549.0995,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,two_stage_tradaboost_r2,4192.0,47.511,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,two_stage_tradaboost_r2,4240.0,524.5894,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,two_stage_tradaboost_r2,3878.0,318.7608,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,two_stage_tradaboost_r2,3949.0,267.1563,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,two_stage_tradaboost_r2,4014.0,257.5787,274.412,118.8425,65.0,327.3571,483.125
+loso,pool of all other granaries,MADA,2017,s_tradaboost_r2,4841.0,673.1787,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,s_tradaboost_r2,5111.0,711.789,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,s_tradaboost_r2,4933.0,610.4315,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,s_tradaboost_r2,4833.0,491.089,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,s_tradaboost_r2,4192.0,181.3799,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,s_tradaboost_r2,4240.0,520.8845,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,s_tradaboost_r2,3878.0,251.9194,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,s_tradaboost_r2,3949.0,431.9917,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,s_tradaboost_r2,4014.0,366.0978,274.412,118.8425,65.0,327.3571,483.125
+loso,pool of all other granaries,MADA,2017,delta_two_stage_tradaboost_r2,4841.0,447.25,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,delta_two_stage_tradaboost_r2,5111.0,300.1042,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,delta_two_stage_tradaboost_r2,4933.0,90.3888,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,delta_two_stage_tradaboost_r2,4833.0,223.0508,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,delta_two_stage_tradaboost_r2,4192.0,574.1753,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,delta_two_stage_tradaboost_r2,4240.0,46.691,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,delta_two_stage_tradaboost_r2,3878.0,158.3019,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,delta_two_stage_tradaboost_r2,3949.0,4.0276,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,delta_two_stage_tradaboost_r2,4014.0,128.1105,274.412,118.8425,65.0,327.3571,483.125
+loso,pool of all other granaries,MADA,2017,z_anomaly_transfer,4841.0,328.6074,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,z_anomaly_transfer,5111.0,710.2125,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,z_anomaly_transfer,4933.0,597.276,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,z_anomaly_transfer,4833.0,472.3618,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,z_anomaly_transfer,4192.0,278.6862,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,z_anomaly_transfer,4240.0,147.4554,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,z_anomaly_transfer,3878.0,351.8833,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,z_anomaly_transfer,3949.0,546.0088,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,z_anomaly_transfer,4014.0,515.2343,274.412,118.8425,65.0,327.3571,483.125
+loso,pool of all other granaries,MADA,2017,tradaboost_r2,4841.0,208.0747,264.0304,897.5412,,378.6071,447.25
+loso,pool of all other granaries,MADA,2018,tradaboost_r2,5111.0,480.9808,295.6947,593.4502,270.0,260.8045,751.0
+loso,pool of all other granaries,MADA,2019,tradaboost_r2,4933.0,1055.1083,445.5374,547.3681,178.0,210.3919,550.75
+loso,pool of all other granaries,MADA,2020,tradaboost_r2,4833.0,225.4679,889.0172,573.7518,100.0,265.1529,438.25
+loso,pool of all other granaries,MADA,2021,tradaboost_r2,4192.0,18.3695,90.2482,48.8602,641.0,282.875,282.875
+loso,pool of all other granaries,MADA,2022,tradaboost_r2,4240.0,1188.4073,612.9371,465.8902,48.0,51.7771,228.875
+loso,pool of all other granaries,MADA,2023,tradaboost_r2,3878.0,3878.0,2100.4954,517.5055,362.0,302.6892,636.125
+loso,pool of all other granaries,MADA,2024,tradaboost_r2,3949.0,220.6217,623.09,62.0493,71.0,26.5188,556.25
+loso,pool of all other granaries,MADA,2025,tradaboost_r2,4014.0,422.2455,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2019,detrended_residual_transfer,4933.0,136.5159,345.4815,406.4992,178.0,,43.0
+forward,pool of all other granaries,MADA,2020,detrended_residual_transfer,4833.0,175.6201,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,detrended_residual_transfer,4192.0,623.3416,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,detrended_residual_transfer,4240.0,157.8459,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,detrended_residual_transfer,3878.0,65.4903,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,detrended_residual_transfer,3949.0,104.9999,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,detrended_residual_transfer,4014.0,264.7164,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2019,granary_intercept_ridge,4933.0,453.935,345.4815,406.4992,178.0,,43.0
+forward,pool of all other granaries,MADA,2020,granary_intercept_ridge,4833.0,292.1269,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,granary_intercept_ridge,4192.0,700.5951,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,granary_intercept_ridge,4240.0,650.1683,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,granary_intercept_ridge,3878.0,601.4981,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,granary_intercept_ridge,3949.0,649.4744,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,granary_intercept_ridge,4014.0,462.8504,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2019,kmm_ridge,4933.0,1168.4852,345.4815,406.4992,178.0,,43.0
+forward,pool of all other granaries,MADA,2020,kmm_ridge,4833.0,1470.1345,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,kmm_ridge,4192.0,1176.4373,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,kmm_ridge,4240.0,337.1497,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,kmm_ridge,3878.0,181.6626,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,kmm_ridge,3949.0,304.5814,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,kmm_ridge,4014.0,311.3228,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2019,two_stage_tradaboost_r2,4933.0,255.532,345.4815,406.4992,178.0,,43.0
+forward,pool of all other granaries,MADA,2020,two_stage_tradaboost_r2,4833.0,50.0612,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,two_stage_tradaboost_r2,4192.0,304.8223,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,two_stage_tradaboost_r2,4240.0,679.2128,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,two_stage_tradaboost_r2,3878.0,445.194,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,two_stage_tradaboost_r2,3949.0,292.551,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,two_stage_tradaboost_r2,4014.0,257.5787,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2019,s_tradaboost_r2,4933.0,730.5035,345.4815,406.4992,178.0,,43.0
+forward,pool of all other granaries,MADA,2020,s_tradaboost_r2,4833.0,96.5871,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,s_tradaboost_r2,4192.0,536.4047,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,s_tradaboost_r2,4240.0,728.9414,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,s_tradaboost_r2,3878.0,335.9946,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,s_tradaboost_r2,3949.0,487.558,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,s_tradaboost_r2,4014.0,366.0978,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2020,delta_two_stage_tradaboost_r2,4833.0,210.0752,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,delta_two_stage_tradaboost_r2,4192.0,711.4707,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,delta_two_stage_tradaboost_r2,4240.0,18.7722,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,delta_two_stage_tradaboost_r2,3878.0,160.0048,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,delta_two_stage_tradaboost_r2,3949.0,28.6954,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,delta_two_stage_tradaboost_r2,4014.0,128.1105,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2019,z_anomaly_transfer,4933.0,496.7297,345.4815,406.4992,178.0,,43.0
+forward,pool of all other granaries,MADA,2020,z_anomaly_transfer,4833.0,161.9025,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,z_anomaly_transfer,4192.0,737.9442,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,z_anomaly_transfer,4240.0,567.4674,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,z_anomaly_transfer,3878.0,832.3929,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,z_anomaly_transfer,3949.0,736.0041,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,z_anomaly_transfer,4014.0,515.2343,274.412,118.8425,65.0,327.3571,483.125
+forward,pool of all other granaries,MADA,2019,tradaboost_r2,4933.0,134.4928,345.4815,406.4992,178.0,,43.0
+forward,pool of all other granaries,MADA,2020,tradaboost_r2,4833.0,227.4265,12.2478,1696.1324,100.0,220.6667,128.6667
+forward,pool of all other granaries,MADA,2021,tradaboost_r2,4192.0,691.1947,703.6168,188.4724,641.0,687.0,737.5
+forward,pool of all other granaries,MADA,2022,tradaboost_r2,4240.0,1376.3923,672.6342,691.9063,48.0,69.2,542.0
+forward,pool of all other granaries,MADA,2023,tradaboost_r2,3878.0,2235.3738,1863.1534,469.4452,362.0,227.4667,813.6667
+forward,pool of all other granaries,MADA,2024,tradaboost_r2,3949.0,505.7917,684.1496,24.5761,71.0,141.0,626.4286
+forward,pool of all other granaries,MADA,2025,tradaboost_r2,4014.0,422.2455,274.412,118.8425,65.0,327.3571,483.125

@@ -1,0 +1,81 @@
+strategy,method,comparison,n_pairs,n_granaries,mean_diff_kg_ha,relative_pct,ci95_low,ci95_high,cluster_ci95_low,cluster_ci95_high,wilcoxon_p_two_sided,wilcoxon_p_less,pct_pairs_transfer_better,passed
+forward,delta_two_stage_tradaboost_r2,Delta_NT,45,9,-211.4292,-32.4735,-359.341,-77.9416,-341.9948,-80.2601,0.0209,0.0105,60.0,True
+forward,delta_two_stage_tradaboost_r2,Delta_DS,45,9,-595.9901,-57.5478,-749.7261,-439.9506,-751.014,-423.2408,0.0,0.0,86.6667,False
+forward,delta_two_stage_tradaboost_r2,vs persistence,45,9,95.5644,27.7732,46.9674,149.0677,57.1569,134.9817,0.0004,0.9998,24.4444,False
+forward,delta_two_stage_tradaboost_r2,vs season trend,45,9,42.4309,10.6819,-25.3379,107.5671,18.9902,69.1736,0.1563,0.9235,44.4444,False
+forward,delta_two_stage_tradaboost_r2,vs target mean,45,9,-64.4544,-12.7858,-172.891,47.7754,-177.9982,43.266,0.2042,0.1021,60.0,False
+forward,detrended_residual_transfer,Delta_NT,63,9,-189.4534,-30.7969,-306.656,-73.5331,-288.7378,-99.9048,0.0054,0.0027,63.4921,True
+forward,detrended_residual_transfer,Delta_DS,63,9,-677.1102,-61.3977,-806.8739,-538.902,-815.3264,-504.8756,0.0,0.0,85.7143,False
+forward,detrended_residual_transfer,vs persistence,63,9,74.4156,21.1828,17.1457,131.9955,41.8902,118.3951,0.0031,0.9984,31.746,False
+forward,detrended_residual_transfer,vs season trend,54,9,11.5774,2.7757,-16.1933,38.6071,0.4633,23.2034,0.4669,0.7666,50.0,False
+forward,detrended_residual_transfer,vs target mean,63,9,-40.0026,-8.5894,-118.2748,47.9173,-100.1675,13.0147,0.1486,0.0743,57.1429,False
+forward,granary_intercept_ridge,Delta_NT,63,9,68.8114,11.1857,-71.7368,212.5685,-27.201,143.1162,0.051,0.9745,38.0952,False
+forward,granary_intercept_ridge,Delta_DS,63,9,-418.8454,-37.9792,-546.646,-289.1654,-589.452,-234.2451,0.0,0.0,77.7778,False
+forward,granary_intercept_ridge,vs persistence,63,9,332.6804,94.6994,215.0351,465.1527,214.315,464.6777,0.0,1.0,19.0476,False
+forward,granary_intercept_ridge,vs season trend,54,9,178.4184,42.7754,61.9095,300.0943,58.0935,326.3058,0.0011,0.9995,25.9259,False
+forward,granary_intercept_ridge,vs target mean,63,9,218.2622,46.8656,123.6911,330.8514,134.9736,308.4901,0.0003,0.9998,31.746,False
+forward,kmm_ridge,Delta_NT,63,9,163.8269,26.6311,32.8572,299.9725,62.5171,262.0793,0.0003,0.9998,28.5714,False
+forward,kmm_ridge,Delta_DS,63,9,-323.8299,-29.3636,-455.6538,-195.1432,-477.5696,-143.6795,0.0,0.0,71.4286,False
+forward,kmm_ridge,vs persistence,63,9,427.6959,121.7461,314.7281,547.2884,316.9845,557.2684,0.0,1.0,12.6984,False
+forward,kmm_ridge,vs season trend,54,9,284.7181,68.2605,170.2219,411.1489,182.5174,412.5593,0.0,1.0,14.8148,False
+forward,kmm_ridge,vs target mean,63,9,313.2777,67.2674,200.2348,430.8632,234.4372,407.6057,0.0,1.0,22.2222,False
+forward,s_tradaboost_r2,Delta_NT,63,9,43.2204,7.0258,-110.4345,202.7116,-35.3969,122.2194,0.2886,0.8557,47.619,False
+forward,s_tradaboost_r2,Delta_DS,63,9,-444.4364,-40.2997,-564.5319,-325.1659,-570.851,-294.3025,0.0,0.0,80.9524,False
+forward,s_tradaboost_r2,vs persistence,63,9,307.0894,87.4148,186.286,437.4874,226.6078,400.6212,0.0,1.0,23.8095,False
+forward,s_tradaboost_r2,vs season trend,54,9,145.7679,34.9475,26.1939,265.5033,40.6391,255.3014,0.0061,0.9969,25.9259,False
+forward,s_tradaboost_r2,vs target mean,63,9,192.6712,41.3706,87.6979,313.7175,111.7925,269.0269,0.0118,0.9941,41.2698,False
+forward,tradaboost_r2,Delta_NT,63,9,16.5602,2.692,-106.7377,135.3096,-68.9804,86.5518,0.2645,0.8678,41.2698,False
+forward,tradaboost_r2,Delta_DS,63,9,-471.0966,-42.7172,-614.99,-319.8042,-629.2291,-288.3488,0.0,0.0,79.3651,False
+forward,tradaboost_r2,vs persistence,63,9,280.4292,79.8258,170.4321,394.5585,172.3684,402.5053,0.0,1.0,28.5714,False
+forward,tradaboost_r2,vs season trend,54,9,161.2296,38.6544,54.6588,275.0791,59.894,292.1453,0.0077,0.9961,33.3333,False
+forward,tradaboost_r2,vs target mean,63,9,166.011,35.6461,79.1221,258.1452,97.3075,242.3178,0.0043,0.9978,38.0952,False
+forward,two_stage_tradaboost_r2,Delta_NT,63,9,45.4127,7.3821,-105.9784,204.4865,-36.4633,124.7642,0.2981,0.851,47.619,False
+forward,two_stage_tradaboost_r2,Delta_DS,63,9,-442.2441,-40.1009,-560.0049,-323.7246,-570.7141,-291.9912,0.0,0.0,82.5397,False
+forward,two_stage_tradaboost_r2,vs persistence,63,9,309.2817,88.0388,190.2759,438.5101,230.1657,405.032,0.0,1.0,23.8095,False
+forward,two_stage_tradaboost_r2,vs season trend,54,9,148.3203,35.5594,31.4697,266.4398,40.4958,264.3895,0.0048,0.9976,29.6296,False
+forward,two_stage_tradaboost_r2,vs target mean,63,9,194.8635,41.8414,90.2513,316.224,111.8248,273.2226,0.0102,0.9949,38.0952,False
+forward,z_anomaly_transfer,Delta_NT,63,9,4.7507,0.7723,-113.2705,113.5406,-85.0718,88.0809,0.3809,0.8096,44.4444,False
+forward,z_anomaly_transfer,Delta_DS,63,9,-482.9061,-43.788,-615.6403,-344.7942,-627.5062,-325.7101,0.0,0.0,80.9524,False
+forward,z_anomaly_transfer,vs persistence,63,9,268.6197,76.4641,161.8193,379.5817,171.6217,377.7938,0.0,1.0,25.3968,False
+forward,z_anomaly_transfer,vs season trend,54,9,175.9641,42.187,65.3864,290.1889,90.8484,270.5086,0.0016,0.9992,31.4815,False
+forward,z_anomaly_transfer,vs target mean,63,9,154.2015,33.1104,75.8903,245.0928,83.5353,228.7061,0.0018,0.9991,33.3333,False
+loso,delta_two_stage_tradaboost_r2,Delta_NT,81,9,-198.9041,-35.0091,-339.4014,-79.444,-351.2628,-60.0724,0.06,0.03,50.6173,True
+loso,delta_two_stage_tradaboost_r2,Delta_DS,81,9,-726.5785,-66.3043,-832.176,-622.3306,-805.5781,-660.1013,0.0,0.0,95.0617,False
+loso,delta_two_stage_tradaboost_r2,vs persistence,72,9,29.165,8.5184,-11.1468,70.5274,8.8389,52.5215,0.2364,0.8818,40.2778,False
+loso,delta_two_stage_tradaboost_r2,vs season trend,81,9,31.2884,9.2581,-21.6806,84.4939,-11.082,76.8297,0.447,0.7765,46.9136,False
+loso,delta_two_stage_tradaboost_r2,vs target mean,81,9,-60.9768,-14.1733,-127.2254,8.3717,-134.5071,6.1974,0.0476,0.0238,54.321,False
+loso,detrended_residual_transfer,Delta_NT,81,9,-206.5999,-36.3636,-329.5915,-99.9596,-341.0618,-82.6903,0.0007,0.0004,61.7284,True
+loso,detrended_residual_transfer,Delta_DS,81,9,-734.2742,-67.0066,-826.8576,-642.6932,-817.8678,-659.699,0.0,0.0,93.8272,False
+loso,detrended_residual_transfer,vs persistence,72,9,18.9137,5.5243,-50.5292,95.99,-15.1973,61.6909,0.49,0.755,45.8333,False
+loso,detrended_residual_transfer,vs season trend,81,9,23.5927,6.981,2.5067,45.5398,0.1224,46.3079,0.0593,0.9703,41.9753,False
+loso,detrended_residual_transfer,vs target mean,81,9,-68.6725,-15.9621,-120.087,-17.8111,-137.9119,-8.0585,0.0156,0.0078,59.2593,False
+loso,granary_intercept_ridge,Delta_NT,81,9,-56.9246,-10.0193,-170.3981,32.6496,-168.171,41.4353,0.4555,0.7722,39.5062,False
+loso,granary_intercept_ridge,Delta_DS,81,9,-584.599,-53.3479,-675.863,-492.3264,-713.9382,-459.0999,0.0,0.0,93.8272,False
+loso,granary_intercept_ridge,vs persistence,72,9,176.1494,51.4493,82.8786,279.5905,83.0509,282.2967,0.0008,0.9996,29.1667,False
+loso,granary_intercept_ridge,vs season trend,81,9,173.2679,51.2692,108.4454,237.2682,78.078,265.5403,0.0,1.0,24.6914,False
+loso,granary_intercept_ridge,vs target mean,81,9,81.0027,18.8281,36.6517,127.5914,42.9786,111.1324,0.0049,0.9975,40.7407,False
+loso,kmm_ridge,Delta_NT,81,9,37.2847,6.5625,-74.5565,129.3571,-96.689,164.6973,0.0035,0.9983,37.037,False
+loso,kmm_ridge,Delta_DS,81,9,-490.3897,-44.7508,-588.887,-392.6012,-600.8758,-384.7316,0.0,0.0,88.8889,False
+loso,kmm_ridge,vs persistence,72,9,268.2797,78.3584,163.6889,377.4819,175.295,373.9237,0.0,1.0,23.6111,False
+loso,kmm_ridge,vs season trend,81,9,267.4773,79.1454,197.7899,343.9537,170.3299,369.477,0.0,1.0,17.284,False
+loso,kmm_ridge,vs target mean,81,9,175.2121,40.7259,108.4639,246.7697,123.4178,240.0303,0.0,1.0,27.1605,False
+loso,s_tradaboost_r2,Delta_NT,81,9,-90.3309,-15.8991,-204.5656,8.8374,-222.4237,27.7786,0.7939,0.3969,46.9136,False
+loso,s_tradaboost_r2,Delta_DS,81,9,-618.0053,-56.3964,-700.7256,-538.2245,-707.447,-528.4256,0.0,0.0,96.2963,False
+loso,s_tradaboost_r2,vs persistence,72,9,140.2528,40.9647,44.1733,240.9431,80.1191,220.5485,0.003,0.9985,31.9444,False
+loso,s_tradaboost_r2,vs season trend,81,9,139.8617,41.3845,81.5528,197.987,76.0135,209.9378,0.0,1.0,25.9259,False
+loso,s_tradaboost_r2,vs target mean,81,9,47.5964,11.0632,5.8025,90.8865,9.9443,89.329,0.0544,0.9728,41.9753,False
+loso,tradaboost_r2,Delta_NT,81,9,2.2909,0.4032,-93.3074,83.2903,-118.3477,107.9364,0.0451,0.9774,32.0988,False
+loso,tradaboost_r2,Delta_DS,81,9,-525.3835,-47.9442,-637.6847,-408.3765,-708.6531,-342.9875,0.0,0.0,86.4198,False
+loso,tradaboost_r2,vs persistence,72,9,245.1214,71.5944,116.1904,376.2662,92.9554,425.9575,0.0016,0.9992,34.7222,False
+loso,tradaboost_r2,vs season trend,81,9,232.4834,68.7908,139.2513,334.8258,83.1295,398.6231,0.0,1.0,27.1605,False
+loso,tradaboost_r2,vs target mean,81,9,140.2182,32.592,54.4445,231.6616,58.8087,227.6914,0.012,0.994,39.5062,False
+loso,two_stage_tradaboost_r2,Delta_NT,81,9,-90.7611,-15.9749,-200.9559,5.1967,-222.8505,25.9206,0.67,0.335,48.1481,False
+loso,two_stage_tradaboost_r2,Delta_DS,81,9,-618.4355,-56.4357,-703.478,-534.426,-717.5901,-523.454,0.0,0.0,96.2963,False
+loso,two_stage_tradaboost_r2,vs persistence,72,9,138.5868,40.4781,44.2023,238.8712,73.5775,223.2189,0.003,0.9985,34.7222,False
+loso,two_stage_tradaboost_r2,vs season trend,81,9,139.4315,41.2572,79.2331,200.8331,67.435,214.6383,0.0,1.0,27.1605,False
+loso,two_stage_tradaboost_r2,vs target mean,81,9,47.1662,10.9632,3.5505,91.5898,9.636,86.5035,0.0747,0.9626,39.5062,False
+loso,z_anomaly_transfer,Delta_NT,81,9,-43.4842,-7.6537,-146.1054,42.9153,-122.574,31.302,0.282,0.859,38.2716,False
+loso,z_anomaly_transfer,Delta_DS,81,9,-571.1586,-52.1214,-661.1863,-479.6948,-711.7276,-432.4495,0.0,0.0,93.8272,False
+loso,z_anomaly_transfer,vs persistence,72,9,191.9681,56.0696,96.4185,296.3563,88.1894,306.3932,0.0011,0.9995,33.3333,False
+loso,z_anomaly_transfer,vs season trend,81,9,186.7084,55.2462,125.8091,250.7272,87.9369,282.7125,0.0,1.0,27.1605,False
+loso,z_anomaly_transfer,vs target mean,81,9,94.4431,21.9522,45.1676,143.89,48.9052,145.2787,0.0008,0.9996,37.037,False

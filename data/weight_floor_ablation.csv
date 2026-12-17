@@ -1,0 +1,4 @@
+w_min,label,n_folds,overall_RMSE_t_ha,overall_MAE_t_ha,east_RMSE_t_ha,west_RMSE_t_ha,fold_RMSE_mean_t_ha,fold_RMSE_sd_t_ha,east_ok,selected
+1.0,1.00 (Unweighted),72,0.468,0.3671,0.4866,0.4487,0.4585,0.0994,True,True
+0.2,0.20 (Moderate),72,0.4696,0.3668,0.4859,0.4528,0.4607,0.0968,True,False
+0.05,0.05 (Strict),72,0.4696,0.3668,0.4859,0.4528,0.4607,0.0968,True,False

@@ -1,0 +1,1135 @@
+strategy,granary,group,method,y_true,err_transfer,err_target_only,err_source_only,err_persistence,n_donors,err_season_trend,err_target_mean
+forward,IADA Barat Laut Selangor,2019,detrended_residual_transfer,4756.0,278.9707,306.1328,931.6056,25.0,8,,135.5
+forward,IADA Barat Laut Selangor,2019,granary_intercept_ridge,4756.0,772.5399,306.1328,931.6056,25.0,8,,135.5
+forward,IADA Barat Laut Selangor,2019,kmm_ridge,4756.0,1156.4636,306.1328,931.6056,25.0,8,,135.5
+forward,IADA Barat Laut Selangor,2019,s_tradaboost_r2,4756.0,861.2652,306.1328,931.6056,25.0,8,,135.5
+forward,IADA Barat Laut Selangor,2019,tradaboost_r2,4756.0,503.0342,306.1328,931.6056,25.0,8,,135.5
+forward,IADA Barat Laut Selangor,2019,two_stage_tradaboost_r2,4756.0,860.4888,306.1328,931.6056,25.0,8,,135.5
+forward,IADA Barat Laut Selangor,2019,z_anomaly_transfer,4756.0,346.9523,306.1328,931.6056,25.0,8,,135.5
+forward,IADA Barat Laut Selangor,2020,detrended_residual_transfer,4431.0,406.9457,135.6347,833.4379,325.0,8,480.6667,234.6667
+forward,IADA Barat Laut Selangor,2020,granary_intercept_ridge,4431.0,367.7128,135.6347,833.4379,325.0,8,480.6667,234.6667
+forward,IADA Barat Laut Selangor,2020,kmm_ridge,4431.0,834.3104,135.6347,833.4379,325.0,8,480.6667,234.6667
+forward,IADA Barat Laut Selangor,2020,s_tradaboost_r2,4431.0,489.4391,135.6347,833.4379,325.0,8,480.6667,234.6667
+forward,IADA Barat Laut Selangor,2020,tradaboost_r2,4431.0,611.3105,135.6347,833.4379,325.0,8,480.6667,234.6667
+forward,IADA Barat Laut Selangor,2020,two_stage_tradaboost_r2,4431.0,487.749,135.6347,833.4379,325.0,8,480.6667,234.6667
+forward,IADA Barat Laut Selangor,2020,z_anomaly_transfer,4431.0,1444.4924,135.6347,833.4379,325.0,8,480.6667,234.6667
+forward,IADA Barat Laut Selangor,2021,delta_two_stage_tradaboost_r2,4337.0,208.2592,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2021,detrended_residual_transfer,4337.0,260.8718,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2021,granary_intercept_ridge,4337.0,288.5204,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2021,kmm_ridge,4337.0,289.7143,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2021,s_tradaboost_r2,4337.0,248.7113,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2021,tradaboost_r2,4337.0,340.2206,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2021,two_stage_tradaboost_r2,4337.0,248.1467,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2021,z_anomaly_transfer,4337.0,275.975,271.5839,1251.0611,94.0,8,217.0,270.0
+forward,IADA Barat Laut Selangor,2022,delta_two_stage_tradaboost_r2,4319.0,145.1147,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2022,detrended_residual_transfer,4319.0,58.7231,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2022,granary_intercept_ridge,4319.0,213.4029,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2022,kmm_ridge,4319.0,383.2232,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2022,s_tradaboost_r2,4319.0,364.9863,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2022,tradaboost_r2,4319.0,150.5356,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2022,two_stage_tradaboost_r2,4319.0,364.8928,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2022,z_anomaly_transfer,4319.0,180.164,215.4738,626.8152,18.0,8,40.2,234.0
+forward,IADA Barat Laut Selangor,2023,delta_two_stage_tradaboost_r2,4577.0,281.6156,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2023,detrended_residual_transfer,4577.0,263.4665,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2023,granary_intercept_ridge,4577.0,248.7507,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2023,kmm_ridge,4577.0,452.3607,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2023,s_tradaboost_r2,4577.0,146.8684,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2023,tradaboost_r2,4577.0,151.1824,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2023,two_stage_tradaboost_r2,4577.0,155.6857,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2023,z_anomaly_transfer,4577.0,209.299,94.8575,1265.825,258.0,8,309.2,63.0
+forward,IADA Barat Laut Selangor,2024,delta_two_stage_tradaboost_r2,4185.0,289.9332,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2024,detrended_residual_transfer,4185.0,182.5171,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2024,granary_intercept_ridge,4185.0,293.7072,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2024,kmm_ridge,4185.0,217.108,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2024,s_tradaboost_r2,4185.0,258.6019,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2024,tradaboost_r2,4185.0,344.6116,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2024,two_stage_tradaboost_r2,4185.0,298.0793,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2024,z_anomaly_transfer,4185.0,251.5158,267.9344,923.448,392.0,8,189.1429,338.0
+forward,IADA Barat Laut Selangor,2025,delta_two_stage_tradaboost_r2,4292.0,164.6133,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Barat Laut Selangor,2025,detrended_residual_transfer,4292.0,37.5031,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Barat Laut Selangor,2025,granary_intercept_ridge,4292.0,147.3639,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Barat Laut Selangor,2025,kmm_ridge,4292.0,270.2486,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Barat Laut Selangor,2025,s_tradaboost_r2,4292.0,239.378,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Barat Laut Selangor,2025,tradaboost_r2,4292.0,179.9886,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Barat Laut Selangor,2025,two_stage_tradaboost_r2,4292.0,232.8496,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Barat Laut Selangor,2025,z_anomaly_transfer,4292.0,152.5426,156.2189,619.6949,107.0,8,49.6429,188.75
+forward,IADA Kemasin Semerak,2019,detrended_residual_transfer,3733.0,423.6011,666.1208,1370.1528,346.0,8,,196.0
+forward,IADA Kemasin Semerak,2019,granary_intercept_ridge,3733.0,1384.0197,666.1208,1370.1528,346.0,8,,196.0
+forward,IADA Kemasin Semerak,2019,kmm_ridge,3733.0,1860.9892,666.1208,1370.1528,346.0,8,,196.0
+forward,IADA Kemasin Semerak,2019,s_tradaboost_r2,3733.0,1431.8453,666.1208,1370.1528,346.0,8,,196.0
+forward,IADA Kemasin Semerak,2019,tradaboost_r2,3733.0,1755.4581,666.1208,1370.1528,346.0,8,,196.0
+forward,IADA Kemasin Semerak,2019,two_stage_tradaboost_r2,3733.0,1432.2314,666.1208,1370.1528,346.0,8,,196.0
+forward,IADA Kemasin Semerak,2019,z_anomaly_transfer,3733.0,1587.7447,666.1208,1370.1528,346.0,8,,196.0
+forward,IADA Kemasin Semerak,2020,detrended_residual_transfer,3666.0,160.0628,174.9689,1024.3325,67.0,8,151.6667,197.6667
+forward,IADA Kemasin Semerak,2020,granary_intercept_ridge,3666.0,274.54,174.9689,1024.3325,67.0,8,151.6667,197.6667
+forward,IADA Kemasin Semerak,2020,kmm_ridge,3666.0,643.5695,174.9689,1024.3325,67.0,8,151.6667,197.6667
+forward,IADA Kemasin Semerak,2020,s_tradaboost_r2,3666.0,369.465,174.9689,1024.3325,67.0,8,151.6667,197.6667
+forward,IADA Kemasin Semerak,2020,tradaboost_r2,3666.0,326.2959,174.9689,1024.3325,67.0,8,151.6667,197.6667
+forward,IADA Kemasin Semerak,2020,two_stage_tradaboost_r2,3666.0,373.2976,174.9689,1024.3325,67.0,8,151.6667,197.6667
+forward,IADA Kemasin Semerak,2020,z_anomaly_transfer,3666.0,231.2153,174.9689,1024.3325,67.0,8,151.6667,197.6667
+forward,IADA Kemasin Semerak,2021,delta_two_stage_tradaboost_r2,3656.0,332.052,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2021,detrended_residual_transfer,3656.0,80.8203,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2021,granary_intercept_ridge,3656.0,263.9455,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2021,kmm_ridge,3656.0,305.7085,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2021,s_tradaboost_r2,3656.0,369.137,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2021,tradaboost_r2,3656.0,149.6815,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2021,two_stage_tradaboost_r2,3656.0,376.4025,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2021,z_anomaly_transfer,3656.0,188.2617,377.6852,1318.2983,10.0,8,13.0,158.25
+forward,IADA Kemasin Semerak,2022,delta_two_stage_tradaboost_r2,3673.0,134.4881,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2022,detrended_residual_transfer,3673.0,45.524,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2022,granary_intercept_ridge,3673.0,488.1119,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2022,kmm_ridge,3673.0,571.8124,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2022,s_tradaboost_r2,3673.0,625.9176,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2022,tradaboost_r2,3673.0,215.1624,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2022,two_stage_tradaboost_r2,3673.0,627.7438,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2022,z_anomaly_transfer,3673.0,342.7833,241.1462,1055.6236,17.0,8,88.1,109.6
+forward,IADA Kemasin Semerak,2023,delta_two_stage_tradaboost_r2,3790.0,134.9429,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2023,detrended_residual_transfer,3790.0,133.4467,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2023,granary_intercept_ridge,3790.0,143.3471,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2023,kmm_ridge,3790.0,368.297,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2023,s_tradaboost_r2,3790.0,311.0361,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2023,tradaboost_r2,3790.0,99.3138,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2023,two_stage_tradaboost_r2,3790.0,266.0465,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2023,z_anomaly_transfer,3790.0,142.526,42.2131,1215.972,117.0,8,212.2667,25.6667
+forward,IADA Kemasin Semerak,2024,delta_two_stage_tradaboost_r2,3896.0,134.5381,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2024,detrended_residual_transfer,3896.0,232.5851,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2024,granary_intercept_ridge,3896.0,256.8501,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2024,kmm_ridge,3896.0,275.407,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2024,s_tradaboost_r2,3896.0,110.4142,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2024,tradaboost_r2,3896.0,51.664,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2024,two_stage_tradaboost_r2,3896.0,121.1171,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2024,z_anomaly_transfer,3896.0,175.3687,62.578,1219.2638,106.0,8,250.2857,128.0
+forward,IADA Kemasin Semerak,2025,delta_two_stage_tradaboost_r2,3790.0,117.0709,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kemasin Semerak,2025,detrended_residual_transfer,3790.0,51.3769,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kemasin Semerak,2025,granary_intercept_ridge,3790.0,162.3664,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kemasin Semerak,2025,kmm_ridge,3790.0,358.23,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kemasin Semerak,2025,s_tradaboost_r2,3790.0,236.4026,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kemasin Semerak,2025,tradaboost_r2,3790.0,206.7313,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kemasin Semerak,2025,two_stage_tradaboost_r2,3790.0,191.2347,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kemasin Semerak,2025,z_anomaly_transfer,3790.0,195.6712,43.2236,883.5664,106.0,8,49.7143,6.0
+forward,IADA Kerian,2019,detrended_residual_transfer,3584.0,309.7791,169.2511,895.1765,373.0,8,,438.0
+forward,IADA Kerian,2019,granary_intercept_ridge,3584.0,523.6864,169.2511,895.1765,373.0,8,,438.0
+forward,IADA Kerian,2019,kmm_ridge,3584.0,699.5306,169.2511,895.1765,373.0,8,,438.0
+forward,IADA Kerian,2019,s_tradaboost_r2,3584.0,589.7232,169.2511,895.1765,373.0,8,,438.0
+forward,IADA Kerian,2019,tradaboost_r2,3584.0,455.8435,169.2511,895.1765,373.0,8,,438.0
+forward,IADA Kerian,2019,two_stage_tradaboost_r2,3584.0,589.5538,169.2511,895.1765,373.0,8,,438.0
+forward,IADA Kerian,2019,z_anomaly_transfer,3584.0,280.9083,169.2511,895.1765,373.0,8,,438.0
+forward,IADA Kerian,2020,detrended_residual_transfer,3223.0,328.8733,45.2938,1360.4176,361.0,8,150.0,653.0
+forward,IADA Kerian,2020,granary_intercept_ridge,3223.0,571.2659,45.2938,1360.4176,361.0,8,150.0,653.0
+forward,IADA Kerian,2020,kmm_ridge,3223.0,526.5525,45.2938,1360.4176,361.0,8,150.0,653.0
+forward,IADA Kerian,2020,s_tradaboost_r2,3223.0,755.0204,45.2938,1360.4176,361.0,8,150.0,653.0
+forward,IADA Kerian,2020,tradaboost_r2,3223.0,550.5403,45.2938,1360.4176,361.0,8,150.0,653.0
+forward,IADA Kerian,2020,two_stage_tradaboost_r2,3223.0,760.3362,45.2938,1360.4176,361.0,8,150.0,653.0
+forward,IADA Kerian,2020,z_anomaly_transfer,3223.0,459.2382,45.2938,1360.4176,361.0,8,150.0,653.0
+forward,IADA Kerian,2021,delta_two_stage_tradaboost_r2,3830.0,829.9439,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2021,detrended_residual_transfer,3830.0,751.6817,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2021,granary_intercept_ridge,3830.0,197.701,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2021,kmm_ridge,3830.0,353.99,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2021,s_tradaboost_r2,3830.0,413.9887,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2021,tradaboost_r2,3830.0,441.4903,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2021,two_stage_tradaboost_r2,3830.0,424.0102,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2021,z_anomaly_transfer,3830.0,287.271,932.3248,1250.8999,607.0,8,858.5,117.25
+forward,IADA Kerian,2022,delta_two_stage_tradaboost_r2,3372.0,424.1921,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2022,detrended_residual_transfer,3372.0,102.021,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2022,granary_intercept_ridge,3372.0,519.0325,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2022,kmm_ridge,3372.0,459.7199,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2022,s_tradaboost_r2,3372.0,601.4635,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2022,tradaboost_r2,3372.0,336.6003,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2022,two_stage_tradaboost_r2,3372.0,634.944,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2022,z_anomaly_transfer,3372.0,438.4735,247.3554,1483.3833,458.0,8,10.2,364.2
+forward,IADA Kerian,2023,delta_two_stage_tradaboost_r2,3400.0,204.7871,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2023,detrended_residual_transfer,3400.0,124.4883,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2023,granary_intercept_ridge,3400.0,271.0438,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2023,kmm_ridge,3400.0,233.4372,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2023,s_tradaboost_r2,3400.0,460.7137,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2023,tradaboost_r2,3400.0,70.8577,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2023,two_stage_tradaboost_r2,3400.0,412.5542,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2023,z_anomaly_transfer,3400.0,193.9649,59.9296,1299.3585,28.0,8,156.2,275.5
+forward,IADA Kerian,2024,delta_two_stage_tradaboost_r2,3449.0,136.4869,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2024,detrended_residual_transfer,3449.0,205.7499,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2024,granary_intercept_ridge,3449.0,295.8249,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2024,kmm_ridge,3449.0,633.0757,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2024,s_tradaboost_r2,3449.0,484.3937,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2024,tradaboost_r2,3449.0,384.1503,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2024,two_stage_tradaboost_r2,3449.0,410.7809,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2024,z_anomaly_transfer,3449.0,304.4782,420.1532,1280.1113,49.0,8,239.2857,187.1429
+forward,IADA Kerian,2025,delta_two_stage_tradaboost_r2,4405.0,1204.4246,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Kerian,2025,detrended_residual_transfer,4405.0,1300.6038,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Kerian,2025,granary_intercept_ridge,4405.0,616.1231,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Kerian,2025,kmm_ridge,4405.0,1196.9167,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Kerian,2025,s_tradaboost_r2,4405.0,713.443,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Kerian,2025,tradaboost_r2,4405.0,685.5437,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Kerian,2025,two_stage_tradaboost_r2,4405.0,850.7378,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Kerian,2025,z_anomaly_transfer,4405.0,941.0693,2764.2966,1150.5292,956.0,8,1182.25,792.25
+forward,IADA Pulau Pinang,2019,detrended_residual_transfer,5012.0,372.5605,234.4973,990.4607,216.0,8,,470.5
+forward,IADA Pulau Pinang,2019,granary_intercept_ridge,5012.0,1477.0139,234.4973,990.4607,216.0,8,,470.5
+forward,IADA Pulau Pinang,2019,kmm_ridge,5012.0,559.1666,234.4973,990.4607,216.0,8,,470.5
+forward,IADA Pulau Pinang,2019,s_tradaboost_r2,5012.0,1659.6279,234.4973,990.4607,216.0,8,,470.5
+forward,IADA Pulau Pinang,2019,tradaboost_r2,5012.0,1447.1637,234.4973,990.4607,216.0,8,,470.5
+forward,IADA Pulau Pinang,2019,two_stage_tradaboost_r2,5012.0,1660.1213,234.4973,990.4607,216.0,8,,470.5
+forward,IADA Pulau Pinang,2019,z_anomaly_transfer,5012.0,728.4122,234.4973,990.4607,216.0,8,,470.5
+forward,IADA Pulau Pinang,2020,detrended_residual_transfer,5022.0,343.0575,2343.0203,2040.069,10.0,8,421.3333,303.6667
+forward,IADA Pulau Pinang,2020,granary_intercept_ridge,5022.0,1361.9757,2343.0203,2040.069,10.0,8,421.3333,303.6667
+forward,IADA Pulau Pinang,2020,kmm_ridge,5022.0,1321.9413,2343.0203,2040.069,10.0,8,421.3333,303.6667
+forward,IADA Pulau Pinang,2020,s_tradaboost_r2,5022.0,1108.8043,2343.0203,2040.069,10.0,8,421.3333,303.6667
+forward,IADA Pulau Pinang,2020,tradaboost_r2,5022.0,912.1673,2343.0203,2040.069,10.0,8,421.3333,303.6667
+forward,IADA Pulau Pinang,2020,two_stage_tradaboost_r2,5022.0,1077.5228,2343.0203,2040.069,10.0,8,421.3333,303.6667
+forward,IADA Pulau Pinang,2020,z_anomaly_transfer,5022.0,1501.7043,2343.0203,2040.069,10.0,8,421.3333,303.6667
+forward,IADA Pulau Pinang,2021,delta_two_stage_tradaboost_r2,5655.0,1087.0346,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2021,detrended_residual_transfer,5655.0,913.1192,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2021,granary_intercept_ridge,5655.0,602.8992,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2021,kmm_ridge,5655.0,951.44,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2021,s_tradaboost_r2,5655.0,817.0265,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2021,tradaboost_r2,5655.0,291.3204,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2021,two_stage_tradaboost_r2,5655.0,895.7143,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2021,z_anomaly_transfer,5655.0,474.3855,676.9891,1731.7244,633.0,8,995.5,405.25
+forward,IADA Pulau Pinang,2022,delta_two_stage_tradaboost_r2,5052.0,497.9686,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2022,detrended_residual_transfer,5052.0,242.2976,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2022,granary_intercept_ridge,5052.0,438.9484,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2022,kmm_ridge,5052.0,477.9555,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2022,s_tradaboost_r2,5052.0,377.4086,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2022,tradaboost_r2,5052.0,259.3728,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2022,two_stage_tradaboost_r2,5052.0,368.2402,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2022,z_anomaly_transfer,5052.0,287.1968,300.3602,608.7866,603.0,8,167.8,278.8
+forward,IADA Pulau Pinang,2023,delta_two_stage_tradaboost_r2,5054.0,234.8564,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2023,detrended_residual_transfer,5054.0,187.571,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2023,granary_intercept_ridge,5054.0,210.459,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2023,kmm_ridge,5054.0,165.9981,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2023,s_tradaboost_r2,5054.0,67.8613,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2023,tradaboost_r2,5054.0,253.07,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2023,two_stage_tradaboost_r2,5054.0,61.5047,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2023,z_anomaly_transfer,5054.0,176.2325,156.6146,1398.0102,2.0,8,16.9333,230.3333
+forward,IADA Pulau Pinang,2024,delta_two_stage_tradaboost_r2,4808.0,258.0273,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2024,detrended_residual_transfer,4808.0,163.651,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2024,granary_intercept_ridge,4808.0,448.8872,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2024,kmm_ridge,4808.0,503.5047,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2024,s_tradaboost_r2,4808.0,283.2929,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2024,tradaboost_r2,4808.0,343.3694,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2024,two_stage_tradaboost_r2,4808.0,280.8412,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2024,z_anomaly_transfer,4808.0,317.9016,335.7594,945.0081,246.0,8,192.2857,443.4286
+forward,IADA Pulau Pinang,2025,delta_two_stage_tradaboost_r2,4708.0,65.5032,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Pulau Pinang,2025,detrended_residual_transfer,4708.0,161.5067,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Pulau Pinang,2025,granary_intercept_ridge,4708.0,407.0935,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Pulau Pinang,2025,kmm_ridge,4708.0,381.312,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Pulau Pinang,2025,s_tradaboost_r2,4708.0,223.2211,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Pulau Pinang,2025,tradaboost_r2,4708.0,495.4965,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Pulau Pinang,2025,two_stage_tradaboost_r2,4708.0,217.6428,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Pulau Pinang,2025,z_anomaly_transfer,4708.0,511.2701,448.9276,629.7627,100.0,8,133.3571,488.0
+forward,IADA Rompin,2019,detrended_residual_transfer,2373.0,784.8145,977.3725,1977.0176,537.0,8,,751.0
+forward,IADA Rompin,2019,granary_intercept_ridge,2373.0,2630.8491,977.3725,1977.0176,537.0,8,,751.0
+forward,IADA Rompin,2019,kmm_ridge,2373.0,1840.1515,977.3725,1977.0176,537.0,8,,751.0
+forward,IADA Rompin,2019,s_tradaboost_r2,2373.0,2743.4798,977.3725,1977.0176,537.0,8,,751.0
+forward,IADA Rompin,2019,tradaboost_r2,2373.0,1320.9868,977.3725,1977.0176,537.0,8,,751.0
+forward,IADA Rompin,2019,two_stage_tradaboost_r2,2373.0,2743.3861,977.3725,1977.0176,537.0,8,,751.0
+forward,IADA Rompin,2019,z_anomaly_transfer,2373.0,989.0806,977.3725,1977.0176,537.0,8,,751.0
+forward,IADA Rompin,2020,detrended_residual_transfer,4156.0,1912.688,1028.8701,1151.3306,1783.0,8,2247.3333,1282.3333
+forward,IADA Rompin,2020,granary_intercept_ridge,4156.0,1094.0721,1028.8701,1151.3306,1783.0,8,2247.3333,1282.3333
+forward,IADA Rompin,2020,kmm_ridge,4156.0,2082.9312,1028.8701,1151.3306,1783.0,8,2247.3333,1282.3333
+forward,IADA Rompin,2020,s_tradaboost_r2,4156.0,1185.8815,1028.8701,1151.3306,1783.0,8,2247.3333,1282.3333
+forward,IADA Rompin,2020,tradaboost_r2,4156.0,1696.5704,1028.8701,1151.3306,1783.0,8,2247.3333,1282.3333
+forward,IADA Rompin,2020,two_stage_tradaboost_r2,4156.0,1162.6483,1028.8701,1151.3306,1783.0,8,2247.3333,1282.3333
+forward,IADA Rompin,2020,z_anomaly_transfer,4156.0,1025.3638,1028.8701,1151.3306,1783.0,8,2247.3333,1282.3333
+forward,IADA Rompin,2021,delta_two_stage_tradaboost_r2,4610.0,1300.8105,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2021,detrended_residual_transfer,4610.0,1204.5332,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2021,granary_intercept_ridge,4610.0,1558.3503,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2021,kmm_ridge,4610.0,1455.1622,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2021,s_tradaboost_r2,4610.0,1164.3309,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2021,tradaboost_r2,4610.0,1780.6314,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2021,two_stage_tradaboost_r2,4610.0,1157.8573,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2021,z_anomaly_transfer,4610.0,1899.2864,1213.7158,636.6392,454.0,8,936.5,1415.75
+forward,IADA Rompin,2022,delta_two_stage_tradaboost_r2,4431.0,427.0749,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2022,detrended_residual_transfer,4431.0,254.0937,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2022,granary_intercept_ridge,4431.0,643.507,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2022,kmm_ridge,4431.0,1003.6727,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2022,s_tradaboost_r2,4431.0,767.8151,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2022,tradaboost_r2,4431.0,758.108,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2022,two_stage_tradaboost_r2,4431.0,760.9232,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2022,z_anomaly_transfer,4431.0,860.0916,958.4247,762.6598,179.0,8,183.4,953.6
+forward,IADA Rompin,2023,delta_two_stage_tradaboost_r2,4466.0,132.1346,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2023,detrended_residual_transfer,4466.0,377.892,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2023,granary_intercept_ridge,4466.0,469.3692,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2023,kmm_ridge,4466.0,423.4293,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2023,s_tradaboost_r2,4466.0,523.2358,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2023,tradaboost_r2,4466.0,283.5879,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2023,two_stage_tradaboost_r2,4466.0,508.5513,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2023,z_anomaly_transfer,4466.0,718.6896,253.7157,563.7389,35.0,8,405.1333,829.6667
+forward,IADA Rompin,2024,delta_two_stage_tradaboost_r2,3533.0,995.1531,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2024,detrended_residual_transfer,3533.0,1451.8501,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2024,granary_intercept_ridge,3533.0,989.8122,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2024,kmm_ridge,3533.0,968.1704,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2024,s_tradaboost_r2,3533.0,622.7401,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2024,tradaboost_r2,3533.0,1278.4587,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2024,two_stage_tradaboost_r2,3533.0,645.8239,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2024,z_anomaly_transfer,3533.0,946.755,2365.5649,1421.2367,933.0,8,1459.4286,221.8571
+forward,IADA Rompin,2025,delta_two_stage_tradaboost_r2,4290.0,535.1078,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Rompin,2025,detrended_residual_transfer,4290.0,309.5531,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Rompin,2025,granary_intercept_ridge,4290.0,350.461,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Rompin,2025,kmm_ridge,4290.0,521.8021,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Rompin,2025,s_tradaboost_r2,4290.0,289.2197,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Rompin,2025,tradaboost_r2,4290.0,353.5945,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Rompin,2025,two_stage_tradaboost_r2,4290.0,262.3838,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Rompin,2025,z_anomaly_transfer,4290.0,445.0513,118.0604,628.2181,757.0,8,282.1071,562.875
+forward,IADA Seberang Perak,2019,detrended_residual_transfer,2923.0,461.3482,259.5274,1552.6479,494.0,8,,375.5
+forward,IADA Seberang Perak,2019,granary_intercept_ridge,2923.0,1254.3341,259.5274,1552.6479,494.0,8,,375.5
+forward,IADA Seberang Perak,2019,kmm_ridge,2923.0,1552.7648,259.5274,1552.6479,494.0,8,,375.5
+forward,IADA Seberang Perak,2019,s_tradaboost_r2,2923.0,1111.607,259.5274,1552.6479,494.0,8,,375.5
+forward,IADA Seberang Perak,2019,tradaboost_r2,2923.0,384.7634,259.5274,1552.6479,494.0,8,,375.5
+forward,IADA Seberang Perak,2019,two_stage_tradaboost_r2,2923.0,1111.5514,259.5274,1552.6479,494.0,8,,375.5
+forward,IADA Seberang Perak,2019,z_anomaly_transfer,2923.0,443.1375,259.5274,1552.6479,494.0,8,,375.5
+forward,IADA Seberang Perak,2020,detrended_residual_transfer,2774.0,276.7087,484.583,1890.6511,149.0,8,142.3333,399.3333
+forward,IADA Seberang Perak,2020,granary_intercept_ridge,2774.0,680.4002,484.583,1890.6511,149.0,8,142.3333,399.3333
+forward,IADA Seberang Perak,2020,kmm_ridge,2774.0,848.3432,484.583,1890.6511,149.0,8,142.3333,399.3333
+forward,IADA Seberang Perak,2020,s_tradaboost_r2,2774.0,963.9539,484.583,1890.6511,149.0,8,142.3333,399.3333
+forward,IADA Seberang Perak,2020,tradaboost_r2,2774.0,596.5683,484.583,1890.6511,149.0,8,142.3333,399.3333
+forward,IADA Seberang Perak,2020,two_stage_tradaboost_r2,2774.0,960.1695,484.583,1890.6511,149.0,8,142.3333,399.3333
+forward,IADA Seberang Perak,2020,z_anomaly_transfer,2774.0,491.156,484.583,1890.6511,149.0,8,142.3333,399.3333
+forward,IADA Seberang Perak,2021,delta_two_stage_tradaboost_r2,2613.0,255.158,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2021,detrended_residual_transfer,2613.0,52.7965,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2021,granary_intercept_ridge,2613.0,508.0539,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2021,kmm_ridge,2613.0,735.7075,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2021,s_tradaboost_r2,2613.0,869.796,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2021,tradaboost_r2,2613.0,425.8201,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2021,two_stage_tradaboost_r2,2613.0,880.5432,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2021,z_anomaly_transfer,2613.0,399.5918,481.7794,1992.3414,161.0,8,32.5,460.5
+forward,IADA Seberang Perak,2022,delta_two_stage_tradaboost_r2,3918.0,1269.0624,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2022,detrended_residual_transfer,3918.0,1411.2696,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2022,granary_intercept_ridge,3918.0,950.6482,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2022,kmm_ridge,3918.0,818.144,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2022,s_tradaboost_r2,3918.0,600.2085,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2022,tradaboost_r2,3918.0,1121.3532,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2022,two_stage_tradaboost_r2,3918.0,596.697,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2022,z_anomaly_transfer,3918.0,1076.0591,1242.4393,778.0903,1305.0,8,1469.7,936.6
+forward,IADA Seberang Perak,2023,delta_two_stage_tradaboost_r2,4479.0,533.6337,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2023,detrended_residual_transfer,4479.0,1271.4526,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2023,granary_intercept_ridge,4479.0,1215.2147,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2023,kmm_ridge,4479.0,867.1101,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2023,s_tradaboost_r2,4479.0,860.3318,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2023,tradaboost_r2,4479.0,1445.8189,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2023,two_stage_tradaboost_r2,4479.0,911.6723,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2023,z_anomaly_transfer,4479.0,1280.5261,919.0329,776.7619,561.0,8,1228.6,1341.5
+forward,IADA Seberang Perak,2024,delta_two_stage_tradaboost_r2,3716.0,860.161,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2024,detrended_residual_transfer,3716.0,239.4237,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2024,granary_intercept_ridge,3716.0,369.1092,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2024,kmm_ridge,3716.0,514.4998,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2024,s_tradaboost_r2,3716.0,190.603,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2024,tradaboost_r2,3716.0,542.9336,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2024,two_stage_tradaboost_r2,3716.0,203.3739,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2024,z_anomaly_transfer,3716.0,508.5016,477.9842,941.9321,763.0,8,268.7143,386.8571
+forward,IADA Seberang Perak,2025,delta_two_stage_tradaboost_r2,4603.0,759.2092,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,IADA Seberang Perak,2025,detrended_residual_transfer,4603.0,609.389,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,IADA Seberang Perak,2025,granary_intercept_ridge,4603.0,979.3022,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,IADA Seberang Perak,2025,kmm_ridge,4603.0,871.039,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,IADA Seberang Perak,2025,s_tradaboost_r2,4603.0,852.2871,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,IADA Seberang Perak,2025,tradaboost_r2,4603.0,644.693,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,IADA Seberang Perak,2025,two_stage_tradaboost_r2,4603.0,859.6824,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,IADA Seberang Perak,2025,z_anomaly_transfer,4603.0,922.6739,1032.4514,406.9173,887.0,8,588.75,1225.5
+forward,KADA,2019,detrended_residual_transfer,4032.0,646.8024,730.722,1220.9456,663.0,8,,539.5
+forward,KADA,2019,granary_intercept_ridge,4032.0,1504.6828,730.722,1220.9456,663.0,8,,539.5
+forward,KADA,2019,kmm_ridge,4032.0,1403.5351,730.722,1220.9456,663.0,8,,539.5
+forward,KADA,2019,s_tradaboost_r2,4032.0,1451.3465,730.722,1220.9456,663.0,8,,539.5
+forward,KADA,2019,tradaboost_r2,4032.0,1441.1494,730.722,1220.9456,663.0,8,,539.5
+forward,KADA,2019,two_stage_tradaboost_r2,4032.0,1451.4702,730.722,1220.9456,663.0,8,,539.5
+forward,KADA,2019,z_anomaly_transfer,4032.0,1145.9061,730.722,1220.9456,663.0,8,,539.5
+forward,KADA,2020,detrended_residual_transfer,4621.0,470.8613,156.6152,1185.1524,589.0,8,645.3333,229.3333
+forward,KADA,2020,granary_intercept_ridge,4621.0,201.515,156.6152,1185.1524,589.0,8,645.3333,229.3333
+forward,KADA,2020,kmm_ridge,4621.0,271.7718,156.6152,1185.1524,589.0,8,645.3333,229.3333
+forward,KADA,2020,s_tradaboost_r2,4621.0,239.0935,156.6152,1185.1524,589.0,8,645.3333,229.3333
+forward,KADA,2020,tradaboost_r2,4621.0,184.6512,156.6152,1185.1524,589.0,8,645.3333,229.3333
+forward,KADA,2020,two_stage_tradaboost_r2,4621.0,239.2156,156.6152,1185.1524,589.0,8,645.3333,229.3333
+forward,KADA,2020,z_anomaly_transfer,4621.0,398.3015,156.6152,1185.1524,589.0,8,645.3333,229.3333
+forward,KADA,2021,delta_two_stage_tradaboost_r2,4874.0,396.3205,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2021,detrended_residual_transfer,4874.0,435.2499,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2021,granary_intercept_ridge,4874.0,537.4072,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2021,kmm_ridge,4874.0,554.1129,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2021,s_tradaboost_r2,4874.0,563.027,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2021,tradaboost_r2,4874.0,301.8121,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2021,two_stage_tradaboost_r2,4874.0,563.053,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2021,z_anomaly_transfer,4874.0,383.9681,509.6885,1192.2495,253.0,8,461.0,425.0
+forward,KADA,2022,delta_two_stage_tradaboost_r2,4096.0,989.4113,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2022,detrended_residual_transfer,4096.0,894.0631,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2022,granary_intercept_ridge,4096.0,890.0205,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2022,kmm_ridge,4096.0,935.6996,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2022,s_tradaboost_r2,4096.0,746.792,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2022,tradaboost_r2,4096.0,930.679,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2022,two_stage_tradaboost_r2,4096.0,745.8449,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2022,z_anomaly_transfer,4096.0,681.4703,950.4378,766.7179,778.0,8,671.4,438.0
+forward,KADA,2023,delta_two_stage_tradaboost_r2,4095.0,243.4035,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2023,detrended_residual_transfer,4095.0,344.5716,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2023,granary_intercept_ridge,4095.0,440.3959,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2023,kmm_ridge,4095.0,483.3898,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2023,s_tradaboost_r2,4095.0,382.3294,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2023,tradaboost_r2,4095.0,318.5207,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2023,two_stage_tradaboost_r2,4095.0,373.3617,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2023,z_anomaly_transfer,4095.0,251.8677,575.537,1007.3775,1.0,8,302.6,366.0
+forward,KADA,2024,delta_two_stage_tradaboost_r2,3729.0,175.1666,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2024,detrended_residual_transfer,3729.0,373.1843,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2024,granary_intercept_ridge,3729.0,646.2682,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2024,kmm_ridge,3729.0,725.2691,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2024,s_tradaboost_r2,3729.0,600.236,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2024,tradaboost_r2,3729.0,561.7166,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2024,two_stage_tradaboost_r2,3729.0,633.0709,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2024,z_anomaly_transfer,3729.0,665.5672,645.2539,1107.0329,366.0,8,477.5714,679.7143
+forward,KADA,2025,delta_two_stage_tradaboost_r2,3890.0,212.821,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KADA,2025,detrended_residual_transfer,3890.0,101.2607,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KADA,2025,granary_intercept_ridge,3890.0,444.5194,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KADA,2025,kmm_ridge,3890.0,495.0604,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KADA,2025,s_tradaboost_r2,3890.0,414.8353,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KADA,2025,tradaboost_r2,3890.0,413.677,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KADA,2025,two_stage_tradaboost_r2,3890.0,424.6858,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KADA,2025,z_anomaly_transfer,3890.0,486.7686,692.9279,617.8578,161.0,8,27.25,433.75
+forward,KETARA,2019,detrended_residual_transfer,5162.0,236.6714,1084.861,888.7513,187.0,8,,98.5
+forward,KETARA,2019,granary_intercept_ridge,5162.0,1028.1386,1084.861,888.7513,187.0,8,,98.5
+forward,KETARA,2019,kmm_ridge,5162.0,1397.8052,1084.861,888.7513,187.0,8,,98.5
+forward,KETARA,2019,s_tradaboost_r2,5162.0,974.4263,1084.861,888.7513,187.0,8,,98.5
+forward,KETARA,2019,tradaboost_r2,5162.0,608.858,1084.861,888.7513,187.0,8,,98.5
+forward,KETARA,2019,two_stage_tradaboost_r2,5162.0,974.5833,1084.861,888.7513,187.0,8,,98.5
+forward,KETARA,2019,z_anomaly_transfer,5162.0,1299.2344,1084.861,888.7513,187.0,8,,98.5
+forward,KETARA,2020,detrended_residual_transfer,5407.0,306.2632,301.8331,1487.8093,245.0,8,189.3333,179.3333
+forward,KETARA,2020,granary_intercept_ridge,5407.0,1944.3882,301.8331,1487.8093,245.0,8,189.3333,179.3333
+forward,KETARA,2020,kmm_ridge,5407.0,2244.3413,301.8331,1487.8093,245.0,8,189.3333,179.3333
+forward,KETARA,2020,s_tradaboost_r2,5407.0,2013.2603,301.8331,1487.8093,245.0,8,189.3333,179.3333
+forward,KETARA,2020,tradaboost_r2,5407.0,414.2559,301.8331,1487.8093,245.0,8,189.3333,179.3333
+forward,KETARA,2020,two_stage_tradaboost_r2,5407.0,2013.6352,301.8331,1487.8093,245.0,8,189.3333,179.3333
+forward,KETARA,2020,z_anomaly_transfer,5407.0,1025.5105,301.8331,1487.8093,245.0,8,189.3333,179.3333
+forward,KETARA,2021,delta_two_stage_tradaboost_r2,5218.0,355.9133,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2021,detrended_residual_transfer,5218.0,151.8558,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2021,granary_intercept_ridge,5218.0,307.9031,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2021,kmm_ridge,5218.0,528.8995,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2021,s_tradaboost_r2,5218.0,494.4216,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2021,tradaboost_r2,5218.0,79.6332,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2021,two_stage_tradaboost_r2,5218.0,494.8951,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2021,z_anomaly_transfer,5218.0,43.7922,67.1602,1432.8991,189.0,8,184.0,54.5
+forward,KETARA,2022,delta_two_stage_tradaboost_r2,4410.0,944.43,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2022,detrended_residual_transfer,4410.0,967.3444,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2022,granary_intercept_ridge,4410.0,884.3127,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2022,kmm_ridge,4410.0,960.5129,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2022,s_tradaboost_r2,4410.0,787.6649,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2022,tradaboost_r2,4410.0,879.9438,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2022,two_stage_tradaboost_r2,4410.0,787.6718,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2022,z_anomaly_transfer,4410.0,877.5616,812.8783,530.4143,808.0,8,896.6,851.6
+forward,KETARA,2023,delta_two_stage_tradaboost_r2,3884.0,590.3573,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2023,detrended_residual_transfer,3884.0,973.9412,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2023,granary_intercept_ridge,3884.0,1348.3964,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2023,kmm_ridge,3884.0,1040.3808,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2023,s_tradaboost_r2,3884.0,1000.7123,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2023,tradaboost_r2,3884.0,1886.9586,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2023,two_stage_tradaboost_r2,3884.0,1041.3273,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2023,z_anomaly_transfer,3884.0,1400.9926,2115.4942,2013.1698,526.0,8,839.8667,1235.6667
+forward,KETARA,2024,delta_two_stage_tradaboost_r2,4059.0,299.5455,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2024,detrended_residual_transfer,4059.0,143.1672,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2024,granary_intercept_ridge,4059.0,1155.7011,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2024,kmm_ridge,4059.0,1190.9206,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2024,s_tradaboost_r2,4059.0,820.9049,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2024,tradaboost_r2,4059.0,1675.7735,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2024,two_stage_tradaboost_r2,4059.0,890.5063,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2024,z_anomaly_transfer,4059.0,1114.3546,1167.5187,1043.8356,175.0,8,71.8571,884.1429
+forward,KETARA,2025,delta_two_stage_tradaboost_r2,4157.0,247.3794,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,KETARA,2025,detrended_residual_transfer,4157.0,147.3595,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,KETARA,2025,granary_intercept_ridge,4157.0,664.808,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,KETARA,2025,kmm_ridge,4157.0,694.2151,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,KETARA,2025,s_tradaboost_r2,4157.0,346.3099,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,KETARA,2025,tradaboost_r2,4157.0,1099.9063,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,KETARA,2025,two_stage_tradaboost_r2,4157.0,385.0188,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,KETARA,2025,z_anomaly_transfer,4157.0,741.8723,385.0565,530.2094,98.0,8,265.1429,675.625
+forward,MADA,2019,detrended_residual_transfer,4933.0,156.7755,345.4815,725.6617,178.0,8,,43.0
+forward,MADA,2019,granary_intercept_ridge,4933.0,357.3289,345.4815,725.6617,178.0,8,,43.0
+forward,MADA,2019,kmm_ridge,4933.0,707.9797,345.4815,725.6617,178.0,8,,43.0
+forward,MADA,2019,s_tradaboost_r2,4933.0,260.1717,345.4815,725.6617,178.0,8,,43.0
+forward,MADA,2019,tradaboost_r2,4933.0,651.7099,345.4815,725.6617,178.0,8,,43.0
+forward,MADA,2019,two_stage_tradaboost_r2,4933.0,260.3916,345.4815,725.6617,178.0,8,,43.0
+forward,MADA,2019,z_anomaly_transfer,4933.0,207.9288,345.4815,725.6617,178.0,8,,43.0
+forward,MADA,2020,detrended_residual_transfer,4833.0,194.3165,12.2478,1348.5502,100.0,8,220.6667,128.6667
+forward,MADA,2020,granary_intercept_ridge,4833.0,324.2194,12.2478,1348.5502,100.0,8,220.6667,128.6667
+forward,MADA,2020,kmm_ridge,4833.0,325.6507,12.2478,1348.5502,100.0,8,220.6667,128.6667
+forward,MADA,2020,s_tradaboost_r2,4833.0,218.4075,12.2478,1348.5502,100.0,8,220.6667,128.6667
+forward,MADA,2020,tradaboost_r2,4833.0,183.7772,12.2478,1348.5502,100.0,8,220.6667,128.6667
+forward,MADA,2020,two_stage_tradaboost_r2,4833.0,212.8856,12.2478,1348.5502,100.0,8,220.6667,128.6667
+forward,MADA,2020,z_anomaly_transfer,4833.0,217.6112,12.2478,1348.5502,100.0,8,220.6667,128.6667
+forward,MADA,2021,delta_two_stage_tradaboost_r2,4192.0,608.0517,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2021,detrended_residual_transfer,4192.0,665.6897,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2021,granary_intercept_ridge,4192.0,555.222,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2021,kmm_ridge,4192.0,694.3535,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2021,s_tradaboost_r2,4192.0,457.1506,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2021,tradaboost_r2,4192.0,548.8289,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2021,two_stage_tradaboost_r2,4192.0,450.5928,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2021,z_anomaly_transfer,4192.0,646.6774,703.6168,1117.8168,641.0,8,687.0,737.5
+forward,MADA,2022,delta_two_stage_tradaboost_r2,4240.0,322.4122,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2022,detrended_residual_transfer,4240.0,219.1729,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2022,granary_intercept_ridge,4240.0,602.0437,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2022,kmm_ridge,4240.0,729.8756,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2022,s_tradaboost_r2,4240.0,484.2243,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2022,tradaboost_r2,4240.0,788.9093,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2022,two_stage_tradaboost_r2,4240.0,486.185,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2022,z_anomaly_transfer,4240.0,549.8251,672.6342,732.8878,48.0,8,69.2,542.0
+forward,MADA,2023,delta_two_stage_tradaboost_r2,3878.0,134.0013,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2023,detrended_residual_transfer,3878.0,258.2639,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2023,granary_intercept_ridge,3878.0,1314.4973,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2023,kmm_ridge,3878.0,1851.8303,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2023,s_tradaboost_r2,3878.0,967.4358,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2023,tradaboost_r2,3878.0,1346.2521,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2023,two_stage_tradaboost_r2,3878.0,877.7636,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2023,z_anomaly_transfer,3878.0,1252.4645,1863.1534,1872.07,362.0,8,227.4667,813.6667
+forward,MADA,2024,delta_two_stage_tradaboost_r2,3949.0,104.1624,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2024,detrended_residual_transfer,3949.0,73.039,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2024,granary_intercept_ridge,3949.0,679.0705,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2024,kmm_ridge,3949.0,618.263,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2024,s_tradaboost_r2,3949.0,553.0719,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2024,tradaboost_r2,3949.0,566.1438,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2024,two_stage_tradaboost_r2,3949.0,552.3321,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2024,z_anomaly_transfer,3949.0,727.1646,684.1496,974.101,71.0,8,141.0,626.4286
+forward,MADA,2025,delta_two_stage_tradaboost_r2,4014.0,207.6646,274.412,599.6375,65.0,8,327.3571,483.125
+forward,MADA,2025,detrended_residual_transfer,4014.0,319.138,274.412,599.6375,65.0,8,327.3571,483.125
+forward,MADA,2025,granary_intercept_ridge,4014.0,319.4086,274.412,599.6375,65.0,8,327.3571,483.125
+forward,MADA,2025,kmm_ridge,4014.0,268.0613,274.412,599.6375,65.0,8,327.3571,483.125
+forward,MADA,2025,s_tradaboost_r2,4014.0,337.866,274.412,599.6375,65.0,8,327.3571,483.125
+forward,MADA,2025,tradaboost_r2,4014.0,269.8181,274.412,599.6375,65.0,8,327.3571,483.125
+forward,MADA,2025,two_stage_tradaboost_r2,4014.0,312.5249,274.412,599.6375,65.0,8,327.3571,483.125
+forward,MADA,2025,z_anomaly_transfer,4014.0,303.2186,274.412,599.6375,65.0,8,327.3571,483.125
+loso,IADA Barat Laut Selangor,2017,delta_two_stage_tradaboost_r2,4510.0,56.5,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2017,detrended_residual_transfer,4510.0,264.447,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2017,granary_intercept_ridge,4510.0,381.9185,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2017,kmm_ridge,4510.0,316.3028,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2017,s_tradaboost_r2,4510.0,247.5633,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2017,tradaboost_r2,4510.0,144.0289,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2017,two_stage_tradaboost_r2,4510.0,277.0103,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2017,z_anomaly_transfer,4510.0,183.4409,36.9175,771.0906,,8,238.5714,56.5
+loso,IADA Barat Laut Selangor,2018,delta_two_stage_tradaboost_r2,4731.0,240.1984,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2018,detrended_residual_transfer,4731.0,181.1002,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2018,granary_intercept_ridge,4731.0,228.8364,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2018,kmm_ridge,4731.0,206.0711,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2018,s_tradaboost_r2,4731.0,311.3179,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2018,tradaboost_r2,4731.0,275.1171,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2018,two_stage_tradaboost_r2,4731.0,336.5404,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2018,z_anomaly_transfer,4731.0,112.1831,16.8342,657.0623,221.0,8,165.4135,305.125
+loso,IADA Barat Laut Selangor,2019,delta_two_stage_tradaboost_r2,4756.0,225.1925,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2019,detrended_residual_transfer,4756.0,260.8169,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2019,granary_intercept_ridge,4756.0,503.2419,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2019,kmm_ridge,4756.0,554.4468,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2019,s_tradaboost_r2,4756.0,453.6915,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2019,tradaboost_r2,4756.0,558.4546,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2019,two_stage_tradaboost_r2,4756.0,465.7049,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2019,z_anomaly_transfer,4756.0,525.4002,226.963,1486.3497,25.0,8,239.4595,333.25
+loso,IADA Barat Laut Selangor,2020,delta_two_stage_tradaboost_r2,4431.0,187.7896,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2020,detrended_residual_transfer,4431.0,86.7225,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2020,granary_intercept_ridge,4431.0,272.3307,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2020,kmm_ridge,4431.0,386.6847,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2020,s_tradaboost_r2,4431.0,230.5927,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2020,tradaboost_r2,4431.0,360.8532,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2020,two_stage_tradaboost_r2,4431.0,233.9678,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2020,z_anomaly_transfer,4431.0,287.5881,345.7893,615.8733,325.0,8,89.9363,32.375
+loso,IADA Barat Laut Selangor,2021,delta_two_stage_tradaboost_r2,4337.0,253.0328,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2021,detrended_residual_transfer,4337.0,204.0054,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2021,granary_intercept_ridge,4337.0,210.6043,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2021,kmm_ridge,4337.0,317.9785,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2021,s_tradaboost_r2,4337.0,149.4015,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2021,tradaboost_r2,4337.0,108.4041,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2021,two_stage_tradaboost_r2,4337.0,153.1559,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2021,z_anomaly_transfer,4337.0,160.8996,177.7641,797.342,94.0,8,138.125,138.125
+loso,IADA Barat Laut Selangor,2022,delta_two_stage_tradaboost_r2,4319.0,125.9166,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2022,detrended_residual_transfer,4319.0,76.4642,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2022,granary_intercept_ridge,4319.0,141.6306,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2022,kmm_ridge,4319.0,171.8034,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2022,s_tradaboost_r2,4319.0,201.8979,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2022,tradaboost_r2,4319.0,119.9003,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2022,two_stage_tradaboost_r2,4319.0,151.5131,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2022,z_anomaly_transfer,4319.0,126.3089,80.0009,742.2606,18.0,8,104.4586,158.375
+loso,IADA Barat Laut Selangor,2023,delta_two_stage_tradaboost_r2,4577.0,273.2231,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2023,detrended_residual_transfer,4577.0,208.4657,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2023,granary_intercept_ridge,4577.0,382.1349,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2023,kmm_ridge,4577.0,534.8824,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2023,s_tradaboost_r2,4577.0,202.2357,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2023,tradaboost_r2,4577.0,309.0571,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2023,two_stage_tradaboost_r2,4577.0,269.0679,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2023,z_anomaly_transfer,4577.0,227.8173,299.8114,1398.7325,258.0,8,263.3784,131.875
+loso,IADA Barat Laut Selangor,2024,delta_two_stage_tradaboost_r2,4185.0,277.0982,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2024,detrended_residual_transfer,4185.0,163.1663,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2024,granary_intercept_ridge,4185.0,258.0841,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2024,kmm_ridge,4185.0,225.578,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2024,s_tradaboost_r2,4185.0,239.4647,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2024,tradaboost_r2,4185.0,297.6004,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2024,two_stage_tradaboost_r2,4185.0,263.2409,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2024,z_anomaly_transfer,4185.0,277.5992,252.8338,724.343,392.0,8,170.2256,309.125
+loso,IADA Barat Laut Selangor,2025,delta_two_stage_tradaboost_r2,4292.0,164.6133,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Barat Laut Selangor,2025,detrended_residual_transfer,4292.0,37.5031,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Barat Laut Selangor,2025,granary_intercept_ridge,4292.0,147.3639,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Barat Laut Selangor,2025,kmm_ridge,4292.0,270.2486,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Barat Laut Selangor,2025,s_tradaboost_r2,4292.0,239.378,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Barat Laut Selangor,2025,tradaboost_r2,4292.0,179.9886,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Barat Laut Selangor,2025,two_stage_tradaboost_r2,4292.0,232.8496,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Barat Laut Selangor,2025,z_anomaly_transfer,4292.0,152.5426,156.2189,619.6949,107.0,8,49.6429,188.75
+loso,IADA Kemasin Semerak,2017,delta_two_stage_tradaboost_r2,3779.0,6.375,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2017,detrended_residual_transfer,3779.0,176.4489,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2017,granary_intercept_ridge,3779.0,338.9432,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2017,kmm_ridge,3779.0,328.3211,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2017,s_tradaboost_r2,3779.0,406.2679,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2017,tradaboost_r2,3779.0,185.113,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2017,two_stage_tradaboost_r2,3779.0,404.3915,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2017,z_anomaly_transfer,3779.0,278.7744,165.4128,743.9048,,8,50.25,6.375
+loso,IADA Kemasin Semerak,2018,delta_two_stage_tradaboost_r2,4079.0,317.9662,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2018,detrended_residual_transfer,4079.0,332.0883,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2018,granary_intercept_ridge,4079.0,229.0392,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2018,kmm_ridge,4079.0,381.878,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2018,s_tradaboost_r2,4079.0,213.9736,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2018,tradaboost_r2,4079.0,245.5396,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2018,two_stage_tradaboost_r2,4079.0,269.5678,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2018,z_anomaly_transfer,4079.0,206.9054,140.4282,1103.2883,300.0,8,372.3609,331.125
+loso,IADA Kemasin Semerak,2019,delta_two_stage_tradaboost_r2,3733.0,125.9436,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2019,detrended_residual_transfer,3733.0,96.0785,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2019,granary_intercept_ridge,3733.0,131.5833,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2019,kmm_ridge,3733.0,193.1291,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2019,s_tradaboost_r2,3733.0,132.0115,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2019,tradaboost_r2,3733.0,45.7141,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2019,two_stage_tradaboost_r2,3733.0,123.4266,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2019,z_anomaly_transfer,3733.0,97.4704,71.8794,1323.2918,346.0,8,78.4054,58.125
+loso,IADA Kemasin Semerak,2020,delta_two_stage_tradaboost_r2,3666.0,58.2905,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2020,detrended_residual_transfer,3666.0,114.6178,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2020,granary_intercept_ridge,3666.0,144.0173,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2020,kmm_ridge,3666.0,163.1346,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2020,s_tradaboost_r2,3666.0,254.9582,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2020,tradaboost_r2,3666.0,58.255,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2020,two_stage_tradaboost_r2,3666.0,252.6654,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2020,z_anomaly_transfer,3666.0,151.0439,29.0505,1119.1065,67.0,8,143.3885,133.5
+loso,IADA Kemasin Semerak,2021,delta_two_stage_tradaboost_r2,3656.0,77.6888,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2021,detrended_residual_transfer,3656.0,152.264,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2021,granary_intercept_ridge,3656.0,239.5248,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2021,kmm_ridge,3656.0,143.9138,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2021,s_tradaboost_r2,3656.0,271.4045,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2021,tradaboost_r2,3656.0,102.8881,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2021,two_stage_tradaboost_r2,3656.0,234.7356,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2021,z_anomaly_transfer,3656.0,116.6819,73.0979,1060.9842,10.0,8,144.75,144.75
+loso,IADA Kemasin Semerak,2022,delta_two_stage_tradaboost_r2,3673.0,30.5287,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2022,detrended_residual_transfer,3673.0,167.9358,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2022,granary_intercept_ridge,3673.0,311.6285,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2022,kmm_ridge,3673.0,611.2566,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2022,s_tradaboost_r2,3673.0,463.7798,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2022,tradaboost_r2,3673.0,195.1586,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2022,two_stage_tradaboost_r2,3673.0,378.4419,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2022,z_anomaly_transfer,3673.0,260.5758,91.7296,904.2468,17.0,8,120.6879,125.625
+loso,IADA Kemasin Semerak,2023,delta_two_stage_tradaboost_r2,3790.0,88.2735,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2023,detrended_residual_transfer,3790.0,41.6572,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2023,granary_intercept_ridge,3790.0,130.9584,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2023,kmm_ridge,3790.0,276.3732,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2023,s_tradaboost_r2,3790.0,264.5002,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2023,tradaboost_r2,3790.0,80.5959,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2023,two_stage_tradaboost_r2,3790.0,216.2372,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2023,z_anomaly_transfer,3790.0,202.4435,12.6066,1302.3741,117.0,8,22.0541,6.0
+loso,IADA Kemasin Semerak,2024,delta_two_stage_tradaboost_r2,3896.0,125.6669,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2024,detrended_residual_transfer,3896.0,173.6958,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2024,granary_intercept_ridge,3896.0,262.6876,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2024,kmm_ridge,3896.0,464.5648,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2024,s_tradaboost_r2,3896.0,128.3126,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2024,tradaboost_r2,3896.0,90.9793,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2024,two_stage_tradaboost_r2,3896.0,97.798,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2024,z_anomaly_transfer,3896.0,164.4033,19.5019,1078.5317,106.0,8,176.6617,125.25
+loso,IADA Kemasin Semerak,2025,delta_two_stage_tradaboost_r2,3790.0,117.0709,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kemasin Semerak,2025,detrended_residual_transfer,3790.0,51.3769,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kemasin Semerak,2025,granary_intercept_ridge,3790.0,162.3664,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kemasin Semerak,2025,kmm_ridge,3790.0,358.23,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kemasin Semerak,2025,s_tradaboost_r2,3790.0,236.4026,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kemasin Semerak,2025,tradaboost_r2,3790.0,206.7313,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kemasin Semerak,2025,two_stage_tradaboost_r2,3790.0,191.2347,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kemasin Semerak,2025,z_anomaly_transfer,3790.0,195.6712,43.2236,883.5664,106.0,8,49.7143,6.0
+loso,IADA Kerian,2017,delta_two_stage_tradaboost_r2,4087.0,434.5,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2017,detrended_residual_transfer,4087.0,493.6636,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2017,granary_intercept_ridge,4087.0,287.964,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2017,kmm_ridge,4087.0,423.2165,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2017,s_tradaboost_r2,4087.0,241.3455,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2017,tradaboost_r2,4087.0,295.3741,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2017,two_stage_tradaboost_r2,4087.0,257.349,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2017,z_anomaly_transfer,4087.0,388.5822,275.7322,528.9925,,8,570.25,434.5
+loso,IADA Kerian,2018,delta_two_stage_tradaboost_r2,3957.0,76.6731,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2018,detrended_residual_transfer,3957.0,191.0381,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2018,granary_intercept_ridge,3957.0,194.4135,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2018,kmm_ridge,3957.0,138.6911,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2018,s_tradaboost_r2,3957.0,245.1103,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2018,tradaboost_r2,3957.0,169.1827,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2018,two_stage_tradaboost_r2,3957.0,211.8277,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2018,z_anomaly_transfer,3957.0,180.6186,9.3591,1076.9743,130.0,8,314.8947,288.25
+loso,IADA Kerian,2019,delta_two_stage_tradaboost_r2,3584.0,134.3404,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2019,detrended_residual_transfer,3584.0,122.0616,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2019,granary_intercept_ridge,3584.0,182.9476,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2019,kmm_ridge,3584.0,261.8979,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2019,s_tradaboost_r2,3584.0,232.1787,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2019,tradaboost_r2,3584.0,178.1283,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2019,two_stage_tradaboost_r2,3584.0,191.8254,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2019,z_anomaly_transfer,3584.0,188.3255,34.9107,1227.1495,373.0,8,161.1216,131.375
+loso,IADA Kerian,2020,delta_two_stage_tradaboost_r2,3223.0,298.1859,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2020,detrended_residual_transfer,3223.0,582.8601,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2020,granary_intercept_ridge,3223.0,509.1659,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2020,kmm_ridge,3223.0,554.9043,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2020,s_tradaboost_r2,3223.0,657.6751,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2020,tradaboost_r2,3223.0,194.2205,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2020,two_stage_tradaboost_r2,3223.0,593.6444,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2020,z_anomaly_transfer,3223.0,451.2043,30.3009,1380.23,361.0,8,556.7707,537.5
+loso,IADA Kerian,2021,delta_two_stage_tradaboost_r2,3830.0,576.6862,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2021,detrended_residual_transfer,3830.0,292.0303,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2021,granary_intercept_ridge,3830.0,392.8521,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2021,kmm_ridge,3830.0,349.1749,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2021,s_tradaboost_r2,3830.0,284.5671,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2021,tradaboost_r2,3830.0,258.3228,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2021,two_stage_tradaboost_r2,3830.0,243.1504,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2021,z_anomaly_transfer,3830.0,238.7895,470.9774,722.1609,607.0,8,145.375,145.375
+loso,IADA Kerian,2022,delta_two_stage_tradaboost_r2,3372.0,441.0389,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2022,detrended_residual_transfer,3372.0,275.5289,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2022,granary_intercept_ridge,3372.0,290.9561,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2022,kmm_ridge,3372.0,255.5423,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2022,s_tradaboost_r2,3372.0,422.0541,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2022,tradaboost_r2,3372.0,262.8163,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2022,two_stage_tradaboost_r2,3372.0,359.1359,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2022,z_anomaly_transfer,3372.0,284.0993,391.7497,1502.5554,458.0,8,367.9427,369.875
+loso,IADA Kerian,2023,delta_two_stage_tradaboost_r2,3400.0,187.6979,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2023,detrended_residual_transfer,3400.0,187.4897,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2023,granary_intercept_ridge,3400.0,168.1638,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2023,kmm_ridge,3400.0,108.7405,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2023,s_tradaboost_r2,3400.0,314.7236,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2023,tradaboost_r2,3400.0,220.3962,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2023,two_stage_tradaboost_r2,3400.0,222.246,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2023,z_anomaly_transfer,3400.0,256.1662,280.6709,1642.3234,28.0,8,346.7162,338.375
+loso,IADA Kerian,2024,delta_two_stage_tradaboost_r2,3449.0,125.2856,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2024,detrended_residual_transfer,3449.0,220.8305,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2024,granary_intercept_ridge,3449.0,270.2689,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2024,kmm_ridge,3449.0,501.3418,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2024,s_tradaboost_r2,3449.0,500.1191,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2024,tradaboost_r2,3449.0,286.0955,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2024,two_stage_tradaboost_r2,3449.0,454.0779,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2024,z_anomaly_transfer,3449.0,266.1003,559.3497,1274.6149,49.0,8,308.8797,283.25
+loso,IADA Kerian,2025,delta_two_stage_tradaboost_r2,4405.0,1204.4246,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Kerian,2025,detrended_residual_transfer,4405.0,1300.6038,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Kerian,2025,granary_intercept_ridge,4405.0,616.1231,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Kerian,2025,kmm_ridge,4405.0,1196.9167,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Kerian,2025,s_tradaboost_r2,4405.0,713.443,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Kerian,2025,tradaboost_r2,4405.0,685.5437,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Kerian,2025,two_stage_tradaboost_r2,4405.0,850.7378,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Kerian,2025,z_anomaly_transfer,4405.0,941.0693,2764.2966,1150.5292,956.0,8,1182.25,792.25
+loso,IADA Pulau Pinang,2017,delta_two_stage_tradaboost_r2,5737.0,669.625,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2017,detrended_residual_transfer,5737.0,388.3498,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2017,granary_intercept_ridge,5737.0,789.7915,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2017,kmm_ridge,5737.0,1291.0185,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2017,s_tradaboost_r2,5737.0,1030.3297,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2017,tradaboost_r2,5737.0,693.253,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2017,two_stage_tradaboost_r2,5737.0,1059.4994,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2017,z_anomaly_transfer,5737.0,601.5748,550.3956,1421.1635,,8,392.8214,669.625
+loso,IADA Pulau Pinang,2018,delta_two_stage_tradaboost_r2,5228.0,384.1019,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2018,detrended_residual_transfer,5228.0,328.2657,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2018,granary_intercept_ridge,5228.0,137.9122,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2018,kmm_ridge,5228.0,251.9668,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2018,s_tradaboost_r2,5228.0,136.2442,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2018,tradaboost_r2,5228.0,158.7752,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2018,two_stage_tradaboost_r2,5228.0,194.5981,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2018,z_anomaly_transfer,5228.0,279.851,43.9594,1227.3101,509.0,8,239.3835,97.0
+loso,IADA Pulau Pinang,2019,delta_two_stage_tradaboost_r2,5012.0,270.3227,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2019,detrended_residual_transfer,5012.0,425.3808,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2019,granary_intercept_ridge,5012.0,123.1463,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2019,kmm_ridge,5012.0,304.7359,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2019,s_tradaboost_r2,5012.0,182.9787,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2019,tradaboost_r2,5012.0,210.8556,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2019,two_stage_tradaboost_r2,5012.0,172.3864,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2019,z_anomaly_transfer,5012.0,145.8158,29.9317,1586.5363,216.0,8,371.1622,146.0
+loso,IADA Pulau Pinang,2020,delta_two_stage_tradaboost_r2,5022.0,307.6582,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2020,detrended_residual_transfer,5022.0,230.2925,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2020,granary_intercept_ridge,5022.0,884.417,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2020,kmm_ridge,5022.0,1608.1866,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2020,s_tradaboost_r2,5022.0,730.3048,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2020,tradaboost_r2,5022.0,1636.4544,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2020,two_stage_tradaboost_r2,5022.0,683.91,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2020,z_anomaly_transfer,5022.0,1013.6459,460.0845,1436.5891,10.0,8,237.8726,134.75
+loso,IADA Pulau Pinang,2021,delta_two_stage_tradaboost_r2,5655.0,750.2943,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2021,detrended_residual_transfer,5655.0,600.1485,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2021,granary_intercept_ridge,5655.0,766.9701,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2021,kmm_ridge,5655.0,1316.64,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2021,s_tradaboost_r2,5655.0,1008.7204,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2021,tradaboost_r2,5655.0,648.7617,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2021,two_stage_tradaboost_r2,5655.0,1105.9077,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2021,z_anomaly_transfer,5655.0,554.3253,627.4817,1497.8949,633.0,8,577.375,577.375
+loso,IADA Pulau Pinang,2022,delta_two_stage_tradaboost_r2,5052.0,475.9563,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2022,detrended_residual_transfer,5052.0,100.7103,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2022,granary_intercept_ridge,5052.0,299.565,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2022,kmm_ridge,5052.0,509.3114,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2022,s_tradaboost_r2,5052.0,202.6775,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2022,tradaboost_r2,5052.0,289.7726,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2022,two_stage_tradaboost_r2,5052.0,198.3985,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2022,z_anomaly_transfer,5052.0,320.3126,418.0296,897.6608,603.0,8,2.3822,101.0
+loso,IADA Pulau Pinang,2023,delta_two_stage_tradaboost_r2,5054.0,323.6486,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2023,detrended_residual_transfer,5054.0,267.7492,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2023,granary_intercept_ridge,5054.0,179.5251,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2023,kmm_ridge,5054.0,284.0376,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2023,s_tradaboost_r2,5054.0,104.9242,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2023,tradaboost_r2,5054.0,165.6956,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2023,two_stage_tradaboost_r2,5054.0,91.3797,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2023,z_anomaly_transfer,5054.0,184.4182,136.082,1379.2657,2.0,8,106.5676,98.75
+loso,IADA Pulau Pinang,2024,delta_two_stage_tradaboost_r2,4808.0,197.8185,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2024,detrended_residual_transfer,4808.0,58.1191,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2024,granary_intercept_ridge,4808.0,256.6927,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2024,kmm_ridge,4808.0,250.4437,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2024,s_tradaboost_r2,4808.0,246.1234,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2024,tradaboost_r2,4808.0,214.5204,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2024,two_stage_tradaboost_r2,4808.0,211.3342,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2024,z_anomaly_transfer,4808.0,247.2634,105.0411,1082.5371,246.0,8,95.6541,375.5
+loso,IADA Pulau Pinang,2025,delta_two_stage_tradaboost_r2,4708.0,65.5032,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Pulau Pinang,2025,detrended_residual_transfer,4708.0,161.5067,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Pulau Pinang,2025,granary_intercept_ridge,4708.0,407.0935,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Pulau Pinang,2025,kmm_ridge,4708.0,381.312,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Pulau Pinang,2025,s_tradaboost_r2,4708.0,223.2211,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Pulau Pinang,2025,tradaboost_r2,4708.0,495.4965,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Pulau Pinang,2025,two_stage_tradaboost_r2,4708.0,217.6428,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Pulau Pinang,2025,z_anomaly_transfer,4708.0,511.2701,448.9276,629.7627,100.0,8,133.3571,488.0
+loso,IADA Rompin,2017,delta_two_stage_tradaboost_r2,3338.0,508.125,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2017,detrended_residual_transfer,3338.0,169.8459,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2017,granary_intercept_ridge,3338.0,626.0498,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2017,kmm_ridge,3338.0,541.836,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2017,s_tradaboost_r2,3338.0,491.5232,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2017,tradaboost_r2,3338.0,491.5178,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2017,two_stage_tradaboost_r2,3338.0,565.6216,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2017,z_anomaly_transfer,3338.0,705.8405,420.0047,1544.0672,,8,360.3214,508.125
+loso,IADA Rompin,2018,delta_two_stage_tradaboost_r2,2910.0,607.48,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2018,detrended_residual_transfer,2910.0,828.531,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2018,granary_intercept_ridge,2910.0,1341.6118,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2018,kmm_ridge,2910.0,1218.7222,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2018,s_tradaboost_r2,2910.0,1213.645,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2018,tradaboost_r2,2910.0,763.6195,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2018,two_stage_tradaboost_r2,2910.0,1219.5794,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2018,z_anomaly_transfer,2910.0,1491.9654,961.386,2212.8019,428.0,8,504.4962,989.625
+loso,IADA Rompin,2019,delta_two_stage_tradaboost_r2,2373.0,1160.7861,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2019,detrended_residual_transfer,2373.0,1445.1389,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2019,granary_intercept_ridge,2373.0,1807.2081,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2019,kmm_ridge,2373.0,1869.2329,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2019,s_tradaboost_r2,2373.0,1829.2623,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2019,tradaboost_r2,2373.0,2707.5073,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2019,two_stage_tradaboost_r2,2373.0,1838.7173,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2019,z_anomaly_transfer,2373.0,2161.173,4711.746,2800.0583,537.0,8,1311.973,1593.75
+loso,IADA Rompin,2020,delta_two_stage_tradaboost_r2,4156.0,1350.5339,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2020,detrended_residual_transfer,4156.0,748.426,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2020,granary_intercept_ridge,4156.0,650.7382,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2020,kmm_ridge,4156.0,678.0404,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2020,s_tradaboost_r2,4156.0,502.0051,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2020,tradaboost_r2,4156.0,650.4441,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2020,two_stage_tradaboost_r2,4156.0,533.9264,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2020,z_anomaly_transfer,4156.0,820.2681,986.2217,800.496,1783.0,8,613.7197,412.125
+loso,IADA Rompin,2021,delta_two_stage_tradaboost_r2,4610.0,385.6011,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2021,detrended_residual_transfer,4610.0,952.7263,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2021,granary_intercept_ridge,4610.0,950.4285,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2021,kmm_ridge,4610.0,1002.4768,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2021,s_tradaboost_r2,4610.0,782.0174,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2021,tradaboost_r2,4610.0,343.236,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2021,two_stage_tradaboost_r2,4610.0,759.8542,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2021,z_anomaly_transfer,4610.0,1306.9767,1105.946,934.4886,454.0,8,922.875,922.875
+loso,IADA Rompin,2022,delta_two_stage_tradaboost_r2,4431.0,248.2511,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2022,detrended_residual_transfer,4431.0,557.1718,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2022,granary_intercept_ridge,4431.0,681.3155,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2022,kmm_ridge,4431.0,660.0934,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2022,s_tradaboost_r2,4431.0,625.0665,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2022,tradaboost_r2,4431.0,808.0066,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2022,two_stage_tradaboost_r2,4431.0,611.6367,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2022,z_anomaly_transfer,4431.0,620.1455,1241.9071,771.7042,179.0,8,541.5669,721.5
+loso,IADA Rompin,2023,delta_two_stage_tradaboost_r2,4466.0,64.0483,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2023,detrended_residual_transfer,4466.0,393.7408,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2023,granary_intercept_ridge,4466.0,653.0694,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2023,kmm_ridge,4466.0,586.6657,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2023,s_tradaboost_r2,4466.0,593.2517,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2023,tradaboost_r2,4466.0,520.3311,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2023,two_stage_tradaboost_r2,4466.0,585.5077,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2023,z_anomaly_transfer,4466.0,802.0176,514.4963,934.5328,35.0,8,411.5676,760.875
+loso,IADA Rompin,2024,delta_two_stage_tradaboost_r2,3533.0,959.5306,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2024,detrended_residual_transfer,3533.0,1126.5047,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2024,granary_intercept_ridge,3533.0,863.3474,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2024,kmm_ridge,3533.0,1138.7928,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2024,s_tradaboost_r2,3533.0,628.2225,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2024,tradaboost_r2,3533.0,1425.0827,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2024,two_stage_tradaboost_r2,3533.0,707.8757,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2024,z_anomaly_transfer,3533.0,783.6703,1026.97,1015.1269,933.0,8,1033.3985,288.75
+loso,IADA Rompin,2025,delta_two_stage_tradaboost_r2,4290.0,535.1078,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Rompin,2025,detrended_residual_transfer,4290.0,309.5531,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Rompin,2025,granary_intercept_ridge,4290.0,350.461,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Rompin,2025,kmm_ridge,4290.0,521.8021,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Rompin,2025,s_tradaboost_r2,4290.0,289.2197,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Rompin,2025,tradaboost_r2,4290.0,353.5945,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Rompin,2025,two_stage_tradaboost_r2,4290.0,262.3838,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Rompin,2025,z_anomaly_transfer,4290.0,445.0513,118.0604,628.2181,757.0,8,282.1071,562.875
+loso,IADA Seberang Perak,2017,delta_two_stage_tradaboost_r2,3180.0,375.375,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2017,detrended_residual_transfer,3180.0,489.84,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2017,granary_intercept_ridge,3180.0,440.6513,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2017,kmm_ridge,3180.0,723.7754,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2017,s_tradaboost_r2,3180.0,438.7021,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2017,tradaboost_r2,3180.0,668.0284,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2017,two_stage_tradaboost_r2,3180.0,402.1694,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2017,z_anomaly_transfer,3180.0,678.8871,729.0287,1332.1591,,8,625.7143,375.375
+loso,IADA Seberang Perak,2018,delta_two_stage_tradaboost_r2,3417.0,85.5473,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2018,detrended_residual_transfer,3417.0,431.0969,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2018,granary_intercept_ridge,3417.0,497.5746,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2018,kmm_ridge,3417.0,572.2281,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2018,s_tradaboost_r2,3417.0,296.0007,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2018,tradaboost_r2,3417.0,947.8631,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2018,two_stage_tradaboost_r2,3417.0,181.3984,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2018,z_anomaly_transfer,3417.0,666.401,1168.6416,1422.8378,237.0,8,603.0451,108.75
+loso,IADA Seberang Perak,2019,delta_two_stage_tradaboost_r2,2923.0,158.9026,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2019,detrended_residual_transfer,2923.0,195.6887,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2019,granary_intercept_ridge,2923.0,553.006,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2019,kmm_ridge,2923.0,534.459,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2019,s_tradaboost_r2,2923.0,716.3376,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2019,tradaboost_r2,2923.0,542.1883,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2019,two_stage_tradaboost_r2,2923.0,671.8487,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2019,z_anomaly_transfer,2923.0,570.038,443.9641,2048.3794,494.0,8,278.7162,664.5
+loso,IADA Seberang Perak,2020,delta_two_stage_tradaboost_r2,2774.0,425.0093,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2020,detrended_residual_transfer,2774.0,670.0686,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2020,granary_intercept_ridge,2774.0,1212.6099,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2020,kmm_ridge,2774.0,1485.2516,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2020,s_tradaboost_r2,2774.0,1161.6093,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2020,tradaboost_r2,2774.0,1440.2363,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2020,two_stage_tradaboost_r2,2774.0,1166.8456,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2020,z_anomaly_transfer,2774.0,1207.9948,1370.3967,1749.2141,149.0,8,640.7962,832.125
+loso,IADA Seberang Perak,2021,delta_two_stage_tradaboost_r2,2613.0,741.0149,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2021,detrended_residual_transfer,2613.0,1079.6863,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2021,granary_intercept_ridge,2613.0,992.2063,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2021,kmm_ridge,2613.0,1235.9076,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2021,s_tradaboost_r2,2613.0,1118.0006,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2021,tradaboost_r2,2613.0,1039.8123,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2021,two_stage_tradaboost_r2,2613.0,1117.5158,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2021,z_anomaly_transfer,2613.0,959.5495,1298.3636,1954.433,161.0,8,1013.25,1013.25
+loso,IADA Seberang Perak,2022,delta_two_stage_tradaboost_r2,3918.0,1126.0292,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2022,detrended_residual_transfer,3918.0,359.3012,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2022,granary_intercept_ridge,3918.0,591.4238,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2022,kmm_ridge,3918.0,586.6044,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2022,s_tradaboost_r2,3918.0,351.1579,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2022,tradaboost_r2,3918.0,634.796,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2022,two_stage_tradaboost_r2,3918.0,346.8791,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2022,z_anomaly_transfer,3918.0,657.2653,569.0684,819.3213,1305.0,8,256.3376,454.875
+loso,IADA Seberang Perak,2023,delta_two_stage_tradaboost_r2,4479.0,428.4858,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2023,detrended_residual_transfer,4479.0,760.6108,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2023,granary_intercept_ridge,4479.0,848.6239,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2023,kmm_ridge,4479.0,637.4537,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2023,s_tradaboost_r2,4479.0,749.4905,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2023,tradaboost_r2,4479.0,447.368,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2023,two_stage_tradaboost_r2,4479.0,741.4617,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2023,z_anomaly_transfer,4479.0,608.314,344.9377,683.7948,561.0,8,734.3919,1086.0
+loso,IADA Seberang Perak,2024,delta_two_stage_tradaboost_r2,3716.0,788.9734,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2024,detrended_residual_transfer,3716.0,407.2623,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2024,granary_intercept_ridge,3716.0,334.8502,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2024,kmm_ridge,3716.0,355.6177,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2024,s_tradaboost_r2,3716.0,155.6094,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2024,tradaboost_r2,3716.0,508.8251,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2024,two_stage_tradaboost_r2,3716.0,145.3195,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2024,z_anomaly_transfer,3716.0,533.0391,494.6846,999.4729,763.0,8,460.0376,227.625
+loso,IADA Seberang Perak,2025,delta_two_stage_tradaboost_r2,4603.0,759.2092,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,IADA Seberang Perak,2025,detrended_residual_transfer,4603.0,609.389,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,IADA Seberang Perak,2025,granary_intercept_ridge,4603.0,979.3022,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,IADA Seberang Perak,2025,kmm_ridge,4603.0,871.039,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,IADA Seberang Perak,2025,s_tradaboost_r2,4603.0,852.2871,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,IADA Seberang Perak,2025,tradaboost_r2,4603.0,644.693,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,IADA Seberang Perak,2025,two_stage_tradaboost_r2,4603.0,859.6824,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,IADA Seberang Perak,2025,z_anomaly_transfer,4603.0,922.6739,1032.4514,406.9173,887.0,8,588.75,1225.5
+loso,KADA,2017,delta_two_stage_tradaboost_r2,4448.0,194.0,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2017,detrended_residual_transfer,4448.0,357.2876,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2017,granary_intercept_ridge,4448.0,384.0966,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2017,kmm_ridge,4448.0,569.209,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2017,s_tradaboost_r2,4448.0,308.2935,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2017,tradaboost_r2,4448.0,461.1995,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2017,two_stage_tradaboost_r2,4448.0,299.5462,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2017,z_anomaly_transfer,4448.0,398.8136,238.2691,576.9613,,8,315.25,194.0
+loso,KADA,2018,delta_two_stage_tradaboost_r2,4695.0,372.6942,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2018,detrended_residual_transfer,4695.0,266.3206,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2018,granary_intercept_ridge,4695.0,461.6776,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2018,kmm_ridge,4695.0,596.3443,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2018,s_tradaboost_r2,4695.0,414.0141,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2018,tradaboost_r2,4695.0,801.7205,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2018,two_stage_tradaboost_r2,4695.0,435.0605,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2018,z_anomaly_transfer,4695.0,576.2946,629.5344,896.5495,247.0,8,193.5263,471.875
+loso,KADA,2019,delta_two_stage_tradaboost_r2,4032.0,677.3728,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2019,detrended_residual_transfer,4032.0,494.9191,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2019,granary_intercept_ridge,4032.0,158.1161,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2019,kmm_ridge,4032.0,309.679,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2019,s_tradaboost_r2,4032.0,128.9982,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2019,tradaboost_r2,4032.0,355.5197,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2019,two_stage_tradaboost_r2,4032.0,155.3044,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2019,z_anomaly_transfer,4032.0,348.0794,37.3705,855.47,663.0,8,520.3649,274.0
+loso,KADA,2020,delta_two_stage_tradaboost_r2,4621.0,469.3665,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2020,detrended_residual_transfer,4621.0,283.0824,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2020,granary_intercept_ridge,4621.0,439.9043,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2020,kmm_ridge,4621.0,424.9851,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2020,s_tradaboost_r2,4621.0,423.5531,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2020,tradaboost_r2,4621.0,396.7118,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2020,two_stage_tradaboost_r2,4621.0,434.0329,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2020,z_anomaly_transfer,4621.0,436.7015,395.4864,918.6232,589.0,8,290.4013,388.625
+loso,KADA,2021,delta_two_stage_tradaboost_r2,4874.0,351.4824,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2021,detrended_residual_transfer,4874.0,651.4836,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2021,granary_intercept_ridge,4874.0,741.3556,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2021,kmm_ridge,4874.0,770.2173,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2021,s_tradaboost_r2,4874.0,672.6812,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2021,tradaboost_r2,4874.0,699.8963,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2021,two_stage_tradaboost_r2,4874.0,704.4156,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2021,z_anomaly_transfer,4874.0,770.2494,667.1576,1286.2666,253.0,8,673.25,673.25
+loso,KADA,2022,delta_two_stage_tradaboost_r2,4096.0,847.8349,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2022,detrended_residual_transfer,4096.0,482.4799,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2022,granary_intercept_ridge,4096.0,747.6529,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2022,kmm_ridge,4096.0,868.2518,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2022,s_tradaboost_r2,4096.0,586.7199,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2022,tradaboost_r2,4096.0,948.149,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2022,two_stage_tradaboost_r2,4096.0,637.998,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2022,z_anomaly_transfer,4096.0,504.3384,926.3959,890.8704,778.0,8,100.2102,202.0
+loso,KADA,2023,delta_two_stage_tradaboost_r2,4095.0,272.1745,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2023,detrended_residual_transfer,4095.0,154.7802,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2023,granary_intercept_ridge,4095.0,431.6244,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2023,kmm_ridge,4095.0,276.5689,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2023,s_tradaboost_r2,4095.0,353.6649,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2023,tradaboost_r2,4095.0,249.2005,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2023,two_stage_tradaboost_r2,4095.0,295.2873,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2023,z_anomaly_transfer,4095.0,350.6502,1.272,1565.4165,1.0,8,4.5541,203.125
+loso,KADA,2024,delta_two_stage_tradaboost_r2,3729.0,133.7996,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2024,detrended_residual_transfer,3729.0,232.3544,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2024,granary_intercept_ridge,3729.0,515.8821,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2024,kmm_ridge,3729.0,550.1775,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2024,s_tradaboost_r2,3729.0,539.3217,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2024,tradaboost_r2,3729.0,486.4552,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2024,two_stage_tradaboost_r2,3729.0,529.6043,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2024,z_anomaly_transfer,3729.0,552.1663,613.3178,1174.4179,366.0,8,365.5564,614.875
+loso,KADA,2025,delta_two_stage_tradaboost_r2,3890.0,212.821,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KADA,2025,detrended_residual_transfer,3890.0,101.2607,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KADA,2025,granary_intercept_ridge,3890.0,444.5194,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KADA,2025,kmm_ridge,3890.0,495.0604,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KADA,2025,s_tradaboost_r2,3890.0,414.8353,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KADA,2025,tradaboost_r2,3890.0,413.677,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KADA,2025,two_stage_tradaboost_r2,3890.0,424.6858,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KADA,2025,z_anomaly_transfer,3890.0,486.7686,692.9279,617.8578,161.0,8,27.25,433.75
+loso,KETARA,2017,delta_two_stage_tradaboost_r2,5172.0,466.25,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2017,detrended_residual_transfer,5172.0,499.7275,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2017,granary_intercept_ridge,5172.0,362.8092,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2017,kmm_ridge,5172.0,379.6917,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2017,s_tradaboost_r2,5172.0,367.8908,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2017,tradaboost_r2,5172.0,308.2246,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2017,two_stage_tradaboost_r2,5172.0,344.6366,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2017,z_anomaly_transfer,5172.0,399.9548,315.7161,926.4439,,8,564.25,466.25
+loso,KETARA,2018,delta_two_stage_tradaboost_r2,5349.0,260.4128,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2018,detrended_residual_transfer,5349.0,126.3651,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2018,granary_intercept_ridge,5349.0,403.3181,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2018,kmm_ridge,5349.0,456.7055,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2018,s_tradaboost_r2,5349.0,527.6404,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2018,tradaboost_r2,5349.0,370.0024,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2018,two_stage_tradaboost_r2,5349.0,456.5342,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2018,z_anomaly_transfer,5349.0,355.5665,297.2229,1253.1482,177.0,8,23.406,665.375
+loso,KETARA,2019,delta_two_stage_tradaboost_r2,5162.0,199.5552,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2019,detrended_residual_transfer,5162.0,67.1575,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2019,granary_intercept_ridge,5162.0,474.7534,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2019,kmm_ridge,5162.0,660.1426,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2019,s_tradaboost_r2,5162.0,572.4551,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2019,tradaboost_r2,5162.0,669.7489,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2019,two_stage_tradaboost_r2,5162.0,562.887,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2019,z_anomaly_transfer,5162.0,511.1611,824.9011,1165.3359,187.0,8,26.3649,455.0
+loso,KETARA,2020,delta_two_stage_tradaboost_r2,5407.0,780.1778,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2020,detrended_residual_transfer,5407.0,851.457,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2020,granary_intercept_ridge,5407.0,1539.8945,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2020,kmm_ridge,5407.0,1444.4228,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2020,s_tradaboost_r2,5407.0,1436.4483,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2020,tradaboost_r2,5407.0,1715.5215,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2020,two_stage_tradaboost_r2,5407.0,1468.7948,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2020,z_anomaly_transfer,5407.0,1382.6568,1514.0493,1166.8359,245.0,8,525.1656,730.625
+loso,KETARA,2021,delta_two_stage_tradaboost_r2,5218.0,294.3479,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2021,detrended_residual_transfer,5218.0,500.5919,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2021,granary_intercept_ridge,5218.0,439.9979,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2021,kmm_ridge,5218.0,1132.4603,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2021,s_tradaboost_r2,5218.0,677.1373,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2021,tradaboost_r2,5218.0,761.5322,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2021,two_stage_tradaboost_r2,5218.0,660.8965,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2021,z_anomaly_transfer,5218.0,565.1666,330.6238,998.4653,189.0,8,518.0,518.0
+loso,KETARA,2022,delta_two_stage_tradaboost_r2,4410.0,667.7535,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2022,detrended_residual_transfer,4410.0,233.7781,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2022,granary_intercept_ridge,4410.0,514.786,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2022,kmm_ridge,4410.0,636.6547,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2022,s_tradaboost_r2,4410.0,385.0943,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2022,tradaboost_r2,4410.0,1009.4355,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2022,two_stage_tradaboost_r2,4410.0,417.6251,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2022,z_anomaly_transfer,4410.0,546.0358,537.1017,933.6817,808.0,8,179.051,391.0
+loso,KETARA,2023,delta_two_stage_tradaboost_r2,3884.0,519.9543,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2023,detrended_residual_transfer,3884.0,828.392,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2023,granary_intercept_ridge,3884.0,1356.6233,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2023,kmm_ridge,3884.0,999.3829,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2023,s_tradaboost_r2,3884.0,961.0332,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2023,tradaboost_r2,3884.0,1783.417,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2023,two_stage_tradaboost_r2,3884.0,989.5063,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2023,z_anomaly_transfer,3884.0,1254.1477,2205.0907,1571.6016,526.0,8,596.9054,982.75
+loso,KETARA,2024,delta_two_stage_tradaboost_r2,4059.0,241.1689,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2024,detrended_residual_transfer,4059.0,229.243,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2024,granary_intercept_ridge,4059.0,989.0421,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2024,kmm_ridge,4059.0,1119.3045,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2024,s_tradaboost_r2,4059.0,745.2587,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2024,tradaboost_r2,4059.0,1464.7865,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2024,two_stage_tradaboost_r2,4059.0,803.3927,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2024,z_anomaly_transfer,4059.0,933.7815,1397.5386,1288.443,175.0,8,168.3684,785.875
+loso,KETARA,2025,delta_two_stage_tradaboost_r2,4157.0,247.3794,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,KETARA,2025,detrended_residual_transfer,4157.0,147.3595,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,KETARA,2025,granary_intercept_ridge,4157.0,664.808,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,KETARA,2025,kmm_ridge,4157.0,694.2151,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,KETARA,2025,s_tradaboost_r2,4157.0,346.3099,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,KETARA,2025,tradaboost_r2,4157.0,1099.9063,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,KETARA,2025,two_stage_tradaboost_r2,4157.0,385.0188,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,KETARA,2025,z_anomaly_transfer,4157.0,741.8723,385.0565,530.2094,98.0,8,265.1429,675.625
+loso,MADA,2017,delta_two_stage_tradaboost_r2,4841.0,447.25,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2017,detrended_residual_transfer,4841.0,433.1302,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2017,granary_intercept_ridge,4841.0,463.2382,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2017,kmm_ridge,4841.0,499.6705,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2017,s_tradaboost_r2,4841.0,422.1969,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2017,tradaboost_r2,4841.0,659.1943,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2017,two_stage_tradaboost_r2,4841.0,428.9926,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2017,z_anomaly_transfer,4841.0,389.3202,264.0304,685.9989,,8,378.6071,447.25
+loso,MADA,2018,delta_two_stage_tradaboost_r2,5111.0,343.3747,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2018,detrended_residual_transfer,5111.0,261.1645,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2018,granary_intercept_ridge,5111.0,415.2047,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2018,kmm_ridge,5111.0,280.0244,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2018,s_tradaboost_r2,5111.0,405.2392,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2018,tradaboost_r2,5111.0,424.1976,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2018,two_stage_tradaboost_r2,5111.0,384.7884,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2018,z_anomaly_transfer,5111.0,447.9722,295.6947,1205.5845,270.0,8,260.8045,751.0
+loso,MADA,2019,delta_two_stage_tradaboost_r2,4933.0,160.3741,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2019,detrended_residual_transfer,4933.0,154.1393,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2019,granary_intercept_ridge,4933.0,539.2438,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2019,kmm_ridge,4933.0,523.2836,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2019,s_tradaboost_r2,4933.0,332.1737,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2019,tradaboost_r2,4933.0,776.4361,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2019,two_stage_tradaboost_r2,4933.0,373.3176,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2019,z_anomaly_transfer,4933.0,465.3623,445.5374,1219.6585,178.0,8,210.3919,550.75
+loso,MADA,2020,delta_two_stage_tradaboost_r2,4833.0,246.6449,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2020,detrended_residual_transfer,4833.0,200.5891,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2020,granary_intercept_ridge,4833.0,670.635,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2020,kmm_ridge,4833.0,651.6267,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2020,s_tradaboost_r2,4833.0,542.9617,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2020,tradaboost_r2,4833.0,815.1922,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2020,two_stage_tradaboost_r2,4833.0,607.282,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2020,z_anomaly_transfer,4833.0,622.7663,889.0172,889.8553,100.0,8,265.1529,438.25
+loso,MADA,2021,delta_two_stage_tradaboost_r2,4192.0,473.8115,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2021,detrended_residual_transfer,4192.0,256.6252,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2021,granary_intercept_ridge,4192.0,156.4895,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2021,kmm_ridge,4192.0,263.3944,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2021,s_tradaboost_r2,4192.0,168.9413,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2021,tradaboost_r2,4192.0,146.1415,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2021,two_stage_tradaboost_r2,4192.0,149.3854,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2021,z_anomaly_transfer,4192.0,177.766,90.2482,509.0757,641.0,8,282.875,282.875
+loso,MADA,2022,delta_two_stage_tradaboost_r2,4240.0,67.4212,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2022,detrended_residual_transfer,4240.0,163.2018,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2022,granary_intercept_ridge,4240.0,491.3658,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2022,kmm_ridge,4240.0,602.4338,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2022,s_tradaboost_r2,4240.0,411.166,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2022,tradaboost_r2,4240.0,550.0067,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2022,two_stage_tradaboost_r2,4240.0,400.1234,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2022,z_anomaly_transfer,4240.0,491.4445,612.9371,924.931,48.0,8,51.7771,228.875
+loso,MADA,2023,delta_two_stage_tradaboost_r2,3878.0,288.9986,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2023,detrended_residual_transfer,3878.0,337.8344,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2023,granary_intercept_ridge,3878.0,1079.6241,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2023,kmm_ridge,3878.0,1888.2602,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2023,s_tradaboost_r2,3878.0,825.5281,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2023,tradaboost_r2,3878.0,2444.8559,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2023,two_stage_tradaboost_r2,3878.0,977.9772,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2023,z_anomaly_transfer,3878.0,1138.5078,2100.4954,1180.807,362.0,8,302.6892,636.125
+loso,MADA,2024,delta_two_stage_tradaboost_r2,3949.0,81.6526,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2024,detrended_residual_transfer,3949.0,101.5966,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2024,granary_intercept_ridge,3949.0,593.8071,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2024,kmm_ridge,3949.0,567.0733,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2024,s_tradaboost_r2,3949.0,478.586,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2024,tradaboost_r2,3949.0,559.5332,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2024,two_stage_tradaboost_r2,3949.0,440.0223,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2024,z_anomaly_transfer,3949.0,624.6773,623.09,875.2748,71.0,8,26.5188,556.25
+loso,MADA,2025,delta_two_stage_tradaboost_r2,4014.0,207.6646,274.412,599.6375,65.0,8,327.3571,483.125
+loso,MADA,2025,detrended_residual_transfer,4014.0,319.138,274.412,599.6375,65.0,8,327.3571,483.125
+loso,MADA,2025,granary_intercept_ridge,4014.0,319.4086,274.412,599.6375,65.0,8,327.3571,483.125
+loso,MADA,2025,kmm_ridge,4014.0,268.0613,274.412,599.6375,65.0,8,327.3571,483.125
+loso,MADA,2025,s_tradaboost_r2,4014.0,337.866,274.412,599.6375,65.0,8,327.3571,483.125
+loso,MADA,2025,tradaboost_r2,4014.0,269.8181,274.412,599.6375,65.0,8,327.3571,483.125
+loso,MADA,2025,two_stage_tradaboost_r2,4014.0,312.5249,274.412,599.6375,65.0,8,327.3571,483.125
+loso,MADA,2025,z_anomaly_transfer,4014.0,303.2186,274.412,599.6375,65.0,8,327.3571,483.125

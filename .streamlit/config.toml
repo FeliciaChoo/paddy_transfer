@@ -1,0 +1,3 @@
+[theme]
+# Green primary colour: red is reserved in ACTS for "critical" status, so buttons, radios and sliders must not be red.
+primaryColor = "#3F6B12"

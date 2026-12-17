@@ -1,0 +1,145 @@
+strategy,method,source,n,mean_vs_target_only,mean_vs_persistence,MAE
+forward,delta_two_stage_tradaboost_r2,IADA Barat Laut Selangor,40,-280.5,61.5,426.8
+forward,delta_two_stage_tradaboost_r2,IADA Kemasin Semerak,40,-256.5,78.6,456.8
+forward,delta_two_stage_tradaboost_r2,IADA Kerian,40,-141.9,145.3,480.0
+forward,delta_two_stage_tradaboost_r2,IADA Pulau Pinang,40,-209.0,128.0,475.5
+forward,delta_two_stage_tradaboost_r2,IADA Rompin,40,-149.5,132.1,460.3
+forward,delta_two_stage_tradaboost_r2,IADA Seberang Perak,40,-243.9,89.5,384.7
+forward,delta_two_stage_tradaboost_r2,KADA,40,-209.7,90.3,438.4
+forward,delta_two_stage_tradaboost_r2,KETARA,40,-185.8,90.8,433.0
+forward,delta_two_stage_tradaboost_r2,MADA,40,-226.0,44.1,401.5
+forward,detrended_residual_transfer,IADA Barat Laut Selangor,56,-222.8,70.0,443.4
+forward,detrended_residual_transfer,IADA Kemasin Semerak,56,-180.7,101.2,482.7
+forward,detrended_residual_transfer,IADA Kerian,56,-201.5,63.1,407.8
+forward,detrended_residual_transfer,IADA Pulau Pinang,56,-176.7,72.2,435.1
+forward,detrended_residual_transfer,IADA Rompin,56,-176.6,80.2,391.9
+forward,detrended_residual_transfer,IADA Seberang Perak,56,-216.6,69.9,388.0
+forward,detrended_residual_transfer,KADA,56,-171.7,99.3,444.3
+forward,detrended_residual_transfer,KETARA,56,-200.9,29.8,385.2
+forward,detrended_residual_transfer,MADA,56,-157.6,84.1,453.2
+forward,granary_intercept_ridge,IADA Barat Laut Selangor,56,-112.9,179.9,553.3
+forward,granary_intercept_ridge,IADA Kemasin Semerak,56,32.5,314.4,695.9
+forward,granary_intercept_ridge,IADA Kerian,56,80.2,344.8,689.4
+forward,granary_intercept_ridge,IADA Pulau Pinang,56,63.1,312.0,674.9
+forward,granary_intercept_ridge,IADA Rompin,56,374.2,631.1,942.8
+forward,granary_intercept_ridge,IADA Seberang Perak,56,164.8,451.3,769.4
+forward,granary_intercept_ridge,KADA,56,54.3,325.3,670.3
+forward,granary_intercept_ridge,KETARA,56,14.3,245.0,600.4
+forward,granary_intercept_ridge,MADA,56,-51.3,190.3,559.4
+forward,kmm_ridge,IADA Barat Laut Selangor,56,-33.8,259.0,632.4
+forward,kmm_ridge,IADA Kemasin Semerak,56,223.7,505.6,887.1
+forward,kmm_ridge,IADA Kerian,56,129.6,394.2,738.8
+forward,kmm_ridge,IADA Pulau Pinang,56,187.4,436.3,799.2
+forward,kmm_ridge,IADA Rompin,56,376.4,633.3,945.0
+forward,kmm_ridge,IADA Seberang Perak,56,355.2,641.8,959.8
+forward,kmm_ridge,KADA,56,85.2,356.2,701.2
+forward,kmm_ridge,KETARA,56,126.1,356.7,712.2
+forward,kmm_ridge,MADA,56,24.6,266.2,635.3
+forward,s_tradaboost_r2,IADA Barat Laut Selangor,56,-112.9,179.9,553.3
+forward,s_tradaboost_r2,IADA Kemasin Semerak,56,-25.5,256.4,637.9
+forward,s_tradaboost_r2,IADA Kerian,56,19.5,284.1,628.8
+forward,s_tradaboost_r2,IADA Pulau Pinang,56,178.1,427.0,789.9
+forward,s_tradaboost_r2,IADA Rompin,56,194.0,450.9,762.6
+forward,s_tradaboost_r2,IADA Seberang Perak,56,104.1,390.6,708.7
+forward,s_tradaboost_r2,KADA,56,24.5,295.4,640.4
+forward,s_tradaboost_r2,KETARA,56,104.2,334.8,690.3
+forward,s_tradaboost_r2,MADA,56,-97.0,144.6,513.7
+forward,tradaboost_r2,IADA Barat Laut Selangor,56,-156.5,136.2,509.7
+forward,tradaboost_r2,IADA Kemasin Semerak,56,36.1,318.0,699.5
+forward,tradaboost_r2,IADA Kerian,56,53.1,317.7,662.3
+forward,tradaboost_r2,IADA Pulau Pinang,56,53.9,302.8,665.7
+forward,tradaboost_r2,IADA Rompin,56,95.1,352.0,663.7
+forward,tradaboost_r2,IADA Seberang Perak,56,-9.9,276.6,594.7
+forward,tradaboost_r2,KADA,56,105.1,376.1,721.1
+forward,tradaboost_r2,KETARA,56,-67.6,163.1,518.5
+forward,tradaboost_r2,MADA,56,39.8,281.4,650.5
+forward,two_stage_tradaboost_r2,IADA Barat Laut Selangor,56,-111.2,181.6,555.0
+forward,two_stage_tradaboost_r2,IADA Kemasin Semerak,56,-24.0,257.8,639.3
+forward,two_stage_tradaboost_r2,IADA Kerian,56,30.9,295.5,640.2
+forward,two_stage_tradaboost_r2,IADA Pulau Pinang,56,165.2,414.1,777.0
+forward,two_stage_tradaboost_r2,IADA Rompin,56,213.0,469.9,781.5
+forward,two_stage_tradaboost_r2,IADA Seberang Perak,56,108.4,394.9,713.0
+forward,two_stage_tradaboost_r2,KADA,56,8.6,279.6,624.6
+forward,two_stage_tradaboost_r2,KETARA,56,105.8,336.5,691.9
+forward,two_stage_tradaboost_r2,MADA,56,-87.9,153.7,522.8
+forward,z_anomaly_transfer,IADA Barat Laut Selangor,56,-77.1,215.7,589.1
+forward,z_anomaly_transfer,IADA Kemasin Semerak,56,-9.6,272.3,653.8
+forward,z_anomaly_transfer,IADA Kerian,56,-97.9,166.7,511.4
+forward,z_anomaly_transfer,IADA Pulau Pinang,56,147.4,396.2,759.1
+forward,z_anomaly_transfer,IADA Rompin,56,254.3,511.2,822.9
+forward,z_anomaly_transfer,IADA Seberang Perak,56,-96.9,189.6,507.7
+forward,z_anomaly_transfer,KADA,56,107.8,378.7,723.8
+forward,z_anomaly_transfer,KETARA,56,-79.7,150.9,506.4
+forward,z_anomaly_transfer,MADA,56,-105.5,136.2,505.2
+loso,delta_two_stage_tradaboost_r2,IADA Barat Laut Selangor,72,-263.9,-13.9,353.1
+loso,delta_two_stage_tradaboost_r2,IADA Kemasin Semerak,72,-242.6,18.3,387.5
+loso,delta_two_stage_tradaboost_r2,IADA Kerian,72,-124.2,122.6,448.1
+loso,delta_two_stage_tradaboost_r2,IADA Pulau Pinang,72,-227.4,31.4,372.6
+loso,delta_two_stage_tradaboost_r2,IADA Rompin,72,-139.7,41.9,345.5
+loso,delta_two_stage_tradaboost_r2,IADA Seberang Perak,72,-190.8,30.6,344.9
+loso,delta_two_stage_tradaboost_r2,KADA,72,-220.9,21.2,359.9
+loso,delta_two_stage_tradaboost_r2,KETARA,72,-186.1,-1.9,344.6
+loso,delta_two_stage_tradaboost_r2,MADA,72,-194.5,12.4,366.9
+loso,detrended_residual_transfer,IADA Barat Laut Selangor,72,-245.7,10.9,371.3
+loso,detrended_residual_transfer,IADA Kemasin Semerak,72,-245.2,15.2,385.0
+loso,detrended_residual_transfer,IADA Kerian,72,-175.3,59.8,397.0
+loso,detrended_residual_transfer,IADA Pulau Pinang,72,-247.7,7.0,352.3
+loso,detrended_residual_transfer,IADA Rompin,72,-173.6,0.0,311.6
+loso,detrended_residual_transfer,IADA Seberang Perak,72,-193.0,25.9,342.7
+loso,detrended_residual_transfer,KADA,72,-206.9,35.7,373.9
+loso,detrended_residual_transfer,KETARA,72,-177.5,5.3,353.2
+loso,detrended_residual_transfer,MADA,72,-194.4,10.3,367.1
+loso,granary_intercept_ridge,IADA Barat Laut Selangor,72,-148.2,124.3,468.9
+loso,granary_intercept_ridge,IADA Kemasin Semerak,72,-135.5,145.9,494.6
+loso,granary_intercept_ridge,IADA Kerian,72,-11.2,225.1,561.0
+loso,granary_intercept_ridge,IADA Pulau Pinang,72,-160.5,115.0,439.5
+loso,granary_intercept_ridge,IADA Rompin,72,93.4,282.1,578.6
+loso,granary_intercept_ridge,IADA Seberang Perak,72,35.4,210.6,571.1
+loso,granary_intercept_ridge,KADA,72,-60.9,203.7,519.9
+loso,granary_intercept_ridge,KETARA,72,-93.9,93.0,436.8
+loso,granary_intercept_ridge,MADA,72,-30.9,185.6,530.5
+loso,kmm_ridge,IADA Barat Laut Selangor,72,-94.7,165.2,522.4
+loso,kmm_ridge,IADA Kemasin Semerak,72,-53.4,210.9,576.8
+loso,kmm_ridge,IADA Kerian,72,73.9,316.7,646.2
+loso,kmm_ridge,IADA Pulau Pinang,72,83.6,341.0,683.6
+loso,kmm_ridge,IADA Rompin,72,256.8,433.0,742.0
+loso,kmm_ridge,IADA Seberang Perak,72,85.3,300.1,621.0
+loso,kmm_ridge,KADA,72,30.6,295.2,611.4
+loso,kmm_ridge,KETARA,72,-46.9,141.9,483.9
+loso,kmm_ridge,MADA,72,0.3,210.4,561.8
+loso,s_tradaboost_r2,IADA Barat Laut Selangor,72,-164.8,104.8,452.3
+loso,s_tradaboost_r2,IADA Kemasin Semerak,72,-150.6,118.6,479.6
+loso,s_tradaboost_r2,IADA Kerian,72,-77.6,157.4,494.7
+loso,s_tradaboost_r2,IADA Pulau Pinang,72,-90.1,182.9,509.9
+loso,s_tradaboost_r2,IADA Rompin,72,-1.1,177.7,484.1
+loso,s_tradaboost_r2,IADA Seberang Perak,72,-84.0,121.8,451.7
+loso,s_tradaboost_r2,KADA,72,-120.8,129.6,460.0
+loso,s_tradaboost_r2,KETARA,72,-20.4,155.6,510.3
+loso,s_tradaboost_r2,MADA,72,-103.6,113.9,457.9
+loso,tradaboost_r2,IADA Barat Laut Selangor,72,-46.9,224.7,570.1
+loso,tradaboost_r2,IADA Kemasin Semerak,72,3.7,277.9,633.9
+loso,tradaboost_r2,IADA Kerian,72,81.9,346.5,654.1
+loso,tradaboost_r2,IADA Pulau Pinang,72,-33.9,260.0,566.1
+loso,tradaboost_r2,IADA Rompin,72,9.4,203.9,494.6
+loso,tradaboost_r2,IADA Seberang Perak,72,12.3,250.4,547.9
+loso,tradaboost_r2,KADA,72,-4.8,250.3,576.0
+loso,tradaboost_r2,KETARA,72,-5.7,186.9,525.0
+loso,tradaboost_r2,MADA,72,4.7,205.4,566.2
+loso,two_stage_tradaboost_r2,IADA Barat Laut Selangor,72,-157.2,110.3,459.8
+loso,two_stage_tradaboost_r2,IADA Kemasin Semerak,72,-141.2,129.3,488.9
+loso,two_stage_tradaboost_r2,IADA Kerian,72,-60.2,176.4,512.1
+loso,two_stage_tradaboost_r2,IADA Pulau Pinang,72,-113.5,152.2,486.5
+loso,two_stage_tradaboost_r2,IADA Rompin,72,1.7,182.7,486.8
+loso,two_stage_tradaboost_r2,IADA Seberang Perak,72,-64.3,137.3,471.4
+loso,two_stage_tradaboost_r2,KADA,72,-130.7,119.3,450.1
+loso,two_stage_tradaboost_r2,KETARA,72,-44.6,133.7,486.2
+loso,two_stage_tradaboost_r2,MADA,72,-106.8,106.1,454.7
+loso,z_anomaly_transfer,IADA Barat Laut Selangor,72,-144.1,124.7,472.9
+loso,z_anomaly_transfer,IADA Kemasin Semerak,72,-112.8,163.7,517.4
+loso,z_anomaly_transfer,IADA Kerian,72,8.6,258.9,580.9
+loso,z_anomaly_transfer,IADA Pulau Pinang,72,-111.3,153.6,488.7
+loso,z_anomaly_transfer,IADA Rompin,72,69.7,261.0,554.9
+loso,z_anomaly_transfer,IADA Seberang Perak,72,27.9,206.1,563.5
+loso,z_anomaly_transfer,KADA,72,-55.2,217.3,525.6
+loso,z_anomaly_transfer,KETARA,72,-45.9,138.9,484.8
+loso,z_anomaly_transfer,MADA,72,-28.2,203.4,533.2

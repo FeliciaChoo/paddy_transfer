@@ -1,0 +1,90 @@
+n_prior_seasons,test_year,series,n,MAE_kg_ha,mean_diff_vs_target_only,mean_diff_vs_persistence
+2,2019,baseline: persistence,9,335.4,,
+3,2020,baseline: persistence,9,403.2,,
+4,2021,baseline: persistence,9,338.0,,
+5,2022,baseline: persistence,9,468.2,,
+6,2023,baseline: persistence,9,210.0,,
+7,2024,baseline: persistence,9,344.6,,
+8,2025,baseline: persistence,9,359.7,,
+3,2020,baseline: season_trend,9,516.5,,
+4,2021,baseline: season_trend,9,487.2,,
+5,2022,baseline: season_trend,9,399.6,,
+6,2023,baseline: season_trend,9,410.9,,
+7,2024,baseline: season_trend,9,365.5,,
+8,2025,baseline: season_trend,9,322.8,,
+2,2019,baseline: source_only,9,804.0,,
+3,2020,baseline: source_only,9,1049.3,,
+4,2021,baseline: source_only,9,697.7,,
+5,2022,baseline: source_only,9,654.1,,
+6,2023,baseline: source_only,9,671.4,,
+7,2024,baseline: source_only,9,637.4,,
+8,2025,baseline: source_only,9,264.6,,
+2,2019,baseline: target_mean,9,338.6,,
+3,2020,baseline: target_mean,9,400.9,,
+4,2021,baseline: target_mean,9,449.3,,
+5,2022,baseline: target_mean,9,523.2,,
+6,2023,baseline: target_mean,9,575.7,,
+7,2024,baseline: target_mean,9,432.8,,
+8,2025,baseline: target_mean,9,539.5,,
+2,2019,baseline: target_only,9,530.4,,
+3,2020,baseline: target_only,9,520.3,,
+4,2021,baseline: target_only,9,581.6,,
+5,2022,baseline: target_only,9,626.8,,
+6,2023,baseline: target_only,9,675.6,,
+7,2024,baseline: target_only,9,714.1,,
+8,2025,baseline: target_only,9,657.3,,
+3,2020,delta_two_stage_tradaboost_r2,9,472.7,-47.7,69.4
+4,2021,delta_two_stage_tradaboost_r2,9,381.7,-200.0,43.7
+5,2022,delta_two_stage_tradaboost_r2,9,573.6,-53.2,105.4
+6,2023,delta_two_stage_tradaboost_r2,9,248.2,-427.4,38.2
+7,2024,delta_two_stage_tradaboost_r2,9,354.1,-360.0,9.6
+8,2025,delta_two_stage_tradaboost_r2,9,377.2,-280.1,17.6
+2,2019,detrended_residual_transfer,9,410.8,-119.7,75.3
+3,2020,detrended_residual_transfer,9,458.3,-62.1,55.0
+4,2021,detrended_residual_transfer,9,474.7,-106.9,136.7
+5,2022,detrended_residual_transfer,9,444.6,-182.2,-23.6
+6,2023,detrended_residual_transfer,9,398.7,-277.0,188.7
+7,2024,detrended_residual_transfer,9,342.2,-371.9,-2.3
+8,2025,detrended_residual_transfer,9,326.9,-330.4,-32.7
+2,2019,granary_intercept_ridge,9,1234.4,704.0,899.0
+3,2020,granary_intercept_ridge,9,554.4,34.0,151.2
+4,2021,granary_intercept_ridge,9,505.2,-76.4,167.2
+5,2022,granary_intercept_ridge,9,632.1,5.4,163.9
+6,2023,granary_intercept_ridge,9,561.1,-114.5,351.1
+7,2024,granary_intercept_ridge,9,510.5,-203.6,165.9
+8,2025,granary_intercept_ridge,9,505.9,-151.4,146.2
+2,2019,kmm_ridge,9,1910.6,1380.2,1575.2
+3,2020,kmm_ridge,9,843.2,322.8,439.9
+4,2021,kmm_ridge,9,881.5,299.9,543.5
+5,2022,kmm_ridge,9,1064.2,437.4,596.0
+6,2023,kmm_ridge,9,824.0,148.4,614.0
+7,2024,kmm_ridge,9,681.6,-32.5,337.0
+8,2025,kmm_ridge,9,474.2,-183.1,114.5
+2,2019,s_tradaboost_r2,9,1053.6,523.2,718.2
+3,2020,s_tradaboost_r2,9,495.8,-24.5,92.6
+4,2021,s_tradaboost_r2,9,560.3,-21.3,222.3
+5,2022,s_tradaboost_r2,9,564.7,-62.1,96.5
+6,2023,s_tradaboost_r2,9,489.6,-186.0,279.6
+7,2024,s_tradaboost_r2,9,411.6,-302.5,67.0
+8,2025,s_tradaboost_r2,9,309.4,-347.9,-50.3
+2,2019,tradaboost_r2,9,1328.8,798.3,993.3
+3,2020,tradaboost_r2,9,974.1,453.8,570.9
+4,2021,tradaboost_r2,9,431.1,-150.5,93.1
+5,2022,tradaboost_r2,9,610.5,-16.3,142.3
+6,2023,tradaboost_r2,9,925.0,249.4,715.0
+7,2024,tradaboost_r2,9,809.8,95.7,465.2
+8,2025,tradaboost_r2,9,519.4,-137.8,159.8
+2,2019,two_stage_tradaboost_r2,9,1245.6,715.2,910.2
+3,2020,two_stage_tradaboost_r2,9,604.6,84.2,201.4
+4,2021,two_stage_tradaboost_r2,9,676.7,95.1,338.7
+5,2022,two_stage_tradaboost_r2,9,537.9,-88.9,69.6
+6,2023,two_stage_tradaboost_r2,9,487.9,-187.8,277.9
+7,2024,two_stage_tradaboost_r2,9,423.5,-290.6,79.0
+8,2025,two_stage_tradaboost_r2,9,238.0,-419.3,-121.7
+2,2019,z_anomaly_transfer,9,1582.8,1052.4,1247.4
+3,2020,z_anomaly_transfer,9,593.4,73.1,190.2
+4,2021,z_anomaly_transfer,9,499.2,-82.4,161.2
+5,2022,z_anomaly_transfer,9,739.4,112.6,271.1
+6,2023,z_anomaly_transfer,9,592.4,-83.2,382.4
+7,2024,z_anomaly_transfer,9,452.2,-261.9,107.7
+8,2025,z_anomaly_transfer,9,646.2,-11.1,286.5
