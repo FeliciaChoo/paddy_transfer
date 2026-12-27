@@ -9,7 +9,7 @@ from . import bridge
 from .charts import ndvi_figure, yield_figure
 from .mapkit import show_legend
 
-STATUS_ICON = {"behind": "🔴", "on track": "🟢", "ahead": "🔵"}
+STATUS_ICON = {"behind": "!", "on track": "✓", "ahead": "i"}
 
 
 def side_panel(D, g, spec, lo, hi, present, height, tag, chart="yield", layer_line=None):
@@ -86,7 +86,7 @@ def yield_panel(D, g, spec, lo, hi, present, height, mode, year):
                 a.metric(f"Yield {year}", f"{r.Yield:,.0f} kg/ha")
                 b.metric("Change on previous year", "n/a" if pd.isna(r.Change_pct) else f"{r.Change_pct:+.1f}%")
                 c, d = st.columns(2)
-                c.metric("Against its own average", f"{r.Yield_z:+.1f} SD", help="0 means a typical year for this granary; +1 is clearly above it.")
+                c.metric("How far above or below usual", f"{r.Yield_z:+.1f}", help="In standard deviations (SD). 0 is a typical year for this granary.")
                 d.metric("Rank this year", f"{rank} of {len(every)}")
                 if g in D.MEAN_YIELD.index:
                     st.caption(f"Average of all reported years: {D.MEAN_YIELD[g]:,.0f} kg/ha.")

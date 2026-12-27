@@ -9,6 +9,52 @@ import folium
 from branca.element import MacroElement, Template
 from streamlit_folium import st_folium
 
+# Manager-facing labels for the six CTS conditions (presentation only — the condition values, colours and
+# assignment rules in CONDITION_META / _derive_condition are unchanged).
+CONDITION_LABELS = {
+    "Inspect declining vegetation": "Check crop growth",
+    "Limited satellite visibility": "Limited satellite information",
+    "Confirm establishment": "Check crop establishment",
+    "Review harvest progress": "Check harvest progress",
+    "Maintain field surveillance": "Continue field monitoring",
+    "Routine monitoring": "Normal monitoring",
+}
+
+# Officer follow-up by condition and horizon: check information, confirm, contact, verify, record — never a
+# field intervention the evidence has not established. Mapped from the existing CTS condition only.
+OFFICER_ACTIONS = {
+    "Inspect declining vegetation": {
+        "today": "Review the latest crop-condition records; identify the area showing a decline; check the observation date before treating the reading as current.",
+        "week": "Contact the granary office; request an update on the affected area; arrange field confirmation if the concern remains relevant.",
+        "month": "Review field-confirmation results; compare updated crop-condition information when available; record whether the concern has improved or needs further investigation.",
+    },
+    "Limited satellite visibility": {
+        "today": "Identify the period with insufficient clear satellite coverage; check whether other supporting records are available.",
+        "week": "Request alternative field observations or supporting records; arrange field confirmation if required.",
+        "month": "Review whether sufficient new observations have become available; update the evidence record.",
+    },
+    "Confirm establishment": {
+        "today": "Confirm the reported planting or establishment date; check the recorded crop stage.",
+        "week": "Request an update from the granary office; confirm the reported establishment condition.",
+        "month": "Review whether the crop has progressed as expected; record any confirmed delays or concerns.",
+    },
+    "Review harvest progress": {
+        "today": "Check the reported crop stage and harvest schedule; confirm whether the available records are current.",
+        "week": "Request an update on harvest progress; verify the relevant harvested-area and production records.",
+        "month": "Review harvest completion and reported production; record any outstanding reporting issues.",
+    },
+    "Maintain field surveillance": {
+        "today": "Review the latest available field information; check whether any new concerns have been reported.",
+        "week": "Continue routine monitoring; request clarification if new concerns appear.",
+        "month": "Review updated observations; record any changes requiring further attention.",
+    },
+    "Routine monitoring": {
+        "today": "No immediate follow-up required based on the available review result.",
+        "week": "Continue normal monitoring.",
+        "month": "Review the next available crop-condition and yield information.",
+    },
+}
+
 CONDITION_META = {
     "Inspect declining vegetation": {
         "color": "#DC2626",
@@ -43,10 +89,11 @@ CONDITION_META = {
 }
 
 # Status tiers shown in the summary strip above the map (the CTS screening rules, stated in one line each).
+# Plain labels: colour (see _status_summary_strip) carries the status, not symbol characters.
 STATUS_TIERS = [
-    ("review", "▲ Priority review", "Yield_z <= -0.75 OR Recent_status == 'behind'"),
-    ("data", "◇ Data to verify", "Optical_Valid_Fraction < 0.45 OR Jump >= 20% (R08) OR Shared series (R09) OR Recent_status == 'ahead' (R03) OR missing yield"),
-    ("routine", "✔ Routine monitoring", "Default when no review/data flag triggers"),
+    ("review", "Priority review", "Yield_z <= -0.75 OR Recent_status == 'behind'"),
+    ("data", "Data to verify", "Optical_Valid_Fraction < 0.45 OR Jump >= 20% (R08) OR Shared series (R09) OR Recent_status == 'ahead' (R03) OR missing yield"),
+    ("routine", "Routine monitoring", "Default when no review/data flag triggers"),
 ]
 
 # NDVI fill colours for the map (group sample NDVI index), used when 'Colour fields by' = NDVI.
@@ -188,16 +235,17 @@ def _stage_hst(D, g) -> tuple:
 
 
 def _status_summary_strip(t_year):
-    """The three status tiers with their live counts, above the map (replacing the tiny glyphs inside the markers)."""
+    """The three status tiers with their live counts, above the map. Labels are colour-coded through the
+    metric help and the icon-free text; the colour meaning is documented in the caption below the strip."""
     counts = t_year.Level.value_counts()
     cols = st.columns(3)
     for col, (code, label, rule) in zip(cols, STATUS_TIERS):
         n = int(counts.get(code, 0))
-        icon = {"review": "▲", "data": "◇", "routine": "✔"}[code]
         colour = {"review": "#D97706", "data": "#6B7280", "routine": "#15803D"}[code]
         col.metric(label, n, help=f"{rule}. Count of granaries at this status in the reference year. Status is assigned by CTS rules, not selected by you.")
-        col.markdown(f'<span style="color:{colour};font-weight:700;">{icon}</span> '
-                     f'<span style="font-size:12.5px;color:#43544B;">granar{"y" if n == 1 else "ies"} in the reference year</span>',
+        col.markdown(f'<span style="color:{colour};font-weight:700;">i</span> '
+                     f'<span style="font-size:12.5px;color:#43544B;">{"amber = look here first" if code == "review" else ("grey = confirm the data first" if code == "data" else "green = normal monitoring")}'
+                     f' · granar{"y" if n == 1 else "ies"} in the reference year</span>',
                      unsafe_allow_html=True)
 
 
@@ -237,18 +285,20 @@ def _condition_map(D, t_year, ndvi_vals, selected=None, colour_mode="Condition",
         yt = "not reported" if pd.isna(r.Yield) else f"{r.Yield:,.0f} kg/ha"
         nd = ndvi_vals.get(r.Granary, (np.nan, ""))
         nd_txt = f"{nd[0]:.2f} ({nd[1]})" if pd.notna(nd[0]) else "N/A"
+        cond_lbl = CONDITION_LABELS.get(_derive_condition({"Optical_Valid_Fraction": r.Optical, "Recent_status": r.Crop, "Yield_z": r.Yield_z}), "")
         tip = (f'<div style="font-family:sans-serif;font-size:13px;min-width:215px;"><b>{_h.escape(r.Granary)}</b> ({_h.escape(r.State)})<br>'
+               f'<b>Review status:</b> {_h.escape(cond_lbl)}<br>'
                f'<b>{_h.escape(str(r.Year))} annual yield:</b> {yt}<br>'
-               f'<b>NDVI:</b> {_h.escape(nd_txt)} · <b>Optical valid:</b> {"N/A" if pd.isna(r.Optical) else f"{r.Optical:.0%}"}<br>'
-               f'<i>Hover for annual yield. Click a field for details.</i></div>')
+               f'<b>NDVI:</b> {_h.escape(nd_txt)} · <b>Clear satellite images:</b> {"N/A" if pd.isna(r.Optical) else f"{r.Optical:.0%}"}<br>'
+               f'<i>Click a field for details.</i></div>')
         folium.Marker([r.Lat, r.Lon], icon=icon, tooltip=folium.Tooltip(tip, sticky=True)).add_to(m)
     pts = [[r.Lat, r.Lon] for r in t_year.itertuples()]
     if pts:
         m.fit_bounds(pts, padding=(40, 40), max_zoom=9)
 
     if colour_mode == "Condition":
-        title = "Operational screening condition"
-        items = [(meta["color"], label) for label, meta in CONDITION_META.items()]
+        title = "Review status"
+        items = [(meta["color"], CONDITION_LABELS.get(label, label)) for label, meta in CONDITION_META.items()]
     else:
         title = "Group sample NDVI (index)"
         items = [(c, rng) for c, rng in NDVI_BINS] + [(NO_DATA_COLOUR, "Insufficient / stale sample data")]
@@ -266,11 +316,11 @@ def _condition_map(D, t_year, ndvi_vals, selected=None, colour_mode="Condition",
     return hit
 
 
-GRANARY_LAYERS = ["Reported Yield", "Seasonal Rainfall", "Mean Temperature", "Crop Greenness (EVI)", "Crop Greenness (NDVI)"]
-_LAYER_COL = {"Reported Yield": "Yield_kg_ha", "Seasonal Rainfall": "Rain_mm", "Mean Temperature": "Mean_Temp_C",
+GRANARY_LAYERS = ["Reported Yield", "Annual Rainfall", "Mean Temperature", "Crop Greenness (EVI)", "Crop Greenness (NDVI)"]
+_LAYER_COL = {"Reported Yield": "Yield_kg_ha", "Annual Rainfall": "Rain_mm", "Mean Temperature": "Mean_Temp_C",
               "Crop Greenness (EVI)": "EVI_mean", "Crop Greenness (NDVI)": "NDVI_mean"}
-_LAYER_UNIT = {"Reported Yield": " kg/ha", "Seasonal Rainfall": " mm", "Mean Temperature": " °C", "Crop Greenness (EVI)": "", "Crop Greenness (NDVI)": ""}
-_LAYER_FMT = {"Reported Yield": "{:,.0f}", "Seasonal Rainfall": "{:,.0f}", "Mean Temperature": "{:.1f}", "Crop Greenness (EVI)": "{:.2f}", "Crop Greenness (NDVI)": "{:.2f}"}
+_LAYER_UNIT = {"Reported Yield": " kg/ha", "Annual Rainfall": " mm", "Mean Temperature": " °C", "Crop Greenness (EVI)": "", "Crop Greenness (NDVI)": ""}
+_LAYER_FMT = {"Reported Yield": "{:,.0f}", "Annual Rainfall": "{:,.0f}", "Mean Temperature": "{:.1f}", "Crop Greenness (EVI)": "{:.2f}", "Crop Greenness (NDVI)": "{:.2f}"}
 
 
 def _granary_history(D, g):
@@ -284,7 +334,10 @@ def _granary_history(D, g):
 
 
 def _granary_indicator_chart(D, g, layer):
-    """One line: the selected granary's own history of the chosen indicator, with its own average as a dotted line."""
+    """One line: the selected granary's own history of the chosen indicator, with its own average as a dotted line.
+
+    The average value is shown in the chart's caption (below, rendered by the caller), NOT as an in-plot annotation,
+    so it can never be clipped; the right margin reserves space for the final year label."""
     h = _granary_history(D, g)
     if h is None:
         return None
@@ -295,11 +348,12 @@ def _granary_indicator_chart(D, g, layer):
     fig = go.Figure()
     fig.add_scatter(x=s.index, y=s.values, mode="lines+markers", name=f"{g}: {layer}",
                     line=dict(color="#15803D", width=3), marker=dict(size=7))
-    fig.add_hline(y=float(s.mean()), line_dash="dot", line_color="#475569", annotation_text=f"{g} average ({_LAYER_FMT[layer].format(s.mean())}{_LAYER_UNIT[layer]})",
-                  annotation_position="bottom left")
-    fig.update_layout(height=300, margin=dict(l=10, r=10, t=10, b=10), yaxis_title=f"{layer}{_LAYER_UNIT[layer]}",
-                      xaxis=dict(dtick=1), showlegend=False, plot_bgcolor="#FFFFFF")
-    return fig
+    avg_txt = f"{g} average: {_LAYER_FMT[layer].format(s.mean())}{_LAYER_UNIT[layer]} ({s.index.min()}–{s.index.max()})"
+    fig.add_hline(y=float(s.mean()), line_dash="dot", line_color="#475569")
+    fig.update_layout(height=300, margin=dict(l=10, r=26, t=10, b=10), yaxis_title=f"{layer}{_LAYER_UNIT[layer]}",
+                      xaxis=dict(dtick=1, range=[int(s.index.min()) - 0.35, int(s.index.max()) + 0.35]),
+                      showlegend=False, plot_bgcolor="#FFFFFF")
+    return fig, avg_txt
 
 
 def _granary_folium_map(D, t_year, year, g, layer, height=440):
@@ -398,15 +452,21 @@ def _granary_folium_map(D, t_year, year, g, layer, height=440):
 
     # ---- legend
     leg = MacroElement()
-    fields_txt = f"{n_fields} individual paddy fields (PLANMalaysia)" if n_fields else "no paddy-field parcels on file for this granary"
+    counts = adminmap.parcel_counts_by_granary()
+    if counts is not None and g in counts.index:
+        n_features, ha = int(counts.loc[g, "n_features"]), float(counts.loc[g, "area_ha"])
+        fields_txt = (f"{n_features} individual paddy fields (PLANMalaysia parcels)"
+                      + (f", about {ha:,.0f} ha in total (sum of the parcels' own recorded areas)" if pd.notna(ha) and ha > 0 else ""))
+    else:
+        n_features, fields_txt = 0, "no paddy-field parcels on file for this granary"
     leg._template = Template("{% macro html(this, kwargs) %}"
                              '<div style="position:fixed;bottom:22px;left:22px;z-index:9999;background:rgba(255,255,255,.97);border:1px solid #DCE3D3;border-radius:10px;'
                              'padding:10px 14px;font-family:sans-serif;font-size:12px;color:#0B2117;box-shadow:0 4px 14px rgba(0,0,0,.12);">'
-                             f'<div style="font-weight:700;margin-bottom:5px;">{_h.escape(g)} · {year}</div>'
+                             f'<div style="font-weight:700;margin-bottom:5px;">{_h.escape(g)} · field map</div>'
                              f'<div style="margin-bottom:3px;">{fields_txt}</div>'
                              f'<div><span style="border:3px solid #0B2117;width:12px;height:12px;display:inline-block;margin-right:7px;vertical-align:middle;"></span>granary boundary (administrative districts)</div>'
                              f'<div><span style="background:#9DB387;width:12px;height:12px;display:inline-block;margin-right:7px;border:1px solid #769D18;vertical-align:middle;"></span>individual paddy field</div>'
-                             f'<div style="margin-top:3px;">{ _h.escape(layer)} {year}: <b>{ _h.escape(shown)}</b></div>'
+                             f'<div style="margin-top:3px;">{_h.escape(layer)} {year}: <b>{ _h.escape(shown)}</b></div>'
                              '</div>{% endmacro %}')
     m.get_root().add_child(leg)
     folium.LayerControl(position="topright", collapsed=True).add_to(m)
@@ -414,6 +474,34 @@ def _granary_folium_map(D, t_year, year, g, layer, height=440):
     state = st_folium(m, key=f"p1_map_{g}_{layer}_{year}", use_container_width=True, height=height, returned_objects=["last_object_clicked_tooltip"])
     tip = str((state or {}).get("last_object_clicked_tooltip") or "")
     return next((n for n in sorted(t_year.Granary, key=len, reverse=True) if n in tip), None) if tip else None
+
+
+def _history_range(D, g):
+    """The year range actually plotted in the history charts ('2017–2025'), computed from the panel data itself,
+    so the heading states the chart's real coverage rather than implying it equals the reference year."""
+    h = _granary_history(D, g)
+    if h is None:
+        return "no records on file"
+    yrs = h.dropna(how="all").index
+    if len(yrs) == 0:
+        return "no records on file"
+    return f"{int(yrs.min())}–{int(yrs.max())}, reference year marked separately"
+
+
+def _render_findings_first(D, g, r, t_year, year):
+    """Key findings BEFORE the recommendation that relies on them: the same evidence text the granary
+    investigation shows (portfolio.assess reasons), in plain language, ahead of the follow-up card."""
+    st.caption("What CTS's screening rules found for this granary in the reference year. The full investigation "
+               "detail is at the bottom of this page; the suggested officer follow-up follows the evidence below.")
+    if r.Reasons:
+        for x in r.Reasons:
+            kind, _code, evidence, why, nxt = x
+            with st.container(border=True):
+                st.markdown(f"**{evidence}**")
+                st.caption(f"**Why it matters:** {why}")
+                st.caption(f"**Consider next:** {nxt}")
+    else:
+        st.success(f"Nothing in the current evidence for {g} calls for extra attention in {year}. Keep the normal monitoring round.")
 
 
 def render_leaflet_map(D=None, role="kpkm", title="Paddy field condition map"):
@@ -426,7 +514,8 @@ def render_leaflet_map(D=None, role="kpkm", title="Paddy field condition map"):
     from .ui import apply_map_click
 
     if role == "validator":
-        explain.page_header(title, "Check that every granary has enough satellite and yield data before any model is trusted.")
+        explain.page_header("Officer Review & Follow-up",
+                            "Review the condition of each granary, identify where attention is needed and plan the next steps.")
         _validator_coverage_map(D)
         return
 
@@ -442,36 +531,41 @@ def render_leaflet_map(D=None, role="kpkm", title="Paddy field condition map"):
     g = st.session_state.get("granary")
     t_year = P.assess(D, year)
 
-    # ---- the granary's own KPI cards (selected-granary values; national only as labelled comparisons)
+    # ---- the granary's own KPI cards (selected-granary values; national only as labelled comparisons).
+    # Titles are short metric labels: the granary itself is named in the banner above ('Investigating: ...') and in
+    # every section heading, so repeating it here would only truncate the metric name.
     r = t_year[t_year.Granary == g].iloc[0]
     panel_h = _granary_history(D, g)
     nat_yield = float(D.MEAN_YIELD.mean()) if len(D.MEAN_YIELD) else np.nan
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric(f"{g} · Yield {year}", "not reported" if pd.isna(r.Yield) else f"{r.Yield:,.0f} kg/ha",
-              None if pd.isna(r.Yield_z) else f"{r.Yield_z:+.2f} SD vs own average", delta_color="off", delta_arrow="off",
-              help="The selected granary's reported annual yield for the reference year, compared with its own history.")
-    _pv = panel_h[_LAYER_COL["Seasonal Rainfall"]].get(year, np.nan) if panel_h is not None else np.nan
-    k2.metric(f"{g} · Seasonal rainfall {year}", "no data" if pd.isna(_pv) else f"{_pv:,.0f} mm",
+    k1.metric(f"Yield {year} (kg/ha)", "not reported" if pd.isna(r.Yield) else f"{r.Yield:,.0f}",
+              None if pd.isna(r.Yield_z) else f"{r.Yield_z:+.2f} from usual", delta_color="off", delta_arrow="off",
+              help=f"The selected granary's reported annual yield for the reference year, compared with its own history. "
+                   f"SD = standard deviation: {'+' if (r.Yield_z or 0) >= 0 else ''}{r.Yield_z:.2f} SD means "
+                   f"{'above' if (r.Yield_z or 0) >= 0 else 'below'} its own average by {abs(r.Yield_z or 0):.2f} typical year-to-year swings.")
+    _pv = panel_h[_LAYER_COL["Annual Rainfall"]].get(year, np.nan) if panel_h is not None else np.nan
+    k2.metric(f"Seasonal rainfall {year}", "no data" if pd.isna(_pv) else f"{_pv:,.0f} mm",
               help="The selected granary's total seasonal rainfall for the reference year, from the annual panel.")
     _tv = panel_h[_LAYER_COL["Mean Temperature"]].get(year, np.nan) if panel_h is not None else np.nan
-    k3.metric(f"{g} · Mean temperature {year}", "no data" if pd.isna(_tv) else f"{_tv:.1f} °C",
+    k3.metric(f"Mean temperature {year}", "no data" if pd.isna(_tv) else f"{_tv:,.1f} °C",
               help="The selected granary's average temperature for the reference year, from the annual panel.")
-    k4.metric(f"{g} vs national average", "n/a" if pd.isna(r.Yield) or pd.isna(nat_yield) else f"{(r.Yield / nat_yield - 1) * 100:+.1f}%",
+    k4.metric("Yield vs national average", "n/a" if pd.isna(r.Yield) or pd.isna(nat_yield) else f"{(r.Yield / nat_yield - 1) * 100:+.1f}%",
               "national comparison", delta_color="off", delta_arrow="off",
               help="The selected granary's reference-year yield against the mean of all granaries' long-run averages — labelled as a national comparison, not a granary result.")
 
     # ---- the granary's own map, coloured by one of five indicators (same folium street/satellite basemap as the overview)
     st.markdown(f"### {g} · field map")
     layer = st.radio("Colour map by", GRANARY_LAYERS, horizontal=True, key="p1_layer",
-                     help="Reported Yield, Seasonal Rainfall, Mean Temperature, Crop Greenness (EVI) and Crop Greenness (NDVI) for the selected granary in the reference year. "
+                     help="Reported Yield, Annual Rainfall, Mean Temperature, Crop Greenness (EVI) and Crop Greenness (NDVI) for the selected granary in the reference year. "
                           "Out-of-range greenness values are treated as missing (grey), never zero.")
-    _parcels = adminmap.load_parcels()
-    _n_fields = len(_parcels[_parcels.District == g]) if _parcels is not None else 0
-    if _n_fields:
-        _ha = float(_parcels[_parcels.District == g].area_ha.sum())
+    _counts = adminmap.parcel_counts_by_granary()
+    if _counts is not None and g in _counts.index:
+        _n_fields = int(_counts.loc[g, "n_features"])
+        _ha = float(_counts.loc[g, "area_ha"])
         st.caption(f"The black outline is {g}'s boundary (administrative districts, drawn exactly as stored). "
                    f"The green polygons are its {_n_fields} individual paddy fields (PLANMalaysia parcels, original geometries"
-                   + (f", about {_ha:,.0f} ha" if pd.notna(_ha) and _ha > 0 else "") + "). Hover a field for its details.")
+                   + (f", about {_ha:,.0f} ha in total — the sum of the parcels' own recorded areas, each counted once" if pd.notna(_ha) and _ha > 0 else "")
+                   + "). Hover a field for its details.")
     else:
         st.caption(f"No paddy-field parcels are on file for {g} in the geo data; only its boundary is drawn.")
     clicked = _granary_folium_map(D, t_year, year, g, layer)
@@ -483,34 +577,31 @@ def render_leaflet_map(D=None, role="kpkm", title="Paddy field condition map"):
         st.caption(f"{g} has no {layer} value for {year}. This is missing data, not a zero reading.")
     apply_map_click(clicked, f"p1_map_{role}")
 
-    # ---- the granary's own indicator history
-    st.markdown(f"### {g} · history")
+    # ---- key findings first, THEN the granary's own indicator history, THEN the follow-up (evidence before advice)
+    st.markdown(f"### {g} · key findings")
+    _render_findings_first(D, g, r, t_year, year)
+
+    st.markdown(f"### {g} · history ({_history_range(D, g)})")
     c1, c2 = st.columns(2, gap="large")
     with c1:
-        fig = _granary_indicator_chart(D, g, "Reported Yield")
-        if fig is not None:
-            st.plotly_chart(fig, width="stretch", key="p1_hist_yield")
-            st.caption(f"{g}'s own reported yield history. The dotted line is its own average.")
-        else:
-            st.caption(f"{g} has fewer than two yield records; no trend can be drawn.")
-        fig = _granary_indicator_chart(D, g, "Seasonal Rainfall")
-        if fig is not None:
-            st.plotly_chart(fig, width="stretch", key="p1_hist_rain")
-            st.caption(f"{g}'s own seasonal rainfall history. The dotted line is its own average.")
-        else:
-            st.caption(f"{g} has no rainfall history on file.")
-        fig = _granary_indicator_chart(D, g, "Mean Temperature")
-        if fig is not None:
-            st.plotly_chart(fig, width="stretch", key="p1_hist_temp")
-            st.caption(f"{g}'s own mean-temperature history. The dotted line is its own average.")
-        else:
-            st.caption(f"{g} has no temperature history on file.")
+        for key_name, cap in (("Reported Yield", "own reported yield history"),
+                              ("Annual Rainfall", "own seasonal rainfall history"),
+                              ("Mean Temperature", "own mean-temperature history")):
+            out = _granary_indicator_chart(D, g, key_name)
+            if out is not None:
+                fig, avg_txt = out
+                st.plotly_chart(fig, width="stretch", key=f"p1_hist_{key_name.lower().replace(' ', '_')}")
+                st.caption(f"{g}'s {cap}. The dotted line is its own average: {avg_txt}.")
+            else:
+                st.caption(f"{g} has fewer than two {key_name.lower()} records; no trend can be drawn.")
     with c2:
         for key_name, label in (("Crop Greenness (EVI)", "EVI"), ("Crop Greenness (NDVI)", "NDVI")):
-            fig = _granary_indicator_chart(D, g, key_name)
-            if fig is not None:
+            out = _granary_indicator_chart(D, g, key_name)
+            if out is not None:
+                fig, avg_txt = out
                 st.plotly_chart(fig, width="stretch", key=f"p1_hist_{label.lower()}")
-                st.caption(f"{g}'s own peak greenness ({label}) history. The dotted line is its own average. Values outside the 0–1 range are treated as missing.")
+                st.caption(f"{g}'s own peak greenness ({label}) history. The dotted line is its own average: {avg_txt}. "
+                           "Values outside the 0–1 range are treated as missing. These are annual composites, not dated observations.")
             else:
                 st.caption(f"{g} has no {label} history on file.")
 
@@ -526,7 +617,10 @@ def render_leaflet_map(D=None, role="kpkm", title="Paddy field condition map"):
         if pd.isna(s.Last_NDVI):
             st.caption("The NDVI reading is missing for this granary (no reading on file), which is missing data, not a low reading.")
     else:
-        st.caption(f"No dated satellite observation is on file for {g}. The crop-condition check cannot be applied.")
+        st.caption(f"No dated satellite observation is on file for {g}, so no current crop-condition conclusion is drawn. "
+                   "This does not contradict the clear-sky coverage or the NDVI history: those are different data products — "
+                   f"{year} clear-sky coverage is a yearly aggregate (share of the year's 10-day satellite windows that were free of cloud), "
+                   "and the NDVI history chart shows annual peak-greenness composites. Neither is a dated, current field-level observation.")
     _render_followup_card(D, g, r, t_year)
 
     # ---- the granary investigation (existing profile: history, coverage, evidence, next steps)
@@ -535,12 +629,14 @@ def render_leaflet_map(D=None, role="kpkm", title="Paddy field condition map"):
 
 
 def _validator_coverage_map(D):
-    """Validator Step 1: the NATIONAL coverage map (satellite + yield) the data-quality audit needs."""
+    """Officer Review & Follow-up: the national map plus a time-based Officer Action Plan.
+    The map, marker coordinates, condition colours and screening rules are unchanged; only the presentation is
+    officer-oriented. Technical evidence stays available in 'Technical Details & Evidence'."""
     from . import explain, portfolio as P
     from .ui import apply_map_click
     t_year = P.assess(D, P.ref_year(D))
     _status_summary_strip(t_year)
-    st.caption("Status is assigned by CTS rules. The register below lists every granary's satellite and yield evidence for the reference year.")
+    st.caption("Status is an initial review result assigned by CTS rules. Confirm the actual field condition before taking action.")
     year = P.year_picker(D, st, label="Reference Year", key="map_year_w")
 
     snap_ndvi = t_year.set_index("Granary").NDVI
@@ -548,17 +644,23 @@ def _validator_coverage_map(D):
     series_last = _latest_ndvi_by_field(str(Path(D.DATA_DIR) / "ndvi_district_decade.csv"),
                                         (Path(D.DATA_DIR) / "ndvi_district_decade.csv").stat().st_mtime if (Path(D.DATA_DIR) / "ndvi_district_decade.csv").exists() else 0.0)
     ndvi_vals = _field_ndvi(D, snap_ndvi, snap_date, series_last)
-    colour_mode = st.radio("Colour fields by", ["Condition", "NDVI"], horizontal=True, key="map_colour_mode",
-                           help="Condition: the operational screening condition assigned by CTS rules. NDVI: satellite greenness (the snapshot while fresh, else the latest clear-sky decade).")
+    colour_mode = st.radio("Colour map by", ["Condition", "NDVI"], horizontal=True, key="map_colour_mode",
+                           help="Condition: the review status assigned by CTS rules. NDVI: satellite greenness (the snapshot while fresh, else the latest clear-sky decade).")
     hit = _condition_map(D, t_year, ndvi_vals, selected=st.session_state.get("granary"), colour_mode=colour_mode, height=520)
     apply_map_click(hit, "p1_map_validator")
-    st.caption("Satellite coverage below 45% clear is 'limited': greenness readings for that year are less reliable and the modelling steps should treat them with caution.")
+    st.caption("Some satellite images may be unclear because of cloud cover. Crop information from these periods "
+               "should be checked against other available records.")
 
-    # register: every granary's satellite and yield evidence, with stage-based guidance
+    # ---- OFFICER ACTION PLAN: what to check today, follow up this week, review this month
+    st.markdown("### Officer Action Plan")
+    st.caption("See what needs checking today, what should be followed up this week and what should be reviewed "
+               "over the coming month. These are suggested follow-ups from the review status — confirm the "
+               "actual field condition before taking action.")
     reg_rows = []
     for r in t_year.itertuples():
         cond = _derive_condition({"Optical_Valid_Fraction": r.Optical, "Recent_status": r.Crop, "Yield_z": r.Yield_z})
         meta = CONDITION_META[cond]
+        acts = OFFICER_ACTIONS[cond]
         hst, band = _stage_hst(D, r.Granary)
         if band is not None:
             stage_txt, stage_action = f"{band[0]} · {band[1]}", band[3]
@@ -566,37 +668,77 @@ def _validator_coverage_map(D):
             stage_txt, stage_action = "between cycles / not estimable from the calendar", meta["action"]
         nd = ndvi_vals.get(r.Granary, (np.nan, ""))
         sat_ev = ("NDVI n/a · " if pd.isna(nd[0]) else f"NDVI {nd[0]:.2f} ({nd[1]}) · ") + ("optical n/a" if pd.isna(r.Optical) else f"optical {r.Optical:.0%} clear")
-        sm = GRANARY_META.get(r.Granary)
         reg_rows.append({
             "Paddy Field": r.Granary,
             "State": r.State,
-            "Condition": cond,
-            "Expected result": meta["expected"],
-            "Satellite evidence": sat_ev,
-            "Action basis": stage_action,
+            "Review Status": CONDITION_LABELS[cond],
+            "Today": acts["today"],
+            "This Week": acts["week"],
+            "This Month": acts["month"],
+            "_cond": cond,
+            "_expected": meta["expected"],
+            "_sat_ev": sat_ev,
+            "_action_basis": stage_action,
             "_stage_txt": stage_txt,
             "_hst": hst,
-            "_s1": sm["s1"] if sm else "",
-            "_s2": sm["s2"] if sm else "",
         })
     reg = pd.DataFrame(reg_rows)
-    st.caption("Condition is assigned by CTS rules; Expected result and Action basis are stage-based DOA reference guidance for field confirmation, not instructions.")
-    _render_field_register(reg)
+    plan = reg[["Paddy Field", "State", "Review Status", "Today", "This Week", "This Month"]]
+    st.dataframe(plan, hide_index=True, width="stretch",
+                 column_config={"Paddy Field": st.column_config.TextColumn(width=170),
+                                "State": st.column_config.TextColumn(width=95),
+                                "Review Status": st.column_config.TextColumn(width=140, help="The plain-language review status. The original CTS condition is in Technical Details & Evidence."),
+                                "Today": st.column_config.TextColumn(width=240, help="Information that can be checked immediately. Not a field intervention."),
+                                "This Week": st.column_config.TextColumn(width=240, help="Follow-up and verification to coordinate this week."),
+                                "This Month": st.column_config.TextColumn(width=240, help="What to review over the coming month, including the outcome of this week's follow-up.")})
+
+    # ---- TECHNICAL DETAILS & EVIDENCE: everything moved out of the default table, per granary
+    with st.expander("Technical Details & Evidence", expanded=False):
+        tech = reg[["Paddy Field", "_cond", "_expected", "_sat_ev", "_action_basis", "_stage_txt"]].rename(columns={
+            "_cond": "CTS condition", "_expected": "Expected crop-stage result", "_sat_ev": "Satellite evidence",
+            "_action_basis": "Action basis (DOA reference practice)", "_stage_txt": "Crop-stage reference",
+        })
+        st.dataframe(tech, hide_index=True, width="stretch",
+                     column_config={"Paddy Field": st.column_config.TextColumn(width=170),
+                                    "CTS condition": st.column_config.TextColumn(width=180, help="The original CTS screening condition."),
+                                    "Expected crop-stage result": st.column_config.TextColumn(width=220),
+                                    "Satellite evidence": st.column_config.TextColumn(width=185, help="NDVI reading and clear-sky coverage. A missing reading is missing data, not zero."),
+                                    "Action basis (DOA reference practice)": st.column_config.TextColumn(width=260, help="Stage-based DOA reference guidance for field confirmation — not an automatic instruction."),
+                                    "Crop-stage reference": st.column_config.TextColumn(width=180)})
+        st.caption("The satellite-coverage threshold: a year with fewer than 45% clear satellite images is "
+                   "'limited' — greenness readings for that year are less reliable. The Action basis is stage-based "
+                   "DOA reference guidance for field confirmation, not an automatic instruction.")
+        # data freshness: keep the existing safeguard visible here
+        n_dated, n_cond, as_of, days = P.satellite_currency(D)
+        if days is not None and days > 45:
+            explain.warn(f"Satellite crop information is historical: the newest on file is dated {as_of} (about {days} days ago). "
+                         "It may not reflect current field conditions — check with the granary office before taking field action.")
 
 
 def _render_field_register(reg):
-    show = reg.drop(columns=[c for c in reg.columns if c.startswith("_")])
+    """The nine-row screening register (Image 6), in the plain-language labels officers use.
+    Technical names remain in the column help tooltips and the underlying data."""
+    show = reg.drop(columns=[c for c in reg.columns if c.startswith("_")]).rename(columns={
+        "Condition": "Monitoring Status",
+        "Expected result": "Possible Outcome",
+        "Satellite evidence": "Supporting Satellite Observation",
+        "Action basis": "Reason for Suggested Action",
+    })
     st.dataframe(show, hide_index=True, width="stretch",
                  column_config={"Paddy Field": st.column_config.TextColumn(width=175),
                                 "State": st.column_config.TextColumn(width=100),
-                                "Condition": st.column_config.TextColumn(width=165),
-                                "Expected result": st.column_config.TextColumn(width=230),
-                                "Satellite evidence": st.column_config.TextColumn(width=185),
-                                "Action basis": st.column_config.TextColumn(width=260)})
+                                "Monitoring Status": st.column_config.TextColumn(width=165, help="The screening condition assigned by CTS rules (internally: 'Condition')."),
+                                "Possible Outcome": st.column_config.TextColumn(width=230, help="What this condition typically indicates (internally: 'Expected result')."),
+                                "Supporting Satellite Observation": st.column_config.TextColumn(width=185, help="The satellite reading behind the condition (internally: 'Satellite evidence'). NDVI n/a means the observation is missing, not zero."),
+                                "Reason for Suggested Action": st.column_config.TextColumn(width=260, help="The stage-based guidance the suggested action follows (internally: 'Action basis').")})
 
 
 def _render_followup_card(D, g, r, t_year):
-    """'Review a paddy field' card for the selected granary: officer follow-up, windows, knowledge reference."""
+    """'Review a paddy field' card for the selected granary: officer follow-up, windows, knowledge reference.
+
+    Follows the evidence sections above it. The ESTIMATED stage (from the planting calendar / phenology green-up)
+    and the EXPECTED stage (the condition's typical stage window) are labelled as two different things; when they
+    disagree, the discrepancy is stated, never hidden."""
     cond = _derive_condition({"Optical_Valid_Fraction": r.Optical, "Recent_status": r.Crop, "Yield_z": r.Yield_z})
     meta = CONDITION_META[cond]
     hst, band = _stage_hst(D, g)
@@ -606,9 +748,15 @@ def _render_followup_card(D, g, r, t_year):
         stage_txt, stage_action = "between cycles / not estimable from the calendar", meta["action"]
     sm = GRANARY_META.get(g, {})
     with st.container(border=True):
-        st.markdown(f"#### Review a paddy field · {g} ({r.State})")
+        st.markdown(f"#### Suggested officer follow-up · {g} ({r.State})")
         st.markdown(f"**Recommended officer follow-up ({cond}):** {stage_action}")
-        st.caption(f"Estimated stage: {stage_txt}." + (f" (~{int(hst)} HST from the detected green-up.)" if hst is not None and pd.notna(hst) else ""))
+        st.caption(f"Estimated stage (from the planting calendar / detected green-up, not an observation): {stage_txt}."
+                   + (f" About {int(hst)} days after sowing (HST)." if hst is not None and pd.notna(hst) else ""))
+        st.caption(f"Expected stage for this review condition: {meta['expected']}.")
+        if band is not None and meta["expected"] != band[1] and band[1] not in meta["expected"]:
+            st.caption("Note: the estimated stage and the condition's expected stage above do not refer to the same "
+                       "thing — the estimate comes from the planting calendar, the expected window from the review "
+                       "condition's definition. Check with the granary office before treating either as observed.")
         st.markdown(f"Typical regional window: Season 1 ({sm.get('s1', 'not on file')}) | Season 2 ({sm.get('s2', 'not on file')})")
         st.caption(f"Expected result: {meta['expected']}. Knowledge reference: {STAGE_SOURCE}.")
 

@@ -308,15 +308,23 @@ def render_steward_ingestion_panel(D, allow_upload: bool = False) -> None:
     pending = [r for r in log.get("requests", []) if r.get("status") == "PENDING_STEWARD"]
     total_granaries = len(getattr(D, "ALL", [])) or 9
 
-    header = "🔒 Data Steward Ingestion & Closed-Loop Retraining (Locked)" if not allow_upload else "📥 Data Steward Ingestion & Closed-Loop Retraining (Auto-Detect CSV)"
+    header = "Data Steward Ingestion & Closed-Loop Retraining (Locked)" if not allow_upload else "Data Steward Ingestion & Closed-Loop Retraining (Auto-Detect CSV)"
     if pending:
-        header += f" · 🔔 {len(pending)} Pending Manager Request(s)"
+        header += f" · {len(pending)} Pending Manager Request(s)"
 
     with st.expander(header, expanded=False):
         if not allow_upload:
             st.info(
-                "**Dataset Upload Locked:** Live CSV ingestion and automated retraining are currently disabled. "
-                "The workspace is running on the verified baseline dataset."
+                "**Dataset Upload Locked:** Live CSV ingestion and automated retraining are disabled in this "
+                "deployment (uploads are switched off by configuration). The workspace is running on the "
+                "verified baseline dataset.\n\n"
+                "**What this panel is for:** when unlocked, a Data Steward could upload corrected yield CSV "
+                "data here and trigger the retraining pipeline; pending data-correction requests from the "
+                "Programme Manager would be listed for action.\n\n"
+                "**What to do instead when a correction is needed:** raise it with the KPKM data team so the "
+                "dataset is corrected at the source and re-issued — the same route the data-age follow-up "
+                "(rule R07, Page 4) points to. The freshness notice below shows how current the served "
+                "dataset is."
             )
 
         if fresh.get("is_stale"):
@@ -367,7 +375,7 @@ def render_steward_ingestion_panel(D, allow_upload: bool = False) -> None:
                     st.dataframe(diff["preview_df"], width="stretch", hide_index=True)
 
                 if st.button(
-                    "🚀 Validate & Run Pipeline (Rebuild Dataset + Full 9-Granary AutoML)",
+                    "Validate & Run Pipeline (Rebuild Dataset + Full 9-Granary AutoML)",
                     type="primary",
                     width="stretch",
                     disabled=not allow_upload,
@@ -420,11 +428,18 @@ def _get_automl_payload(D) -> dict:
 
 def _render_winner_cards(scores: dict):
     """Top 4 AutoML Winner KPI Cards (Donor Pool, Model, Feature Set, Scaling/Alignment)."""
+    st.caption("In plain words: these four cards show the best-performing combination found by the automated search — "
+               "which other granary lends its data (donor), which forecasting method, which input variables, and how "
+               "they were prepared. The names are technical; each was chosen because it scored best in testing.")
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Best Donor Pool", scores["donor_winner"][0], f"Score: {scores['donor_winner'][1]:.1f}%")
-    c2.metric("Best Model", scores["model_winner"][0], f"Score: {scores['model_winner'][1]:.1f}%")
-    c3.metric("Best Feature Set", scores["feature_winner"][0], f"Score: {scores['feature_winner'][1]:.1f}%")
-    c4.metric("Best Scaling / Alignment", scores["scaling_winner"][0], f"Score: {scores['scaling_winner'][1]:.1f}%")
+    c1.metric("Best Donor Pool", scores["donor_winner"][0], f"Score: {scores['donor_winner'][1]:.1f}%",
+              help="The granary (or group) whose historical data is lent to this granary — the closest match found.")
+    c2.metric("Best Model", scores["model_winner"][0], f"Score: {scores['model_winner'][1]:.1f}%",
+              help="The forecasting method that scored best when tested on past seasons it had not seen.")
+    c3.metric("Best Feature Set", scores["feature_winner"][0], f"Score: {scores['feature_winner'][1]:.1f}%",
+              help="The group of input variables (for example weather-only) that scored best.")
+    c4.metric("Best Scaling / Alignment", scores["scaling_winner"][0], f"Score: {scores['scaling_winner'][1]:.1f}%",
+              help="How the inputs were put on a common scale and weighted before training.")
 
 
 # ------------------------------------------------------------------------------------------------
@@ -453,17 +468,40 @@ def render_domain_audit(D):
             f"All {len(donor_df)} other granaries were screened automatically. "
             f"Outliers with Domain AUC >= 0.90 are excluded from the transfer pool."
         )
+        st.caption(
+            "In plain words: this check identifies granaries whose available data patterns are unusually different "
+            "from the granary being assessed. Granaries that fail the existing similarity criterion (the statistical "
+            "test can tell them apart, AUC ≥ 0.90) are excluded, so only comparable granaries lend their data. "
+            "The exact criterion and its meaning are in the technical details below."
+        )
+        with st.expander("Technical details: the Domain AUC screen", expanded=False):
+            st.markdown(
+                "Domain AUC is the cross-validated accuracy (area under the ROC curve) of a classifier trained to "
+                "distinguish one granary's feature rows from the target's. AUC ≥ 0.90 means the two granaries are "
+                "separable — their data patterns are so different that using one to train for the other risks "
+                "negative transfer — so such donors are excluded from the transfer pool. The exclusion threshold "
+                "(0.90) and the screen itself are unchanged from the existing implementation."
+            )
 
     _render_winner_cards(scores)
 
-    t_donors, t_causal, t_harm = st.tabs([
+    t_donors, t_causal, t_harm, t_mada = st.tabs([
         "A. Donor Granary Similarity Scores (%)",
         "B. Causal Feature Identification & Refutation",
         "C. Harmonisation & Shift Diagnostics",
+        "D. MADA Source Data Provenance & Quality",
     ])
+
+    with t_mada:
+        from . import mada_context
+        mada_context.render_steward_tab()
 
     with t_donors:
         st.markdown("**Pairwise Climate & Calendar Divergence Screen (0–100% Similarity Score)**")
+        st.caption("In plain words: a donor is a granary whose historical data is lent to the granary being assessed, "
+                   "to make up for its short record. This table shows how similar each candidate donor is; a high "
+                   "similarity score means its weather and season patterns are close to the target's. Donors the "
+                   "Domain AUC screen excludes do not appear here.")
         st.dataframe(donor_df, hide_index=True, width="stretch")
 
     with t_causal:
@@ -502,24 +540,33 @@ def render_domain_audit(D):
             )
 
     st.markdown("### Pipeline Configuration (Pre-Selected by AutoML)")
+    st.caption("In plain words: these are the preparation steps the pipeline uses before training. They were chosen "
+               "automatically because they scored best in testing; the manual override is for expert use only. "
+               "The technical names are kept for traceability — hover each item for what it does.")
     override = st.toggle("Unlock manual override (default uses AutoML top-scoring configuration)", value=False, key=f"ov_s2_{target}")
     st.checkbox(
         f"Exclude climate/calendar outliers (Domain AUC ≥ 0.90) — **Score: {scores['donor_winner'][1]:.1f}%**",
         value=True,
         disabled=not override,
         key=f"chk_outlier_{target}",
+        help="Skip granaries whose data patterns are so different that a statistical test can tell them apart, so "
+             "only comparable granaries lend their data.",
     )
     st.checkbox(
         f"Use {scores['feature_winner'][0]} — **Score: {scores['feature_winner'][1]:.1f}%**",
         value=True,
         disabled=not override,
         key=f"chk_feat_{target}",
+        help="Which group of input variables the model uses (for example weather-only, or weather plus satellite "
+             "greenness). The best-scoring group is pre-selected.",
     )
     st.checkbox(
         f"Apply {scores['scaling_winner'][0]} — **Score: {scores['scaling_winner'][1]:.1f}%**",
         value=True,
         disabled=not override,
         key=f"chk_scale_{target}",
+        help="How the input variables are put on a common scale before training, so one variable's units do not "
+             "dominate the others. Weighted by satellite image quality.",
     )
 
 
@@ -536,6 +583,9 @@ def render_benchmark_audit(D):
     _render_winner_cards(scores)
 
     st.markdown("### AutoML Transfer & Causal Model Leaderboard (0–100% Score)")
+    st.caption("In plain words: this table shows how each candidate method scored when tested on past seasons it "
+               "had not seen. Higher is better. The method names are technical; what matters for the decision is "
+               "the score and, below, the safeguard result.")
     st.dataframe(auto["model_table"], hide_index=True, width="stretch")
 
     t_fwd, t_loso, t_imp = st.tabs([
@@ -543,6 +593,13 @@ def render_benchmark_audit(D):
         "Leave-One-Season-Out (LOSO) Check",
         "Paired Improvement & Bootstrap CI",
     ])
+    st.caption("In plain words, the three checks are: **Expanding-Window Forward Validation** — the model predicts a "
+               "later season using only information available from earlier seasons, the closest simulation of real "
+               "future use. **Leave-One-Season-Out (LOSO)** — each season takes a turn as the held-out test, checking "
+               "that performance is consistent across different seasons. **Paired Improvement & Bootstrap CI** — "
+               "compares two models on the same evaluation seasons and examines how uncertain their measured "
+               "performance difference is. A confidence interval describes the uncertainty of this measured "
+               "difference; it does not prove future operational performance.")
 
     with t_fwd:
         fwd = eval_res.get("forward")
@@ -624,8 +681,15 @@ def _evidence(auto, choice, gate_passed, method):
 
 
 def _record_decision(D, auto, choice, target, decision, who, notes, gate_passed):
+    from . import login as _login
     from acts_transfer.publish import build_published_from_automl
     from acts_transfer.sweep import clean_physical_ranges
+
+    # VAL-1, enforced at the write itself as well as the button: only an authenticated
+    # data_steward (or the test suite's login-disabled mode) may record a sign-off
+    if not _login.disabled() and _login.current_role() != _login.ROLE_STEWARD:
+        st.error("Not recorded: only a signed-in Model Validator & Data Steward can approve or reject a model.")
+        return None
 
     ds, dy = D.DATA_DIR / "transfer_stage_dataset.csv", D.DATA_DIR / "transfer_yield_dataset.csv"
     Y, _ = clean_physical_ranges(pd.read_csv(str(ds if ds.exists() else dy)))
@@ -708,7 +772,7 @@ def render_gate_evidence(ge: dict, gate_passed: bool) -> None:
     if not ge.get("available"):
         st.info("No transfer candidate was evaluated, so there is no evidence to show.")
         return
-    mark = lambda ok: "✅" if ok else "❌"  # noqa: E731
+    mark = lambda ok: "✓ Yes" if ok else "✗ No"  # noqa: E731  (text always accompanies the mark)
     ci = (
         f"{ge['ci95_low_kg_ha']:+,.0f} to {ge['ci95_high_kg_ha']:+,.0f} kg/ha (mean {ge['mae_change_kg_ha']:+,.0f})"
         if pd.notna(ge["ci95_low_kg_ha"])
@@ -750,6 +814,7 @@ def render_gate_evidence(ge: dict, gate_passed: bool) -> None:
 
 
 def render_validator_signoff(D):
+    from . import login as _login
     target = st.session_state["granary"]
     auto = _get_automl_payload(D)
     scores = auto["scores"]
@@ -757,6 +822,11 @@ def render_validator_signoff(D):
     sg = choice["safeguard"]
     gate_passed = bool(sg.get("gate_passed", False))
     kg = float(getattr(auto["bundle"], "y_to_kg", 1000.0))
+
+    # Category A security correction (VAL-1): the sign-off identity comes from the authenticated
+    # account and only a data_steward may approve or reject. The role is checked HERE, at the
+    # action, not by hiding the buttons — a manually navigated PM session cannot sign off.
+    _may_signoff = _login.disabled() or _login.current_role() == _login.ROLE_STEWARD
 
     _render_winner_cards(scores)
 
@@ -767,6 +837,9 @@ def render_validator_signoff(D):
         st.dataframe(auto["donor_pool_table"], width="stretch", hide_index=True)
 
     st.markdown("**2. Pre-Approval Yield Outlook vs. Same-as-Last-Year Baseline**")
+    st.caption("In plain words: RMSE is the typical size of the miss, in kg/ha, when the forecast is replayed on past "
+               "seasons. Here the candidate model's misses are compared with the simple 'same as last year' rule — "
+               "a reference any useful model has to beat. Smaller is better.")
     win_method_id = str(auto["model_table"].iloc[0]["Method ID"])
     pred_df = auto["eval_results"]["forward"].predictions
     sub_pred = pred_df[pred_df["method"].isin([win_method_id, "persistence"])].copy()
@@ -794,13 +867,29 @@ def render_validator_signoff(D):
         st.plotly_chart(fig, width="stretch")
 
     st.markdown("### Negative-Transfer Safeguard Gate & Governance Decision")
+    st.caption("In plain words: a negative-transfer safeguard prevents the system from using information from other "
+               "granaries when the measured evidence indicates that doing so could make the prediction worse. "
+               "Δ_NT measures how much the transfer model's prediction error (RMSE) differs from the best local "
+               "baseline's error, on the same past seasons: negative = the transfer model's error was lower in this "
+               "evaluation; zero = equal; positive = higher. The local baselines compared are the season trend, the "
+               "target-only model and the same-as-last-year (persistence) baseline — whichever performed best. "
+               "A negative Δ_NT is a safety check, not proof of general transfer-learning effectiveness.")
     g1, g2, g3 = st.columns(3)
     g1.metric("Candidate Transfer Winner", LABELS.get(choice.get("best_transfer", ""), str(choice.get("best_transfer", "n/a"))))
     d_nt = sg.get("delta_nt")
-    g2.metric("Δ_NT (RMSE vs Local Baseline)", f"{d_nt:+.3f} t/ha" if d_nt is not None and pd.notna(d_nt) else "n/a")
+    g2.metric("Δ_NT (RMSE vs Local Baseline)", f"{d_nt:+.3f} t/ha" if d_nt is not None and pd.notna(d_nt) else "n/a",
+              help="Δ_NT = RMSE(transfer) − RMSE(best local baseline), computed on the seasons common to both under "
+                   "the primary (expanding-window forward) validation. Negative means the transfer model's error "
+                   "was lower in this evaluation.")
     g3.metric("Safeguard Gate Status", "PASS (Δ_NT < 0)" if gate_passed else "TRIGGERED (Local Fallback)")
 
     st.write(choice["statement"])
+    with st.expander("Technical details: the exact gate statement and criteria", expanded=False):
+        st.write(choice["statement"])
+        st.caption("The statement above is the technical record. Δ_NT = RMSE(transfer) − RMSE(best of season trend, "
+                   "target-only, persistence) on the common held-out seasons, in t/ha of the harmonised label. "
+                   "Criterion 0 (Δ_NT < 0) plus domain relevance decide the gate; criteria 1–4 (lower MAE, "
+                   "statistical support, leave-one-season-out, minimum seasons) are shown in the evidence table below.")
 
     reg = gov.load()
     cur_entry = gov.effective(target, reg)
@@ -812,29 +901,72 @@ def render_validator_signoff(D):
     render_preapproval_diagnostics(auto["bundle"], kg)
 
     c_v1, c_v2 = st.columns([1, 2])
-    validator_name = c_v1.text_input("Validator / Data Steward Name", value="Model Validator & Data Steward", key="so_name")
+    if _login.disabled():
+        validator_name = c_v1.text_input("Validator / Data Steward Name", value="Model Validator & Data Steward", key="so_name",
+                                         help="Test mode (login disabled): the name is entered manually. In the live app the "
+                                              "authenticated account name is used and cannot be typed in.")
+    else:
+        u = _login.current_user() or {}
+        validator_name = (u.get("display_name") or u.get("username") or "").strip()
+        c_v1.markdown(f"**Signed in as:** {_login.session_label() or validator_name}")
+        c_v1.caption("This sign-off will be recorded against your authenticated account.")
     notes = c_v2.text_input("Governance & Audit Notes", placeholder="Optional sign-off note for KPKM Programme Manager", key="so_notes")
+
+    st.markdown("#### Your decision, and what each choice does")
+    ref_label = LABELS.get(choice.get("reference", ""), str(choice.get("reference", "the local baseline")))
+    sel_label = LABELS.get(choice.get("selected", ""), str(choice.get("selected", "")))
+    st.info(
+        "**Approve Transfer Model for KPKM Workspace** — records your approval in the governance registry and makes "
+        f"the KPKM pages serve this granary's yield forecast from the transfer model ({sel_label}), shown with the "
+        "'Verified Transfer Model' badge.\n\n"
+        "**Record Local Baseline Fallback (Reject Transfer)** — records a rejection and makes the KPKM pages serve "
+        f"the validated local baseline instead ({ref_label}); transfer learning is not used for this granary's "
+        "predictions. Note this fallback baseline is the local model the selection actually serves — it is not "
+        "necessarily the B1 Target-Only comparator used in the Δ_NT calculation.\n\n"
+        f"Either way, your name, note and the evidence above are recorded with the decision, and the National "
+        f"Overview reflects the result. Current registry status for **{target}**: `{cur_entry['status']}`."
+    )
+
+    if not _may_signoff:
+        st.warning("Sign-off is restricted to Model Validator & Data Steward accounts. This account "
+                   "cannot approve or reject a transfer model.")
 
     b_app, b_rej = st.columns(2)
     with b_app:
         if st.button(
-            "✅ Approve Transfer Model for KPKM Workspace",
+            "✓ Approve Transfer Model for KPKM Workspace",
             key="so_approve",
-            disabled=not gate_passed,
+            disabled=not gate_passed or not _may_signoff,
             width="stretch",
         ):
-            if _record_decision(D, auto, choice, target, "APPROVE", validator_name, notes, True) is None:
+            entry = _record_decision(D, auto, choice, target, "APPROVE", validator_name, notes, True)
+            if entry is None:
                 return
+            # VAL-2: the confirmation is read back from the committed registry record, not the click
+            _reg = gov.load()
+            _eff = gov.effective(target, _reg)
             st.success(f"Approved **{LABELS.get(choice['selected'], choice['selected'])}** for **{target}**.")
+            st.info(f"**Confirmed in the registry.** {target} — status `{_eff['status']}`, decided by "
+                    f"`{entry.get('validator', validator_name)}` at `{entry.get('timestamp', '')}`. "
+                    f"The Programme Manager's pages now serve the "
+                    f"{'approved transfer model' if _eff['serves_transfer'] else 'local baseline'} for this granary, "
+                    "and the National Overview counts it as Validator approved.")
             st.rerun()
 
     with b_rej:
         if st.button(
-            "🛡️ Record Local Baseline Fallback (Reject Transfer)",
+            "Record Local Baseline Fallback (Reject Transfer)",
             key="so_reject",
+            disabled=not _may_signoff,
             width="stretch",
         ):
-            if _record_decision(D, auto, choice, target, "REJECT", validator_name, notes, gate_passed) is None:
+            entry = _record_decision(D, auto, choice, target, "REJECT", validator_name, notes, gate_passed)
+            if entry is None:
                 return
+            _reg = gov.load()
+            _eff = gov.effective(target, _reg)
             st.warning(f"Recorded Local Baseline Fallback (**{LABELS.get(choice['reference'], choice['reference'])}**) for **{target}**.")
+            st.info(f"**Confirmed in the registry.** {target} — status `{_eff['status']}`, decided by "
+                    f"`{entry.get('validator', validator_name)}` at `{entry.get('timestamp', '')}`. "
+                    "The Programme Manager's pages will serve the local baseline for this granary.")
             st.rerun()

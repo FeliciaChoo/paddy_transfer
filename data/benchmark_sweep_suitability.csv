@@ -1,41 +1,41 @@
 method,descriptor,n_granaries,spearman_rho,p_value
-delta_two_stage_tradaboost_r2,domain AUC,8,-0.1905,0.6514
-delta_two_stage_tradaboost_r2,MMD2,8,-0.2381,0.5702
-delta_two_stage_tradaboost_r2,CORAL distance,8,0.1905,0.6514
-delta_two_stage_tradaboost_r2,calendar offset (|days|),8,0.1078,0.7995
-delta_two_stage_tradaboost_r2,historical yield CV (%),8,-0.881,0.0039
-detrended_residual_transfer,domain AUC,8,-0.0238,0.9554
-detrended_residual_transfer,MMD2,8,-0.3095,0.4556
-detrended_residual_transfer,CORAL distance,8,0.2619,0.5309
-detrended_residual_transfer,calendar offset (|days|),8,-0.0719,0.8657
-detrended_residual_transfer,historical yield CV (%),8,-0.8571,0.0065
-granary_intercept_ridge,domain AUC,8,-0.1429,0.7358
-granary_intercept_ridge,MMD2,8,-0.4762,0.2329
-granary_intercept_ridge,CORAL distance,8,0.0,1.0
-granary_intercept_ridge,calendar offset (|days|),8,0.1557,0.7128
-granary_intercept_ridge,historical yield CV (%),8,-0.8333,0.0102
-kmm_ridge,domain AUC,8,-0.1429,0.7358
-kmm_ridge,MMD2,8,-0.4762,0.2329
-kmm_ridge,CORAL distance,8,0.0,1.0
-kmm_ridge,calendar offset (|days|),8,0.1557,0.7128
-kmm_ridge,historical yield CV (%),8,-0.8333,0.0102
-s_tradaboost_r2,domain AUC,8,-0.1429,0.7358
+delta_two_stage_tradaboost_r2,domain AUC,8,-0.0476,0.9108
+delta_two_stage_tradaboost_r2,MMD2,8,-0.381,0.3518
+delta_two_stage_tradaboost_r2,CORAL distance,8,-0.0476,0.9108
+delta_two_stage_tradaboost_r2,calendar offset (|days|),8,-0.0359,0.9327
+delta_two_stage_tradaboost_r2,historical yield CV (%),8,-0.5238,0.1827
+detrended_residual_transfer,domain AUC,8,0.0,1.0
+detrended_residual_transfer,MMD2,8,-0.0238,0.9554
+detrended_residual_transfer,CORAL distance,8,0.3571,0.3851
+detrended_residual_transfer,calendar offset (|days|),8,0.3234,0.4346
+detrended_residual_transfer,historical yield CV (%),8,-0.5238,0.1827
+granary_intercept_ridge,domain AUC,8,0.0476,0.9108
+granary_intercept_ridge,MMD2,8,-0.119,0.7789
+granary_intercept_ridge,CORAL distance,8,0.2857,0.4927
+granary_intercept_ridge,calendar offset (|days|),8,0.2755,0.5091
+granary_intercept_ridge,historical yield CV (%),8,-0.3333,0.4198
+kmm_ridge,domain AUC,8,-0.2619,0.5309
+kmm_ridge,MMD2,8,-0.5476,0.16
+kmm_ridge,CORAL distance,8,-0.2619,0.5309
+kmm_ridge,calendar offset (|days|),8,0.1437,0.7342
+kmm_ridge,historical yield CV (%),8,-0.7857,0.0208
+s_tradaboost_r2,domain AUC,8,-0.0476,0.9108
 s_tradaboost_r2,MMD2,8,-0.4762,0.2329
-s_tradaboost_r2,CORAL distance,8,0.0,1.0
-s_tradaboost_r2,calendar offset (|days|),8,0.1557,0.7128
-s_tradaboost_r2,historical yield CV (%),8,-0.8333,0.0102
-tradaboost_r2,domain AUC,8,0.2857,0.4927
-tradaboost_r2,MMD2,8,-0.2381,0.5702
-tradaboost_r2,CORAL distance,8,0.3333,0.4198
-tradaboost_r2,calendar offset (|days|),8,0.2635,0.5284
-tradaboost_r2,historical yield CV (%),8,-0.5238,0.1827
-two_stage_tradaboost_r2,domain AUC,8,-0.1429,0.7358
-two_stage_tradaboost_r2,MMD2,8,-0.4762,0.2329
-two_stage_tradaboost_r2,CORAL distance,8,0.0,1.0
-two_stage_tradaboost_r2,calendar offset (|days|),8,0.1557,0.7128
-two_stage_tradaboost_r2,historical yield CV (%),8,-0.8333,0.0102
-z_anomaly_transfer,domain AUC,8,0.1429,0.7358
-z_anomaly_transfer,MMD2,8,-0.2381,0.5702
-z_anomaly_transfer,CORAL distance,8,0.3333,0.4198
-z_anomaly_transfer,calendar offset (|days|),8,0.2994,0.4713
-z_anomaly_transfer,historical yield CV (%),8,-0.6429,0.0856
+s_tradaboost_r2,CORAL distance,8,-0.1667,0.6932
+s_tradaboost_r2,calendar offset (|days|),8,-0.0719,0.8657
+s_tradaboost_r2,historical yield CV (%),8,-0.619,0.1017
+tradaboost_r2,domain AUC,8,0.5238,0.1827
+tradaboost_r2,MMD2,8,-0.3333,0.4198
+tradaboost_r2,CORAL distance,8,0.0952,0.8225
+tradaboost_r2,calendar offset (|days|),8,0.1677,0.6915
+tradaboost_r2,historical yield CV (%),8,-0.3333,0.4198
+two_stage_tradaboost_r2,domain AUC,8,-0.0238,0.9554
+two_stage_tradaboost_r2,MMD2,8,-0.5952,0.1195
+two_stage_tradaboost_r2,CORAL distance,8,-0.1905,0.6514
+two_stage_tradaboost_r2,calendar offset (|days|),8,-0.1078,0.7995
+two_stage_tradaboost_r2,historical yield CV (%),8,-0.7143,0.0465
+z_anomaly_transfer,domain AUC,8,-0.0952,0.8225
+z_anomaly_transfer,MMD2,8,0.119,0.7789
+z_anomaly_transfer,CORAL distance,8,0.2857,0.4927
+z_anomaly_transfer,calendar offset (|days|),8,0.6228,0.0991
+z_anomaly_transfer,historical yield CV (%),8,-0.2381,0.5702

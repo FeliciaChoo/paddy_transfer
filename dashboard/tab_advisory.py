@@ -14,7 +14,7 @@ from . import bridge, explain, report, tracker
 from .llm import generate_manager_insight, narrate_counterfactual_cards
 from .ui import selected_granary
 
-LEVEL_ICON = {"Urgent": "🔴", "Soon": "🟠", "Plan ahead": "🟢", "Routine": "⚪"}
+LEVEL_ICON = {"Urgent": "!", "Soon": "!", "Plan ahead": "i", "Routine": "✓"}
 
 STATUS_THEME = {
     "Action Needed": {"bg": "#FEE2E2", "fg": "#991B1B", "border": "#DC2626"},
@@ -231,11 +231,11 @@ def _render_executive_brief(
                 st.markdown("**Relevant Agronomic Practice for Current Stage / Action**")
                 for r in matched_refs:
                     st.markdown(
-                        f'<div class="pace-card"><b>👤 Responsible:</b> {html.escape(r["Who"])}<br>'
-                        f'<b>📋 Guidance:</b> {html.escape(r["What"])}<br>'
-                        f'<b>🗓️ Stage Window:</b> {html.escape(r["Window"])}<br><br>'
+                        f'<div class="pace-card"><b>Responsible:</b> {html.escape(r["Who"])}<br>'
+                        f'<b>Guidance:</b> {html.escape(r["What"])}<br>'
+                        f'<b>Stage window:</b> {html.escape(r["Window"])}<br><br>'
                         f'<span style="background:#E7ECE0;padding:4px 10px;border-radius:8px;font-size:12px;">'
-                        f'<b>📚 Source:</b> {html.escape(r["Source"])}</span></div>',
+                        f'<b>Source:</b> {html.escape(r["Source"])}</span></div>',
                         unsafe_allow_html=True,
                     )
 
@@ -263,7 +263,7 @@ def field_checklist(case, acts):
     for a in acts[:3]:
         items.append((f"Action: {a[0]}", f"Responsible: {a[1]}. By: {a[2]}."))
     items.append(("Record", "Write what you found in the decision log below, so the next review can compare it with this advice."))
-    return pd.DataFrame(items, columns=["Check", "What to verify"]).assign(Done="☐")
+    return pd.DataFrame(items, columns=["Check", "What to verify"]).assign(Done="No")
 
 
 def _render_counterfactual_cards(granary: str, registry_path: str = "results/governance_registry.json"):
@@ -342,7 +342,23 @@ def _action_card(D, a, evid):
             with st.expander("Evidence behind this action"):
                 for e in ev:
                     st.markdown(f"- {e}")
+        st.markdown(
+            '<a href="#4-decision-log-written-brief-and-word-report" style="font-size:12px;">Record your decision for this action ↓</a> '
+            "(the decision log is at section 4, below the action cards)",
+            unsafe_allow_html=True,
+        )
         st.caption(f"**Where this rule comes from:** {_source_text(a[6])}")
+
+
+def _horizon_of(timing: str) -> str:
+    """Map an existing rule's timing text onto the practical horizons officers plan by. Derived from the rule
+    data only — no deadlines are invented: rules without a short horizon fall to 'Later / before the next cycle'."""
+    t = str(timing).lower()
+    if "3 days" in t or "7 days" in t:
+        return "Today / this week"
+    if "2 weeks" in t or "30 to 60 days" in t:
+        return "This month"
+    return "Later / before the next cycle"
 
 
 def _render_action_plan(D, g, case, eff, acts):
@@ -384,15 +400,28 @@ def _render_action_plan(D, g, case, eff, acts):
     with c1:
         st.markdown("#### Crop and field actions")
         if crop:
+            # grouped by the practical time horizon, from the rule's own timing text
+            by_horizon = {}
             for a in crop:
-                _action_card(D, a, evid)
+                by_horizon.setdefault(_horizon_of(a[2]), []).append(a)
+            for hz in ("Today / this week", "This month", "Later / before the next cycle"):
+                if hz in by_horizon:
+                    st.markdown(f"**{hz}**")
+                    for a in by_horizon[hz]:
+                        _action_card(D, a, evid)
         else:
             st.success("No crop or field rule is triggered by the current evidence.")
     with c2:
         st.markdown("#### Data and verification checks")
         if data:
+            by_horizon = {}
             for a in data:
-                _action_card(D, a, evid)
+                by_horizon.setdefault(_horizon_of(a[2]), []).append(a)
+            for hz in ("Today / this week", "This month", "Later / before the next cycle"):
+                if hz in by_horizon:
+                    st.markdown(f"**{hz}**")
+                    for a in by_horizon[hz]:
+                        _action_card(D, a, evid)
             if any(a[4] in ("R07", "R12") for a in data):
                 st.caption("Why do most granaries show these two? The satellite data ends " + str(D.AS_OF) + " and several granaries have no recorded observation date, so every granary currently triggers the data-age rule (R07) and the low-confidence rule (R12).")
         else:
@@ -400,6 +429,10 @@ def _render_action_plan(D, g, case, eff, acts):
     st.markdown("### 3 · What still needs a human")
     explain.warn("CTS has not verified any field condition. All rules are currently marked DRAFT, meaning KPKM domain experts have not yet approved them. "
                  "Treat every card as a prompt for a field officer to verify, never as an instruction. Record what you decide in the decision log below.")
+    # the rule glossary, generated from the same rules table the action cards above were drawn from
+    irules = getattr(D, "irules", None)
+    if irules is not None and len(irules):
+        bridge.render_rule_glossary(irules)
 
 
 def render(D):
@@ -411,11 +444,11 @@ def render(D):
     has_pred = bool(eff["entry"])
     G._badge(eff)
     st.caption(
-        "What this advice rests on:  ✅ crop condition from satellite  ·  "
+        "What this advice rests on:  ✓ crop condition from satellite  ·  "
         + (
-            f"✅ validator-reviewed yield forecast ({eff['status']})"
+            f"✓ validator-reviewed yield forecast ({eff['status']})"
             if has_pred
-            else "🔒 no validator-reviewed yield forecast for this granary, so the advice below uses crop condition and the local baseline only"
+            else "✗ no validator-reviewed yield forecast for this granary, so the advice below uses crop condition and the local baseline only"
         )
     )
 
@@ -429,6 +462,9 @@ def render(D):
 
     st.markdown("### 4 · Decision log, written brief and Word report")
     st.caption("Optional and on request: an AI-assisted written brief (only if an API key is set; otherwise a rule-based one), your decision log, and downloadable reports.")
+    # PM-4: deep-link support — arriving from 'Go to Follow-up Review' opens this section directly
+    if st.session_state.pop("advisory_auto_open", False):
+        st.session_state["advisory_for"] = g
     if st.button(f"Open the decision log, brief and report for {g}", type="primary", key="get_advisory"):
         st.session_state["advisory_for"] = g
     if st.session_state.get("advisory_for") != g:
@@ -519,7 +555,11 @@ def render(D):
             edited = None
 
         c1, c2 = st.columns([1, 2])
-        by = c1.text_input("Decided by (name or unit)", key=f"by_{ver}")
+        # who saved the record comes from the authenticated session (dashboard/login.py), never a text field
+        from . import login
+        who = login.session_label() or c1.text_input("Decided by (name or unit)", key=f"by_{ver}",
+                                                     help="Not signed in: enter your name or unit. With an account, this is filled from your session.")
+        c1.caption(f"Signed-in identity used for this record: **{who or 'not signed in'}**") if who else None
         overall = c2.text_area(
             "Overall next step or conclusion for this granary (optional)",
             value=tracker.overall_text(case, cur),
@@ -527,14 +567,18 @@ def render(D):
             height=90,
         )
         if st.button("Save decisions", key="save_decisions"):
-            problems = tracker.validate(edited) if edited is not None else []
-            if problems:
-                st.error("Not saved yet:\n\n" + "\n".join(f"- {p}" for p in problems))
+            if login.current_user() and login.current_role() != login.ROLE_PM:
+                st.error("Only the KPKM Programme Manager can save decision-log records. Sign in with a "
+                         "Programme Manager account (your Data Steward account is for model sign-off).")
             else:
-                n = tracker.save(D.DATA_DIR, case, acts, edited if edited is not None else pd.DataFrame(), by, overall)
-                st.session_state["dec_ver"] = ver + 1
-                st.session_state["dec_saved"] = n
-                st.rerun()
+                problems = tracker.validate(edited) if edited is not None else []
+                if problems:
+                    st.error("Not saved yet:\n\n" + "\n".join(f"- {p}" for p in problems))
+                else:
+                    n = tracker.save(D.DATA_DIR, case, acts, edited if edited is not None else pd.DataFrame(), who, overall)
+                    st.session_state["dec_ver"] = ver + 1
+                    st.session_state["dec_saved"] = n
+                    st.rerun()
         if st.session_state.pop("dec_saved", None) is not None:
             st.success("Saved. You can follow up on it in the Decision tracker tab, and it is included in the report.")
 

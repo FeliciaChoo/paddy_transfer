@@ -95,13 +95,17 @@ def test_page_1_renders_both_layers_with_field_level_information():
     at.session_state["granary"] = "MADA"
     at.run()
     assert not at.exception
-    # the caption states both layers and the field count from the geo source of truth
+    # the caption states both layers and the PARCEL count (distinct GeoJSON features, not polygon parts),
+    # with the total area summed once per feature (each parcel's recorded 'luhek' area counted exactly once)
     from dashboard import adminmap
-    n = len(adminmap.load_parcels()[lambda d: d.District == "MADA"])
+    counts = adminmap.parcel_counts_by_granary()
+    n, ha = int(counts.loc["MADA", "n_features"]), float(counts.loc["MADA", "area_ha"])
     md = " ".join(m.value for m in at.markdown) + " " + " ".join(c.value for c in at.caption)
     assert f"{n} individual paddy fields (PLANMalaysia parcels, original geometries" in md
+    assert f"about {ha:,.0f} ha in total" in md
     assert "boundary (administrative districts, drawn exactly as stored)" in md
     assert "Hover a field for its details" in md
+    assert n == 1627 and abs(ha - 81872.59) < 1.0            # the registry-verified MADA figures (137 for BLS is the same check)
 
 
 @needs_geo

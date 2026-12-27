@@ -6,22 +6,55 @@
   <component name="ChangeListManager">
     <list default="true" id="cf06fda0-f34b-45f1-8347-f3fdc7b48134" name="Changes" comment="update latest training">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/acts_transfer/methods.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/methods.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/acts_transfer/modelchoice.py" beforeDir="false" afterPath="$PROJECT_DIR$/acts_transfer/modelchoice.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.py" beforeDir="false" afterPath="$PROJECT_DIR$/app.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dashboard/about_config.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/about_config.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dashboard/adminmap.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/adminmap.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dashboard/bridge.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/bridge.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dashboard/store.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/store.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard/explain.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/explain.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard/portfolio.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/portfolio.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard/sidepanel.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/sidepanel.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dashboard/tab_advisory.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_advisory.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dashboard/tab_governance.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_governance.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dashboard/tab_map.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_map.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dashboard/tab_overview.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_overview.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dashboard/tracker.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tracker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/transfer_learning_assessment.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/transfer_learning_assessment.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/transfer_workflow_guide.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/transfer_workflow_guide.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard/tab_reliability.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_reliability.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard/tab_tracker.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_tracker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard/tab_transfer.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_transfer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dashboard/tab_yield.py" beforeDir="false" afterPath="$PROJECT_DIR$/dashboard/tab_yield.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/acts.db" beforeDir="false" afterPath="$PROJECT_DIR$/data/acts.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_logo_granary.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_logo_granary.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_logo_pairs.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_logo_pairs.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_logo_pairs_averaged.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_logo_pairs_averaged.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_logo_pooled.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_logo_pooled.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_pairs_by_donor.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_pairs_by_donor.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_pairs_granary.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_pairs_granary.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_pairs_pairs.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_pairs_pairs.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_pairs_pairs_averaged.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_pairs_pairs_averaged.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_donor_pairs_pooled.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_donor_pairs_pooled.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_granary.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_granary.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_pairs.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_pairs.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_pooled.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_pooled.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/benchmark_sweep_suitability.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/benchmark_sweep_suitability.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/intervention_rules.csv" beforeDir="false" afterPath="$PROJECT_DIR$/data/intervention_rules.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/polygon_daily.zip" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/automl_granary_summary.json" beforeDir="false" afterPath="$PROJECT_DIR$/results/automl_granary_summary.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/automl_precomputed.pkl" beforeDir="false" afterPath="$PROJECT_DIR$/results/automl_precomputed.pkl" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/gate_audit.csv" beforeDir="false" afterPath="$PROJECT_DIR$/results/gate_audit.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/results/governance_registry.json" beforeDir="false" afterPath="$PROJECT_DIR$/results/governance_registry.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/conftest.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_basemap_preserved.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_basemap_preserved.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_cts_overview.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_cts_overview.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_cts_ux_spec.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_cts_ux_spec.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_field_map_spec.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_field_map_spec.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_geojson_parcels.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_geojson_parcels.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/test_map.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_map.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/test_map_state_filter.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_map_state_filter.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/test_map_v9.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_map_v9.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_methodology.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_methodology.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_overview_redesign.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_overview_redesign.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_yield_change_explanation.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_yield_change_explanation.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -377,7 +410,9 @@
       <workItem from="1796993109800" duration="596000" />
       <workItem from="1797122962384" duration="317000" />
       <workItem from="1797170539600" duration="6801000" />
-      <workItem from="1797382971260" duration="12276000" />
+      <workItem from="1797382971260" duration="13124000" />
+      <workItem from="1797677463458" duration="5967000" />
+      <workItem from="1797781595502" duration="19792000" />
     </task>
     <task id="LOCAL-00001" summary="Initial commit">
       <option name="closed" value="true" />
@@ -563,7 +598,23 @@
       <option name="project" value="LOCAL" />
       <updated>1797123034091</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="update latest training">
+      <option name="closed" value="true" />
+      <created>1797498694845</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1797498694845</updated>
+    </task>
+    <task id="LOCAL-00025" summary="update latest training">
+      <option name="closed" value="true" />
+      <created>1797498820309</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1797498820309</updated>
+    </task>
+    <option name="localTasksCounter" value="26" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

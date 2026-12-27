@@ -4,8 +4,8 @@ Every major chart, indicator and recommendation answers four questions, in plain
     WHAT it is   ·   WHY it matters   ·   SO WHAT it suggests   ·   WHAT NEXT to consider
 
 It also holds the status vocabulary, so colour is ALWAYS paired with an icon and a text label:
-    green  ✔ Routine monitoring      amber  ▲ Priority review
-    grey   ◇ Data to verify   red    ✖ Critical  (reserved: no current CTS rule supports a critical class)
+    green  ✓ Routine monitoring      amber  ! Priority review
+    grey   i Data to verify   red    ✗ Critical  (reserved: no current CTS rule supports a critical class)
 
 Nothing here computes analytical results; it only presents them.
 """
@@ -15,18 +15,19 @@ import streamlit as st
 
 # ---------------------------------------------------------------------------------------------------- status vocabulary
 STATUS = {
-    "ok":       dict(label="Routine monitoring",       icon="✔", bg="#E6F4EA", fg="#14532D", border="#15803D", map="#15803D"),
-    "review":   dict(label="Priority review",         icon="▲", bg="#FEF3C7", fg="#78350F", border="#D97706", map="#D97706"),
-    "critical": dict(label="Critical",                icon="✖", bg="#FEE2E2", fg="#7F1D1D", border="#B91C1C", map="#B91C1C"),
-    "nodata":   dict(label="Data to verify", icon="◇", bg="#E5E7EB", fg="#1F2937", border="#6B7280", map="#6B7280"),
+    "ok":       dict(label="Routine monitoring",       icon="✓", bg="#E6F4EA", fg="#14532D", border="#15803D", map="#15803D"),
+    "review":   dict(label="Priority review",         icon="!", bg="#FEF3C7", fg="#78350F", border="#D97706", map="#D97706"),
+    "critical": dict(label="Critical",                icon="✗", bg="#FEE2E2", fg="#7F1D1D", border="#B91C1C", map="#B91C1C"),
+    "nodata":   dict(label="Data to verify", icon="i", bg="#E5E7EB", fg="#1F2937", border="#6B7280", map="#6B7280"),
 }
 
 
 def badge(kind, text=None):
-    """A colour + icon + text pill. Never colour alone."""
+    """A colour + text pill (the pill's background/border colour carries the status; no symbol character —
+    the wording and colour together distinguish the statuses)."""
     s = STATUS[kind]
     return (f'<span class="acts-badge" style="background:{s["bg"]};color:{s["fg"]};border:1px solid {s["border"]};">'
-            f'<span aria-hidden="true">{s["icon"]}</span> {html.escape(text or s["label"])}</span>')
+            f'{html.escape(text or s["label"])}</span>')
 
 
 # ---------------------------------------------------------------------------------------------------- plain-language glossary
@@ -40,7 +41,12 @@ GLOSSARY = {
     "RMSE": "Typical miss, with big misses counting extra. Same unit as yield; smaller is better. Always at least as large as MAE.",
     "Baseline": "A simple reference forecast (for example 'same as last year' or the long-run trend). A complex model is only worth using if it beats these.",
     "Replay": "A back-test: for each past year the forecast is made using ONLY earlier years, then compared with what was actually reported.",
-    "Delta_NT": "Negative-transfer check. Below zero means the transfer-learning model beat the simple baselines on past seasons; above zero means it did not.",
+    "Delta_NT": "How much the transfer model's prediction error (RMSE) differs from the best local baseline's error, "
+                "measured on the same past seasons. Negative = the transfer model's error was lower in this evaluation; "
+                "zero = equal; positive = higher. It is a safety check, not proof that transfer learning works in general.",
+    "Donor": "A granary whose historical data is lent to the granary being assessed, to make up for its short record.",
+    "Negative transfer": "When using another granary's data makes the forecast worse instead of better. CTS's safeguard "
+                         "refuses to use transfer in that case and falls back to the local baseline.",
     "Sign-off": "A named Model Validator reviewed the evidence and approved (or rejected) the transfer model for this granary.",
     "Scenario": "A 'what if' year: weather and crop-greenness inputs are shifted to what a dry or wet year looked like in past data. It is an assumption, not a weather forecast.",
 }
@@ -57,6 +63,8 @@ def inject_css():
         """
         <style>
         .acts-badge { display:inline-block; font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+        .cts-status-pill { display:inline-block; font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px; white-space:nowrap; }
+        .cts-status-legend { display:inline-block; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; margin-right:2px; }
         .acts-chip  { display:inline-block; font-size:12px; padding:2px 9px; margin:2px 4px 2px 0; border-radius:8px; background:#EEF2EA; color:#0B2117; border:1px solid #C8D4BC; }
         .acts-hero  { background:#FFFFFF; border:1px solid #C8D4BC; border-left:6px solid #769D18; border-radius:14px; padding:16px 20px; margin:6px 0 14px 0; }
         .acts-hero h2 { margin:0 0 4px 0 !important; padding:0 !important; }
@@ -112,7 +120,7 @@ def warn(text):
 
 
 def simulated_notice(text="Simulated outcome, not an observation. A scenario shows what the model produces under an assumption; it is not a prediction of the weather and not a guaranteed result."):
-    st.markdown(f'<div class="acts-sim"><b>◌ Simulated.</b> {html.escape(text)}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="acts-sim"><b>Simulated.</b> {html.escape(text)}</div>', unsafe_allow_html=True)
 
 
 def legend(items, title=None):
@@ -136,3 +144,40 @@ def kg(x):
         return "not available" if x is None or x != x else f"{x:,.0f} kg/ha"
     except TypeError:
         return "not available"
+
+
+# ---------------------------------------------------------------------------------------------------- annual summary
+NON_CAUSAL = "These patterns occurred together; the data does not show that one caused the others."
+
+
+def annual_summary(year, z):
+    """(title, text) for one year. `z` maps chart labels to distance from the 2017–2025 average in SD."""
+    def place(v):
+        if abs(v) < 0.3:
+            return "close to usual"
+        side = "above" if v > 0 else "below"
+        if abs(v) < 1:
+            return f"slightly {side} usual"
+        return f"far {side} usual" if abs(v) >= 1.75 else f"noticeably {side} usual"
+
+    y = z.get("Reported Yield (kg/ha)")
+    if y is None:
+        return f"{year}: no yield summary", "No reported yield is available for this year."
+    heat = z.get("Mean Temperature")
+    if y <= -1 and heat is not None and heat >= 1:
+        head = "Potential heat stress"
+    else:
+        head = "Lower-yield year" if y <= -1 else "Higher-yield year" if y >= 1 else "Yield within its usual range"
+    text = [f"National paddy yield was {place(y)} ({y:+.1f} standard deviations)."]
+    for key, name in (("Mean Temperature", "Temperature"), ("Annual Rainfall", "Rainfall")):
+        if key in z:
+            text.append(f"{name} was {place(z[key])}.")
+    veg = [z[k] for k in ("Crop Greenness (EVI)", "Crop Greenness (NDVI)") if k in z]
+    if veg:
+        if abs(y) >= 1 and max(map(abs, veg)) < abs(y) / 2:
+            text.append("Crop greenness moved much less than yield, so greenness alone may not capture yield-related stress.")
+        else:
+            text.append("Crop greenness: " + ", ".join(
+                f"{k.split('(')[1][:-1]} {place(z[k])}" for k in ("Crop Greenness (EVI)", "Crop Greenness (NDVI)") if k in z) + ".")
+    text.append(NON_CAUSAL)
+    return f"{year}: {head}", " ".join(text)

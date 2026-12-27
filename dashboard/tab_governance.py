@@ -86,8 +86,8 @@ def render_overview(D):
     n_app, n_loc, n_pend = gov.counts(D.ALL, reg)
     a, b, c, d = st.columns(4)
     a.metric("Granaries", len(D.ALL))
-    b.metric("🟢 Approved Transfer", n_app, help="Granaries whose Detrended Residual Transfer forecast a Model Validator has signed off.")
-    c.metric("🟠 Local Baseline", n_loc, help="Everything else is served by the validated season trend / persistence baseline.")
+    b.metric("✓ Approved Transfer", n_app, help="Granaries whose Detrended Residual Transfer forecast a Model Validator has signed off.")
+    c.metric("i Local Baseline", n_loc, help="Everything else is served by the validated season trend / persistence baseline.")
     d.metric("of which pending review", n_pend, help="No sign-off recorded yet: defaults safely to the local baseline.")
     if reg.get("error"):
         st.warning(reg["error"])
@@ -114,7 +114,7 @@ def _registry_health(D, reg):
         for lab, f in files.items():
             p = D.DATA_DIR / f
             n = len(pd.read_csv(p, usecols=[0])) if p.exists() else None
-            out.append({"Item": lab, "File": f, "Present": "✅" if p.exists() else "❌ missing", "Rows": n})
+            out.append({"Item": lab, "File": f, "Present": "✓ present" if p.exists() else "✗ missing", "Rows": n})
         st.dataframe(pd.DataFrame(out), hide_index=True, width="stretch")
         ents = reg.get("granaries", {})
         last = max((e.get("timestamp", "") for e in ents.values()), default="")
@@ -222,7 +222,10 @@ def render_replay(D):
         ev = ((eff["entry"] or {}).get("evidence") or {}) if eff["serves_transfer"] else {}
         if eff["serves_transfer"]:
             txt = (f"Verdict under CTS's own criteria: a named Validator approved this transfer model after it beat the simple baselines on past seasons "
-                   f"(Delta_NT {ev.get('delta_nt_kg_ha', float('nan')):+.0f} kg/ha over {ev.get('seasons_compared', '?')} seasons). ")
+                   f"(Delta_NT {ev.get('delta_nt_kg_ha', float('nan')):+.0f} kg/ha over {ev.get('seasons_compared', '?')} seasons). "
+                   "Delta_NT measures how much the transfer model's prediction error (RMSE) differed from the best local baseline's error on the same "
+                   "past seasons — negative means the transfer model's error was lower in that evaluation. It does not by itself mean the model beat "
+                   "'same as last year': the comparator is whichever local baseline performed best. ")
             if ev.get("statistically_supported") is False:
                 txt += "With so few seasons the improvement is not statistically supported: read it as 'not worse than the baseline', not as 'proven better'."
         else:
@@ -247,6 +250,10 @@ def render_replay(D):
         st.caption("Replay uses only the past (expanding window). With so few seasons a miss of this size can happen by chance, so read it as the order of magnitude of the error, not a precise accuracy.")
     with st.expander("What do MAE and RMSE mean?"):
         st.markdown(f"- **MAE (average miss):** {explain.term('MAE')}\n- **RMSE (typical miss):** {explain.term('RMSE')}\n- **Baseline:** {explain.term('Baseline')}\n- **Replay:** {explain.term('Replay')}")
+
+    # MADA-01: the descriptive source-granary context (audited data only)
+    from . import mada_context
+    mada_context.render_pm_section()
 
 
 # ------------------------------------------------------------------------------------------------ KPKM Page 3: forecast and what-if scenarios
@@ -410,9 +417,14 @@ def render_signoff(D):
                    "Add it in the strategy sub-tab and train again, or record a rejection to keep the local baseline.")
         cur = gov.effective(wf.target.name, reg)
         st.markdown(f"**Current registry state for {wf.target.name}:** {cur['badge']} ({cur['status']})")
-        who = st.text_input("Validator name", key="so_name")
+        from . import login
+        if login.current_role() == login.ROLE_STEWARD:
+            who = login.session_label()
+            st.markdown(f"**Signed in:** {who}")
+        else:
+            who = st.text_input("Validator name", key="so_name")
         note = st.text_area("Sign-off note", key="so_note", height=70)
-        if st.button("⛔ Reject to local baseline", key="so_reject"):
+        if st.button("✗ Reject to local baseline", key="so_reject"):
             _record(wf, D, wf.target.name, "REJECT", who, note, dict(gate_passed=False, model_key=None, model_label="none run", source=wf.source.name, token=c["token"]))
         _history(reg)
         return
@@ -422,12 +434,12 @@ def render_signoff(D):
     a, b = st.columns(2)
     with a.container(border=True):
         st.markdown("**Criterion 1 · Domain relevance**")
-        st.markdown(("✅ Compatible agro-climatic calendar regime" if r["Criterion 1 domain relevance"] else "❌ Not compatible"))
+        st.markdown(("✓ Compatible agro-climatic calendar regime" if r["Criterion 1 domain relevance"] else "✗ Not compatible"))
         st.caption("The source pool contains no granary flagged by the divergence screen (KETARA, domain AUC 0.93 to 0.97, Northeast Monsoon calendar)." if r["Criterion 1 domain relevance"]
                    else (sg.get("domain_reason") or "A source granary is flagged by the divergence screen."))
     with b.container(border=True):
         st.markdown("**Criterion 2 · Baseline pass (Delta_NT < 0)**")
-        st.markdown(("✅ " if r["Criterion 2 baseline pass"] else "❌ ") + f"Delta_NT = {r['Delta_NT (RMSE)'] * kg:+.0f} kg/ha against {T._lbl(r['Delta_NT baseline'])}")
+        st.markdown(("✓ Pass: " if r["Criterion 2 baseline pass"] else "✗ Not passed: ") + f"Delta_NT = {r['Delta_NT (RMSE)'] * kg:+.0f} kg/ha against {T._lbl(r['Delta_NT baseline'])}")
         cr = r["RMSE vs all baselines (common seasons)"]
         rows = [{"Model": T._lbl(k), "RMSE (kg/ha)": v * kg, "": "← transfer" if k == r["method"] else ("← hardest local baseline" if k == r["Delta_NT baseline"] else "")} for k, v in cr.items()]
         st.dataframe(pd.DataFrame(rows).round(0), hide_index=True, width="stretch")
@@ -443,15 +455,20 @@ def render_signoff(D):
     st.markdown(f"**Current registry state for {tgt}:** {cur['badge']} ({cur['status']})" + (f" · signed off by {cur['entry']['validator']} on {cur['entry']['timestamp'][:10]}" if cur["entry"] else " · no sign-off recorded"))
     with st.container(border=True):
         c1, c2 = st.columns([1, 2])
-        who = c1.text_input("Validator name", key="so_name")
+        from . import login
+        if login.current_role() == login.ROLE_STEWARD:
+            who = login.session_label()
+            c1.markdown(f"**Signed in:** {who}")
+        else:
+            who = c1.text_input("Validator name", key="so_name")
         note = c2.text_area("Sign-off note (evidence reviewed, caveats)", key="so_note", height=90)
         b1, b2, b3 = st.columns(3)
         evidence = dict(gate_passed=gate, model_key=r["method"], model_label=T._lbl(r["method"]), delta_nt=float(r["Delta_NT (RMSE)"]), delta_nt_kg_ha=float(r["Delta_NT (RMSE)"] * kg),
                         baseline=r["Delta_NT baseline"], domain_ok=bool(r["Criterion 1 domain relevance"]), seasons_compared=int(r["seasons compared"]), source=wf.source.name,
                         validation=T.primary_label(c), statistically_supported=bool(r["statistically supported"]), token=c["token"], rmse_common_kg_ha={k: float(v * kg) for k, v in cr.items()})
-        if b1.button("✅ Approve transfer model", key="so_approve", disabled=not gate, type="primary"):
+        if b1.button("✓ Approve transfer model", key="so_approve", disabled=not gate, type="primary"):
             _record(wf, D, tgt, "APPROVE", who, note, evidence)
-        if b2.button("⛔ Reject to local baseline", key="so_reject"):
+        if b2.button("✗ Reject to local baseline", key="so_reject"):
             _record(wf, D, tgt, "REJECT", who, note, evidence)
         if b3.button("↩ Reset to pending review", key="so_reset"):
             gov.clear(tgt)
@@ -464,6 +481,14 @@ def render_signoff(D):
 def _record(wf, D, tgt, decision, who, note, evidence):
     from acts_transfer.publish import build_published
     from . import tab_transfer as T
+    from . import login
+    # a Data Steward's approval never touches the Programme Manager's decision log, and vice versa;
+    # the sign-off gate is recorded only under a signed-in Data Steward (or, for backwards
+    # compatibility when login is disabled, a typed name — but then it is still not automatic)
+    if login.current_user() and login.current_role() != login.ROLE_STEWARD:
+        st.error("Only the Model Validator & Data Steward can record model sign-off decisions. Sign in "
+                 "with a Data Steward account.")
+        return
     if not (who or "").strip():
         st.error("Enter the validator's name: a sign-off is a named, recorded decision.")
         return

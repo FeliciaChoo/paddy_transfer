@@ -104,6 +104,6 @@ def test_map_table_prefers_growth_stage_table():
         _granary_box(at).set_value("IADA Kerian").run()
         assert not at.exception
         t = _text(at)
-        assert "Review a paddy field · IADA Kerian" in t
+        assert "Suggested officer follow-up · IADA Kerian" in t
         assert "Granaries covered" in [m.label for m in at.metric]
         assert "Pending review" not in t and any("Season 1" in m.value for m in at.markdown)

@@ -67,13 +67,22 @@ def render(D):
             "Target date": st.column_config.DateColumn(format="DD MMM YYYY"),
             "Proposed intervention": st.column_config.TextColumn(width="large"),
             "What KPKM will do (next step)": st.column_config.TextColumn(width="large")})
-    by = st.text_input("Updated by (name or unit)", key="trk_by")
+    # who updated the record comes from the authenticated session (dashboard/login.py), never a text field
+    from . import login
+    who = login.session_label() or st.text_input("Updated by (name or unit)", key="trk_by",
+                                                 help="Not signed in: enter your name or unit. With an account, this is filled from your session.")
+    if who:
+        st.caption(f"Updates are saved under the identity: **{who}**")
     if st.button("Save changes", key="trk_save"):
-        b = edited.rename(columns={v: k for k, v in SHOW.items()})
-        n_saved = tracker.save_edits(D.DATA_DIR, view[tracker.COLS], b, by)
-        st.session_state["trk_ver"] = st.session_state.get("trk_ver", 0) + 1
-        st.session_state["trk_saved"] = n_saved
-        st.rerun()
+        if login.current_user() and login.current_role() != login.ROLE_PM:
+            st.error("Only the KPKM Programme Manager can update follow-up records. Sign in with a "
+                     "Programme Manager account.")
+        else:
+            b = edited.rename(columns={v: k for k, v in SHOW.items()})
+            n_saved = tracker.save_edits(D.DATA_DIR, view[tracker.COLS], b, who)
+            st.session_state["trk_ver"] = st.session_state.get("trk_ver", 0) + 1
+            st.session_state["trk_saved"] = n_saved
+            st.rerun()
     if st.session_state.pop("trk_saved", None) is not None:
         st.success("Saved.")
 

@@ -3,14 +3,14 @@
 Everything shown here is computed from CTS's existing data files and rules; no value is invented.
 
 How a granary's status is decided (shown to the user in 'How CTS decides'):
-    ▲ Priority review   reported yield is >= 0.75 SD below the granary's OWN average (the screening threshold CTS already used),
+    ! Priority review   reported yield is >= 0.75 SD below the granary's OWN average (the screening threshold CTS already used),
                         or the latest satellite crop-condition check says 'behind'.
-    ◇ Data to verify
+    i Data to verify
                         less than 45% of satellite windows were clear in the reference year, OR the yield figure jumped 20%+ (rule R08),
-                        OR it shares its yield series with another granary (R09), OR the satellite check says 'ahead' (R03 asks to confirm planting dates),
+                        OR it shares its yield series with another granary, OR the satellite check says 'ahead' (confirm planting dates first),
                         OR no yield figure exists for the year.
-    ✔ Routine monitoring none of the above.
-    ✖ Critical          NOT used: no existing CTS rule supports classifying a granary as critical from this evidence.
+    ✓ Routine monitoring none of the above.
+    ✗ Critical          NOT used: no existing CTS rule supports classifying a granary as critical from this evidence.
 'Priority review' is a prompt to look closer, never a verdict that the crop has failed.
 """
 import html
@@ -26,11 +26,15 @@ from . import bridge, explain
 from .explain import STATUS, badge
 
 Z_FLAG = 0.75          # SD from the granary's own average (same threshold CTS already used in the map screening)
+try:                    # the authoritative R08 jump threshold, from the pipeline that computes the flags
+    from pipeline.prepare_app_data import JUMP_PCT as _JUMP_PCT
+except Exception:       # pipeline not importable in this deployment: fall back to the documented value
+    _JUMP_PCT = 20.0
 OPTICAL_MIN = 0.45     # share of clear-sky satellite windows below which a year is 'limited' (same threshold as before)
 LEVEL_KIND = {"review": "review", "data": "nodata", "routine": "ok"}
 LEVEL_ORDER = {"review": 0, "data": 1, "routine": 2}
 LEVEL_NAME = {"review": "Priority review", "data": "Data to verify", "routine": "Routine monitoring"}
-SHORT_NEXT = {"yield_low": "Check history, ask office", "crop_behind": "Field check (rule R01)", "crop_ahead": "Confirm planting dates",
+SHORT_NEXT = {"yield_low": "Check history, ask office", "crop_behind": "Field check", "crop_ahead": "Confirm planting dates",
               "jump": "Confirm yield counting", "shared": "Request separate yield data", "opt_low": "Treat greenness cautiously",
               "no_yield": "Obtain missing yield", "routine": "Routine monitoring"}
 LEVEL_HELP = {
@@ -123,24 +127,24 @@ def assess(D, year):
             reasons.append(("data", "no_yield", f"No reported yield for {year}.", "Without a yield figure the granary cannot be compared.",
                             "Ask the KPKM statistics unit whether the figure is missing or late."))
         if not np.isnan(z) and z <= -Z_FLAG:
-            reasons.append(("review", "yield_low", f"Reported yield {y:,.0f} kg/ha is {abs(z):.2f} SD below this granary's own {y0}–{y1} average ({mean:,.0f} kg/ha).",
-                            "A yield well below the granary's normal may mean a poor season, or a reporting issue; the figure alone cannot say which.",
-                            "Compare with its history (Page 2), then ask the granary office what happened. Rule-based actions are on Page 4."))
+            reasons.append(("review", "yield_low", f"Reported yield {y:,.0f} kg/ha is noticeably below its usual range, the {y0}–{y1} average ({mean:,.0f} kg/ha).",
+                            f"A yield well below the granary's normal may mean a poor season, or a reporting issue; the figure alone cannot say which.",
+                            "The history charts above show this granary's own reported series; Page 2 adds the replayed forecast and its past accuracy. Then ask the granary office what happened. Rule-based actions are on Page 4."))
         if crop == "behind":
             reasons.append(("review", "crop_behind", "The latest satellite check says crop greenness is behind what is expected for this stage.",
-                            "Behind-schedule growth can reduce yield; the satellite cannot say why (rule R01).",
-                            "Send a field verification team (rule R01, Page 4)."))
+                            "Behind-schedule growth can reduce yield; the satellite cannot say why.",
+                            "Send a field verification team (Page 4)."))
         if crop == "ahead":
             reasons.append(("data", "crop_ahead", "The latest satellite check says crop greenness is ahead of what is expected.",
-                            "Early greenness can come from earlier planting rather than a better crop (rule R03).",
+                            "Early greenness can come from earlier planting rather than a better crop (confirm planting dates and varieties with the granary office before reading early greenness as good news).",
                             "Confirm planting dates with the granary office before treating it as good news."))
         if jump:
             reasons.append(("data", "jump", f"Reported yield changed {chg:+.1f}% on {year - 1}.",
-                            "Year-to-year jumps of 20% or more often come from a change in how yield was counted, not from the crop (rule R08).",
+                            f"Year-to-year jumps of 20% or more often come from a change in how yield was counted, not from the crop (ask how yield was counted before comparing this granary with others).",
                             "Confirm how yield was counted before comparing this granary with others."))
         if shared:
             reasons.append(("data", "shared", f"Reports the same yield series as {shared}.",
-                            "Two granaries with identical figures are not independent evidence (rule R09).",
+                            f"Two granaries with identical figures are not independent evidence (request separate yield reporting if separate decisions are needed).",
                             "Request separate yield reporting if separate decisions are needed."))
         if not np.isnan(o) and o < OPTICAL_MIN:
             reasons.append(("data", "opt_low", f"Only {o:.0%} of satellite windows were clear in {year}.",
@@ -170,24 +174,45 @@ def assess(D, year):
 
 
 def availability_text(r):
-    parts = ["Satellite: n/a" if pd.isna(r.Optical) else (f"Satellite {r.Optical:.0%} clear (limited)" if r.Optical < OPTICAL_MIN else f"Satellite {r.Optical:.0%} clear")]
+    """Plain-English data availability: satellite coverage and yield verification as separate concepts."""
+    parts = ["Satellite data: not available" if pd.isna(r.Optical) else (f"Satellite data available ({r.Optical:.0%} clear; limited)" if r.Optical < OPTICAL_MIN else f"Satellite data available ({r.Optical:.0%} clear)")]
     if pd.isna(r.Yield):
-        parts.append("yield missing")
+        parts.append("yield not reported")
     elif r.Jump:
-        parts.append("yield to verify")
-    return " · ".join(parts)
+        parts.append("yield figures need checking")
+    return "; ".join(parts)
 
 
 def against_avg_text(r):
+    """Plain-English comparison with the granary's usual yield; the exact SD stays in the table tooltip."""
     if pd.isna(r.Yield_z):
         return "n/a"
     pos = "below" if r.Yield_z <= -Z_FLAG else ("above" if r.Yield_z >= Z_FLAG else "near")
-    return f"{r.Yield_z:+.2f} SD ({pos})"
+    return {"below": "Below usual", "above": "Above usual", "near": "Near usual"}[pos]
 
 
 def status_text(level):
-    s = STATUS[LEVEL_KIND[level]]
-    return f"{s['icon']} {LEVEL_NAME[level]}"
+    """The manager-facing label, plain text (used inside dataframes and tooltips, where HTML is not rendered).
+    The dataframe Styler and the HTML badges colour the same labels elsewhere. Presentation only — the
+    internal classification (Level) is unchanged."""
+    return SIMPLE_STATUS[level]
+
+
+# Manager-facing status labels (presentation only; the CTS classification, thresholds and rules are unchanged).
+SIMPLE_STATUS = {"review": "Needs Review", "data": "Check Data First", "routine": "Normal"}
+
+# Suggested follow-up by classification, mapped from the existing screening evidence — investigation and
+# verification first, never a field intervention the evidence has not established.
+SUGGESTED_INTERVENTION = {
+    "routine": "Continue routine yield monitoring; review performance in the next reporting cycle.",
+    "data": "Confirm harvested area and reported production with the granary office; compare reported figures with supporting records before drawing conclusions.",
+    "review": "Review the granary's yield history (Page 2) and request an explanation from the granary authority; investigate possible contributing factors before considering programme interventions.",
+}
+FOLLOW_UP_ROLE = {
+    "routine": "Programme Manager",
+    "data": "Data Steward",
+    "review": "Programme Manager",
+}
 
 
 # ------------------------------------------------------------------------------------------------------------ key findings
@@ -203,43 +228,43 @@ def key_findings(D, t, year):
     f = []
     n_dated, n_cond, as_of, days = satellite_currency(D)
     if days is not None and days > 45:
-        f.append(dict(kind="nodata", title="Satellite crop-condition evidence is out of date",
-                      detail=f"The newest crop-condition check on file is dated {as_of}, about {days} days ago, and only {n_dated} of {n_cond} granaries record an observation date.",
-                      why="Crop-condition readings describe the past, not today's fields.",
-                      nxt="Refresh the satellite extraction before using crop-condition readings to commit resources (rule R07)."))
+        f.append(dict(kind="nodata", title="Satellite crop information is out of date",
+                      detail=f"The newest satellite check on file is dated {as_of}, about {days} days ago, and only {n_dated} of {n_cond} granaries record an observation date.",
+                      why="Satellite readings describe the past, not today's fields.",
+                      nxt="Refresh the satellite data before using these readings to commit resources."))
     low = t[t.Level.eq("review") & t.Yield_z.notna()].sort_values("Yield_z")
     if len(low):
-        names = "; ".join(f"{r.Granary} ({r.Yield_z:+.2f} SD)" for r in low.itertuples())
+        names = "; ".join(f"{r.Granary} (well below usual)" for r in low.itertuples())
         top = t[t.Yield.notna()].sort_values("Yield", ascending=False).iloc[0] if t.Yield.notna().any() else None
         caveat = (f" Note: {top.Granary} has the highest {year} yield nationally but is still below its own average, because its past yields were higher."
                   if top is not None and top.Granary in set(low.Granary) else "")
         f.append(dict(kind="review", title=f"{len(low)} of {len(t)} granaries reported {year} yield well below their own average",
-                      detail=names + ". Measured against each granary's own average, not against other granaries." + caveat,
+                      detail=names + ". Each granary is compared with its own previous years, not with other granaries." + caveat,
                       why="A granary falling short of its own normal is the first place to ask what happened.",
-                      nxt="Open the lowest first. Check its history (Page 2) and rule-based actions (Page 4)."))
+                      nxt="Open the lowest first. Check its history (Page 2) and suggested actions (Page 4)."))
     jumps = t[t.Jump]
     if len(jumps):
         names = "; ".join(f"{r.Granary} ({r.Change_pct:+.1f}%)" for r in jumps.itertuples())
-        f.append(dict(kind="nodata", title=f"{len(jumps)} granaries show a 20%+ yield jump compared with {year - 1}",
+        f.append(dict(kind="nodata", title=f"{len(jumps)} granaries show an unusually large yield increase compared with {year - 1}",
                       detail=names + ".",
-                      why="Jumps this large often reflect a change in how yield was counted rather than the crop (rule R08).",
-                      nxt="Confirm the counting with the granary authority before ranking these granaries or using their outlook."))
+                      why="Changes this large often reflect a change in how yield was counted rather than the crop.",
+                      nxt="Confirm the figures with the granary authority before ranking these granaries or using their forecast."))
     lim = t[t.Optical.notna() & (t.Optical < OPTICAL_MIN)]
     allopt = _optical_by_year(D)
     hist_low = int((allopt.Optical_Valid_Fraction < OPTICAL_MIN).sum()) if len(allopt) else 0
     if len(lim):
-        f.append(dict(kind="nodata", title=f"{len(lim)} granaries had limited satellite visibility in {year}",
+        f.append(dict(kind="nodata", title=f"{len(lim)} granaries had few clear satellite images in {year}",
                       detail="; ".join(f"{r.Granary} ({r.Optical:.0%} clear)" for r in lim.itertuples()) + ".",
                       why="Cloud cover left too few clear images for reliable greenness readings.",
                       nxt="Rely on reported yield for these; treat satellite readings with caution."))
     elif hist_low:
-        f.append(dict(kind="ok", title=f"Satellite visibility was sufficient for every granary in {year}",
-                      detail=f"All granaries had at least {OPTICAL_MIN:.0%} clear-sky coverage. (In earlier years, {hist_low} granary-years fell below this.)",
+        f.append(dict(kind="ok", title=f"Satellite image coverage was sufficient for every granary in {year}",
+                      detail=f"Every granary had at least {OPTICAL_MIN:.0%} clear images. (In earlier years, {hist_low} granary-years fell below this.)",
                       why="Enough clear images make greenness readings more dependable.", nxt="No action needed on coverage."))
     reg = gov.load()
     n_app, n_loc, _ = gov.counts(D.ALL, reg)
-    f.append(dict(kind="nodata" if n_app < len(D.ALL) else "ok", title=f"{n_app} of {len(D.ALL)} granaries {'has' if n_app == 1 else 'have'} a Validator-approved forecast model",
-                  detail=f"The other {n_loc} are served by the validated local baseline (season trend), where the what-if scenarios on Page 3 do not apply.",
+    f.append(dict(kind="nodata" if n_app < len(D.ALL) else "ok", title=f"{n_app} of {len(D.ALL)} granaries {'has' if n_app == 1 else 'have'} a Validator-approved forecast",
+                  detail=f"The other {n_loc} use a simple trend of their own past yields, where the what-if scenarios on Page 3 do not apply.",
                   why="A forecast is only as trustworthy as its sign-off.",
                   nxt="Ask a Model Validator to review the remaining granaries if scenario planning is needed there."))
     ok = t[t.Yield.notna()]
@@ -331,15 +356,17 @@ def status_map(D, t, selected=None, colour_mode="Status", height=460, zoom_to=No
 # ------------------------------------------------------------------------------------------------------------ LEVEL 1
 # National indicator map: the granary polygons coloured by one of six layers (yield, rainfall, temperature, EVI, NDVI,
 # operational screening condition). Missing values are grey and labelled 'no value' — never zero.
-INDICATOR_LAYERS = ["Reported Yield", "Seasonal Rainfall", "Mean Temperature", "Crop Greenness (EVI)", "Crop Greenness (NDVI)", "Operational Screening Condition"]
-_PANEL_COL = {"Reported Yield": "Yield_kg_ha", "Seasonal Rainfall": "Rain_mm", "Mean Temperature": "Mean_Temp_C",
+INDICATOR_LAYERS = ["Reported Yield", "Annual Rainfall", "Mean Temperature", "Crop Greenness (EVI)", "Crop Greenness (NDVI)", "Operational Screening Condition"]
+_PANEL_COL = {"Reported Yield": "Yield_kg_ha", "Annual Rainfall": "Rain_mm", "Mean Temperature": "Mean_Temp_C",
               "Crop Greenness (EVI)": "EVI_mean", "Crop Greenness (NDVI)": "NDVI_mean"}
-_LAYER_UNIT = {"Reported Yield": " kg/ha", "Seasonal Rainfall": " mm", "Mean Temperature": " °C", "Crop Greenness (EVI)": "", "Crop Greenness (NDVI)": ""}
-_LAYER_FMT = {"Reported Yield": "{:,.0f}", "Seasonal Rainfall": "{:,.0f}", "Mean Temperature": "{:.1f}",
+_LAYER_UNIT = {"Reported Yield": " kg/ha", "Annual Rainfall": " mm", "Mean Temperature": " °C", "Crop Greenness (EVI)": "", "Crop Greenness (NDVI)": ""}
+_LAYER_FMT = {"Reported Yield": "{:,.0f}", "Annual Rainfall": "{:,.0f}", "Mean Temperature": "{:.1f}",
               "Crop Greenness (EVI)": "{:.2f}", "Crop Greenness (NDVI)": "{:.2f}"}
+D_MEAN_YIELD_LOOKUP = {}     # set per render from D.MEAN_YIELD (the authoritative per-granary historical baseline)
+
 _LAYER_HELP = {
     "Reported Yield": "The reported annual yield of every granary in the reference year.",
-    "Seasonal Rainfall": "Total seasonal rainfall per granary-year, from the annual panel. Granary-years without a figure are grey.",
+    "Annual Rainfall": "Total rainfall over the calendar year per granary (ERA5 reanalysis, summed from daily values). Granary-years without a figure are grey.",
     "Mean Temperature": "Average temperature per granary-year, from the annual panel. Granary-years without a figure are grey.",
     "Crop Greenness (EVI)": "Peak growing-season greenness (EVI satellite index) per granary-year. Out-of-range values are treated as missing, not zero.",
     "Crop Greenness (NDVI)": "Peak growing-season greenness (NDVI satellite index) per granary-year. Out-of-range values are treated as missing, not zero.",
@@ -347,6 +374,34 @@ _LAYER_HELP = {
 }
 CONDITION_RGB = {"Inspect declining vegetation": [220, 38, 38], "Limited satellite visibility": [139, 149, 165], "Confirm establishment": [234, 179, 8],
                  "Review harvest progress": [126, 34, 206], "Maintain field surveillance": [14, 116, 144], "Routine monitoring": [21, 128, 61]}
+# Review-status wording for the legend, with the operational condition as the secondary explanation.
+# Presentation only: the condition itself and the review level are computed as before (tab_map._derive_condition
+# and portfolio.assess respectively); this map exists so the map legend states which review level each
+# condition corresponds to, in the same vocabulary as the KPI cards.
+CONDITION_TO_LEVEL = {
+    "Inspect declining vegetation": "review",     # yield well below own average, or crop behind
+    "Maintain field surveillance": "data",        # crop ahead: confirm the data first (R03)
+    "Limited satellite visibility": "data",       # too few clear images: confirm before judging
+    "Confirm establishment": "data",              # early window, reading needs confirmation
+    "Review harvest progress": "routine",         # stage-based routine follow-up
+    "Routine monitoring": "routine",              # everything within the usual range
+}
+LEVEL_NAME_OF_CONDITION = {
+    "Inspect declining vegetation": "Needs Review",
+    "Maintain field surveillance": "Check Data First",
+    "Limited satellite visibility": "Check Data First",
+    "Confirm establishment": "Check Data First",
+    "Review harvest progress": "Normal",
+    "Routine monitoring": "Normal",
+}
+CONDITION_LABELS_SHORT = {
+    "Inspect declining vegetation": "inspect declining vegetation",
+    "Maintain field surveillance": "maintain field surveillance",
+    "Limited satellite visibility": "limited satellite visibility",
+    "Confirm establishment": "confirm crop establishment",
+    "Review harvest progress": "review harvest progress",
+    "Routine monitoring": "routine monitoring",
+}
 
 
 def _condition_of(r):
@@ -468,19 +523,30 @@ def _national_indicator_map(D, t, year, layer, selected=None, height=520, key="o
     if pts:
         m.fit_bounds(pts, padding=(40, 40), max_zoom=9)
 
-    # ---- legend (the same fixed legend card the dashboard has always shown)
+    # ---- legend: categories match the selected layer; duplicate max ticks removed; 'No value' shown only
+    # when values are actually missing for this reference year
+    n_missing = int(frame[col].isna().sum()) if col in frame.columns else len(frame)
+    no_value = [(NO_DATA_COLOUR, "No value")] if n_missing > 0 else []
     if layer == "Operational Screening Condition":
-        title = "Operational screening condition"
-        items = [(meta["color"], label) for label, meta in CONDITION_META.items()] + [(NO_DATA_COLOUR, "no value")]
+        title = "Review status"
+        present = set(frame[col].dropna()) if col in frame.columns else set()
+        # Review status first, operational condition as the explanation. The condition does not map 1:1 to the
+        # review level (both derive from the same evidence fields but group differently), so each condition keeps
+        # its own colour and wording; the counts caption below groups by review level, matching the KPI cards.
+        items = [(meta["color"], f"{LEVEL_NAME_OF_CONDITION[label]} — {CONDITION_LABELS_SHORT.get(label, label)}")
+                 for label, meta in CONDITION_META.items()
+                 if not present or label in present] + no_value
     else:
         title = f"{layer} · {year}"
         if lo is None:
-            items = [(NO_DATA_COLOUR, "no value")]
+            items = list(no_value)
         else:
             fmt = spec.get("fmt", "{}")
             unit = spec.get("unit", "")
-            items = [(RAMP[i], f"{fmt.format(lo + (hi - lo) * i / 4)}{unit} – {fmt.format(lo + (hi - lo) * (i + 1) / 4)}{unit}" if i < 4
-                      else fmt.format(hi) + unit) for i in range(5)] + [(NO_DATA_COLOUR, "no value")]
+            # four bands lo–hi split into quarters; the top band ends at hi so no tick repeats the maximum
+            bands = [f"{fmt.format(lo + (hi - lo) * i / 4)}{unit} – {fmt.format(lo + (hi - lo) * (i + 1) / 4)}{unit}" if i < 3
+                     else f"{fmt.format(lo + (hi - lo) * 3 / 4)}{unit} – {fmt.format(hi)}{unit}" for i in range(4)]
+            items = [(RAMP[i], bands[i]) for i in range(4)] + list(no_value)
     rows_ = "".join(f'<div style="margin-bottom:3px;"><span style="background:{c};width:12px;height:12px;display:inline-block;margin-right:7px;border-radius:3px;vertical-align:middle;border:1px solid #666;"></span>{l}</div>'
                     for c, l in [(("#" + c) if not str(c).startswith("#") and len(str(c)) == 6 else c, l) for c, l in items])
     leg = MacroElement()
@@ -495,8 +561,13 @@ def _national_indicator_map(D, t, year, layer, selected=None, height=520, key="o
     tip = str((state or {}).get("last_object_clicked_tooltip") or "")
     hit = next((n for n in sorted(frame.District, key=len, reverse=True) if n in tip), None) if tip else None
     if layer == "Operational Screening Condition":
-        counts = frame[col].value_counts()
-        st.caption(" · ".join(f"{k}: {int(v)}" for k, v in counts.items()))
+        # counts grouped by REVIEW LEVEL (the same grouping as the KPI cards above), so the totals match;
+        # the legend entries keep the operational condition as the secondary explanation
+        level_of = frame[col].map(CONDITION_TO_LEVEL)
+        counts = level_of.value_counts()
+        lvl_names = {"review": "Needs Review", "data": "Check Data First", "routine": "Normal", None: "No value"}
+        st.caption("The map groups granaries by review status (shown with the operational condition as the "
+                   "explanation). " + " · ".join(f"{lvl_names.get(k, str(k))}: {int(v)}" for k, v in counts.items()))
     else:
         n_ok = int(frame[col].notna().sum())
         st.caption(f"{n_ok} of {len(frame)} granaries have a {layer} value for {year}; the rest are grey (no value).")
@@ -506,7 +577,7 @@ def _national_indicator_map(D, t, year, layer, selected=None, height=520, key="o
 def _comparison_table(t, year, sort_by):
     d = t.copy()
     d["_o"] = d.Level.map(LEVEL_ORDER)
-    if sort_by == "Needs attention first":
+    if sort_by == "Needs Review first":
         d = d.sort_values(["_o", "Yield_z"], na_position="last")
     elif sort_by == "Annual yield (low to high)":
         d = d.sort_values("Yield")
@@ -517,21 +588,30 @@ def _comparison_table(t, year, sort_by):
     else:
         d = d.sort_values("Granary")
     d = d.reset_index(drop=True)
+    # Performance metrics only: the suggested intervention/focus is NOT duplicated here — it lives in the
+    # master-detail panel beside the table and on Page 4, so the table stays a comparison table.
     show = pd.DataFrame({
         "Status": d.Level.map(status_text),
         "Granary": d.Granary,
         "State": d.State,
-        f"Annual yield {year} (kg/ha)": d.Yield.round(0),
-        "Vs own average": d.apply(against_avg_text, axis=1),
-        "Recommended attention": d.Next_short,
-        "Data availability": d.apply(availability_text, axis=1),
+        "Yield (kg/ha)": d.Yield.round(0),
+        "Own avg (kg/ha)": d.Granary.map(D_MEAN_YIELD_LOOKUP).round(0) if D_MEAN_YIELD_LOOKUP else np.nan,
+        "Δ vs usual (%)": d.apply(_pct_vs_usual, axis=1),
     })
     return d, show
 
 
+def _pct_vs_usual(r):
+    """((current − own average) / own average) × 100, from the authoritative per-granary baseline; NaN-safe."""
+    mean = D_MEAN_YIELD_LOOKUP.get(r.Granary, np.nan)
+    if pd.isna(r.Yield) or pd.isna(mean) or mean == 0:
+        return np.nan
+    return (r.Yield / mean - 1) * 100
+
+
 def _style_status(show):
     def colour(v):
-        for k, lvl in (("Priority review", "review"), ("Data to verify", "nodata"), ("Routine", "ok")):
+        for k, lvl in (("Needs Review", "review"), ("Check Data First", "nodata"), ("Normal", "ok")):
             if k in str(v):
                 s = STATUS[lvl]
                 return f"background-color:{s['bg']};color:{s['fg']};font-weight:600;"
@@ -540,107 +620,335 @@ def _style_status(show):
 
 
 def render_overview(D):
+    """The Programme Manager's All-Granary Overview, in six sections:
+    KPI strip -> Top Signals -> map -> Priority Follow-Up Summary -> Compare Granary Performance
+    (with filter pills and a master-detail preview) -> single status reference.
+    Every value is computed from the existing screening, governance and satellite-currency functions."""
+    from acts_transfer import governance as gov
+
     explain.page_header(
         "All-Granary Overview",
         "Start here. A one-screen picture of every paddy granary: which are doing as usual, which deserve a closer look, and where the evidence is too thin to judge.",
         "Then: pick a granary to investigate → check the evidence on Pages 1–3 → consider actions on Page 4.")
+    # PM-2: state the difference from the public National Overview (the shared monitoring page)
+    st.caption("This is your investigation view. The **National Overview** (sidebar) stays the shared monitoring "
+               "picture; this page adds the screening detail you need to pick a granary and start an investigation.")
+    global D_MEAN_YIELD_LOOKUP
+    D_MEAN_YIELD_LOOKUP = D.MEAN_YIELD.to_dict() if hasattr(D, "MEAN_YIELD") else {}
     c_year, _c_state = st.columns([1, 3])
     year = year_picker(D, c_year)
     t = t_all = assess(D, year)
     counts = t_all.Level.value_counts()
 
-    # ---- A. national indicators (all computable from existing data)
-    n_g = len(t_all)
+    # ------------------------------------------------ SECTION 1 — KPI strip
+    reg = gov.load()
+    n_app, _n_loc, _n_pend = gov.counts(D.ALL, reg)
     k = st.columns(5)
-    k[0].metric("Granaries covered", n_g, help="Every granary with yield records in CTS.")
-    k[1].metric(f"With {year} yield data", int(t_all.Yield.notna().sum()), help="Granaries with a reported annual yield for the reference year.")
-    k[2].metric("▲ Priority review", int(counts.get("review", 0)), help=LEVEL_HELP["review"])
-    k[3].metric("◇ Data to verify", int(counts.get("data", 0)), help=LEVEL_HELP["data"])
-    k[4].metric("Latest reference year", ref_years(D)[-1], help="The most recent year with reported yield.")
+    k[0].metric("Granaries covered", len(t_all), help="Every granary with yield records in CTS.")
+    k[1].metric("With yield data", int(t_all.Yield.notna().sum()), f"for {year}", delta_color="off",
+                help=f"Granaries with a reported annual yield for {year}.")
+    k[2].metric("Needs Review", int(counts.get("review", 0)), help=LEVEL_HELP["review"])
+    k[3].metric("Check Data First", int(counts.get("data", 0)), help=LEVEL_HELP["data"])
+    k[4].metric("Validator approved", f"{n_app} / {len(D.ALL)}", help=f"Granaries with a Validator-approved forecast model, out of the {len(D.ALL)} in this overview (from the governance registry).")
 
+    # ------------------------------------------------ SECTION 2 — management-oriented attention alerts
+    # Each finding states what happened, why it matters for programme management, and a suggested next step.
+    # Colour-coded labels carry the severity (amber = review recommended, blue = verification needed,
+    # red = information outdated); rule codes (R07/R08) stay in the collapsed technical-basis expander.
+    st.markdown("### What Needs Your Attention?")
+    alerts = []
+    # the below-average finding must track the screening rule it describes (yield_z <= -Z_FLAG), not the overall
+    # review level, which the latest satellite crop check can also trigger for reasons unrelated to yield.
+    low = t_all[t_all.Yield_z.notna() & (t_all.Yield_z <= -Z_FLAG)]
+    if len(low):
+        alerts.append(("#D97706", "#FEF3C7", "#78350F", "Review recommended",
+                       f"{len(low)} of {len(t_all)} granaries recorded yields below their historical averages.",
+                       "These granaries recorded lower yields compared with their own previous performance and may "
+                       "require closer monitoring.",
+                       "Review their production records and investigate possible reasons for the lower yields."))
+    jumps = t_all[t_all.Jump]
+    if len(jumps):
+        n = len(jumps)
+        alerts.append(("#2563EB", "#DBEAFE", "#1E3A8A", "Verification needed",
+                       f"{n} granar{'ies' if n != 1 else 'y'} recorded yield increase{'s' if n != 1 else ''} of "
+                       f"{_JUMP_PCT:.0f}% or more compared with the previous year.",
+                       f"These granaries recorded substantial increases compared with the previous year: "
+                       f"{', '.join(jumps.Granary)}.",
+                       "Verify the reported production figures and calculation methodology before using the increases "
+                       "to assess programme performance."))
     n_dated, n_cond, as_of, days = satellite_currency(D)
     if days is not None and days > 45:
-        explain.warn(f"Satellite crop-condition readings are historical: the newest on file is dated {as_of} (about {days} days ago; only {n_dated} of {n_cond} granaries record a date). "
-                     "Yield figures are unaffected. Refresh the satellite data before acting on crop-condition readings.")
-    explain.wwsn(
-        what=f"Each row is one granary for {year}; every granary is always shown. 'Status' is a screening result from existing CTS rules (see 'How CTS decides' at the bottom), not a diagnosis.",
-        why="Programme resources are limited. A single comparison shows where a closer look is most worthwhile.",
-        so_what="Priority review means 'look here first'. Data to verify means 'confirm the figures before judging'. Routine means nothing stands out.",
-        next_="Read the key findings, then open the granary you want to investigate.", card=True)
+        as_of_txt = pd.Timestamp(as_of).strftime("%d %B %Y") if isinstance(as_of, str) else str(as_of)
+        alerts.append(("#B91C1C", "#FEE2E2", "#7F1D1D", "Information outdated",
+                       "Satellite information needs updating.",
+                       f"The latest available satellite information is dated {as_of_txt}, and only {n_dated} of "
+                       f"{n_cond} granaries have dated satellite information. The available information may not "
+                       "reflect current crop conditions.",
+                       "Obtain updated information before using satellite observations to assess current field "
+                       "conditions."))
+    if alerts:
+        cols = st.columns(len(alerts))
+        for col, (border, bg, fg, label, headline, why, action) in zip(cols, alerts):
+            col.markdown(f'<div style="background:#FFFFFF;border:1px solid #C8D4BC;border-left:4px solid {border};'
+                         f'border-radius:10px;padding:10px 12px;height:100%;">'
+                         f'<div style="margin-bottom:4px;"><span style="background:{bg};color:{fg};border:1px solid {border};'
+                         f'border-radius:999px;padding:1px 10px;font-size:11.5px;font-weight:700;">{html.escape(label)}</span></div>'
+                         f'<div style="font-size:13.5px;font-weight:700;color:#0B2117;line-height:1.35;">{html.escape(headline)}</div>'
+                         f'<div style="font-size:12.5px;color:#2B3A31;margin-top:5px;line-height:1.45;">{html.escape(why)}</div>'
+                         f'<div style="font-size:12.5px;color:#43544B;margin-top:5px;line-height:1.45;">'
+                         f'<b>Suggested action:</b> {html.escape(action)}</div></div>',
+                         unsafe_allow_html=True)
+        with st.expander("Technical basis for these alerts", expanded=False):
+            st.caption(
+                f"Below-average finding: yield is noticeably below the granary's own {int(D.yh.Year.min())}–"
+                f"{int(D.yh.Year.max())} average (the screening rule behind 'Needs Review'). Yield-increase "
+                f"finding: a year-on-year change of {_JUMP_PCT:.0f}% or more (confirm how yield was "
+                f"counted). Satellite finding: the newest dated observation is {as_of} ({days} days old; {n_dated} of "
+                f"{n_cond} granaries dated). Thresholds and calculations are unchanged; see 'How CTS "
+                "decides each review status' at the bottom of this page.")
 
-    # ---- D. key findings
-    st.markdown("### Key findings")
-    fs = key_findings(D, t_all, year)
-    cols = st.columns(2, gap="medium")
-    fs = sorted(fs, key=lambda f: {"review": 0, "nodata": 1, "ok": 2}[f["kind"]])
-    for i, f in enumerate(fs):
-        _finding_card(cols[i % 2], f)
-
-    # ---- B. comparison table
-    st.markdown("### Compare all granaries")
-    st.caption("Click a column heading to sort, or click a row's left edge to select it. Each granary is compared with its own history, because paddy schemes differ.")
-    sort_by = st.selectbox("Sort by", ["Needs attention first", "Annual yield (low to high)", "Annual yield (high to low)", "State", "Granary name"], key="ov_sort")
-    d, show = _comparison_table(t, year, sort_by)
-    ev = st.dataframe(_style_status(show), hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row", key="ov_table",
-                      column_config={"Status": st.column_config.TextColumn(width=140), "Granary": st.column_config.TextColumn(width=185), "State": st.column_config.TextColumn(width=105),
-                                     f"Annual yield {year} (kg/ha)": st.column_config.NumberColumn("Yield (kg/ha)", format="%d", width=85, help=f"Reported annual yield, {year}"),
-                                     "Vs own average": st.column_config.TextColumn(width=110, help="Yield compared with this granary's own average, in standard deviations (SD). " + explain.term("SD")),
-                                     "Recommended attention": st.column_config.TextColumn(width=175, help="Short next step. The full explanation is in the granary investigation (Page 1) and the action plan (Page 4)."),
-                                     "Data availability": st.column_config.TextColumn(width=150, help="Share of clear-sky satellite windows in the year, and whether the yield figure needs checking.")})
-    rows = ev.selection.rows if ev and getattr(ev, "selection", None) else []
-    names = list(d.Granary)
-    clicked_row = names[rows[0]] if rows and rows[0] < len(names) else None
-    if clicked_row and clicked_row != st.session_state.get("_ov_last_row"):          # a new row click drives the picker; later manual picks are respected
-        st.session_state["ov_pick"] = clicked_row
-    st.session_state["_ov_last_row"] = clicked_row
-    if st.session_state.get("ov_pick") not in names:
-        st.session_state["ov_pick"] = st.session_state.get("granary") if st.session_state.get("granary") in names else names[0]
-    c1, c2 = st.columns([2, 1])
-    pick = c1.selectbox("Granary to investigate", names, key="ov_pick",
-                        help="Choosing a granary here does not change anything else until you press the button.")
-    c2.write("")
-    c2.button(f"Investigate {pick} →", key="ov_go", type="primary", width="stretch", on_click=open_granary, args=(pick, 0))
-
-    # ---- C. map: all granaries, coloured by one of six layers
-    st.markdown("### Where the granaries are")
-    explain.wwsn(what=f"Every granary across Peninsular Malaysia at once, coloured by the chosen layer. All six layers use actual data for {year}; granaries without a value are grey, never zero.",
-                 why="A national view shows whether a condition is clustered in one region or spread across the country, before you open an individual granary.",
-                 so_what="Colour similarity is not proof of a shared cause; neighbouring granaries may share weather but differ in management.",
-                 next_="Pick a layer, click a granary, then press 'Investigate' below the table.")
-    colour_mode = st.radio("Colour map by", INDICATOR_LAYERS, horizontal=True, key="ov_colour",
-                           help=" · ".join(f"{l}: {_LAYER_HELP[l]}" for l in INDICATOR_LAYERS))
-    if colour_mode in ("Crop Greenness (EVI)", "Crop Greenness (NDVI)"):
+    # ------------------------------------------------ SECTION 3 — where the granaries are
+    st.markdown("### Where the Granaries Are")
+    st.caption(f"See where the {len(t_all)} paddy granaries are located across Peninsular Malaysia. "
+               "Select a granary to explore its yield history and supporting information.")
+    with st.expander("How to read this map", expanded=False):
+        st.markdown(
+            "**What is drawn.** Each shaded shape is one granary's administrative district boundary; the dot at its "
+            "centre marks the granary itself. A black outline highlights the granary currently selected in the sidebar. "
+            "The pale grey shapes underneath are the states — they are context, not granaries.\n\n"
+            f"**What the colours mean.** With 'Colour map by' set to Review Status (the default), the fill is the "
+            f"{year} screening result: red = Needs Review (yield well below the granary's own average, or the "
+            "latest satellite check says the crop is behind — 'inspect declining vegetation'), blue = Check Data First "
+            "(confirm the reported data first — crop ahead of schedule or few clear satellite images), "
+            "green = Normal (routine monitoring). The legend lists each entry with its review status and the "
+            "operational condition behind it; the counts line under the map groups them by review status, the same "
+            "grouping as the cards above. Switch the toggle to a numeric layer (e.g. Reported Yield) and the fills become "
+            "a dark-to-bright scale of that year's values — the map legend (bottom-left) always lists the exact "
+            "colour bands in the layer's own units.\n\n"
+            "**Grey fill means no value.** A granary with no reported value for that year is grey: missing data, "
+            "never a zero reading. The same applies to greenness layers, where values outside the satellite index's "
+            "physical 0–1 range are treated as missing.\n\n"
+            "**How to investigate.** Hover any granary for its name and the layer's value; click it to select it here "
+            "and in the sidebar. Use the layer switch (top-right) between street map and satellite imagery. To find "
+            "which granaries need attention: read the amber ones first, then the grey ones — the Priority Follow-Up "
+            "Summary below lists exactly which granaries are in each group.")
+    # Review Status first and default: the operational view; other layers available in the same toggle
+    # Review Status first and default; 'Operational Screening Condition' is the same layer under its technical
+    # name, so it is not offered twice — the five indicator layers complete the toggle.
+    layer_options = ["Review Status"] + [l for l in INDICATOR_LAYERS if l not in ("Review Status", "Operational Screening Condition")]
+    colour_mode = st.radio("Colour map by", layer_options, horizontal=True, key="ov_colour", index=0,
+                           help="Review Status: the screening result (Needs Review / Check Data First / Normal). Other layers: the reference-year value; grey = no value.")
+    map_layer = "Operational Screening Condition" if colour_mode == "Review Status" else colour_mode
+    if map_layer in ("Crop Greenness (EVI)", "Crop Greenness (NDVI)"):
         explain.note("Greenness values outside the physical 0–1 range of the satellite index are treated as missing (grey), not zero. "
                      "The value is the peak growing-season greenness of the granary-year, not a current snapshot.")
-    elif colour_mode == "Reported Yield":
+    elif map_layer == "Reported Yield":
         explain.note(f"The reference-year ({year}) reported yield. Grey = not reported, which is missing data, not a zero yield.")
-    hit = _national_indicator_map(D, t, year, colour_mode, selected=st.session_state.get("granary"))
+    hit = _national_indicator_map(D, t, year, map_layer, selected=st.session_state.get("granary"))
     from .ui import apply_map_click
     apply_map_click(hit, "overview_map")
 
-    with st.expander("How CTS decides each status (and what it does not do)"):
+    # ------------------------------------------------ SECTION 4 — priority follow-up summary
+    st.markdown("### Priority Follow-Up Summary")
+    fs = key_findings(D, t_all, year)
+    _render_followup_summary(t_all, fs)
+    st.caption("Follow the existing status order: Needs Review first, then Check Data First, then Normal.")
+    _render_followup_entry_point(D, t_all)
+    # the non-status findings (coverage, model approval, yield range) in one compact line each
+    for f in fs:
+        if f["kind"] == "ok" or f["title"].startswith(("Satellite image coverage", "Satellite check", f"{n_app} of")):
+            st.caption(f'{f["title"]}. {f["why"]}')
+
+    # ------------------------------------------------ SECTION 5 — compare granary performance
+    st.markdown("### Compare Granary Performance")
+    st.caption(f"Compare the {year} yield of each granary against its own average. Select a row to see the "
+               "suggested intervention and triggering rules for that granary in the panel on the right.")
+    pill = st.radio("Show", ["All", "Needs Review", "Check Data First", "Normal"], horizontal=True, key="ov_filter",
+                    help="Filters the rows shown. It never changes the status itself — that is calculated by the review rules.")
+    d, show = _comparison_table(t, year, "Needs Review first")
+    if pill == "Needs Review":
+        d, show = d[d.Level.eq("review")].reset_index(drop=True), show[d.Level.eq("review")].reset_index(drop=True)
+    elif pill == "Check Data First":
+        d, show = d[d.Level.eq("data")].reset_index(drop=True), show[d.Level.eq("data")].reset_index(drop=True)
+    elif pill == "Normal":
+        d, show = d[d.Level.eq("routine")].reset_index(drop=True), show[d.Level.eq("routine")].reset_index(drop=True)
+    if len(d) == 0:
+        st.info(f"No granaries are in the '{pill}' group for {year}.")
+    else:
+        tc, pc = st.columns([3, 2], gap="large")
+        with tc:
+            ev = st.dataframe(_style_status(show), hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row", key="ov_table",
+                              column_config={"Status": st.column_config.TextColumn(width=140, help="An initial review result, not a diagnosis. Normal = within the granary's usual range. Check Data First = confirm the reported data first. Needs Review = look here first."),
+                                             "Granary": st.column_config.TextColumn(width=185),
+                                             "State": st.column_config.TextColumn(width=105),
+                                             "Yield (kg/ha)": st.column_config.NumberColumn(format="%d", width=95, help=f"Reported annual yield, {year}"),
+                                             "Own avg (kg/ha)": st.column_config.NumberColumn(format="%d", width=95, help="The granary's own average over all its reported years (its historical baseline)."),
+                                             "Δ vs usual (%)": st.column_config.NumberColumn(format="%+.1f", width=95, help="((current yield − own average) / own average) × 100. Negative = below the granary's own usual level."),
+                                             "Suggested follow-up": st.column_config.TextColumn(width=160, help="The short next step from the review rule, shown in the detail panel on the right — kept out of the table itself so the comparison stays compact.")})
+        rows = ev.selection.rows if ev and getattr(ev, "selection", None) else []
+        names = list(d.Granary)
+        clicked_row = names[rows[0]] if rows and rows[0] < len(names) else None
+        if clicked_row and clicked_row != st.session_state.get("_ov_last_row"):
+            st.session_state["ov_pick"] = clicked_row
+        st.session_state["_ov_last_row"] = clicked_row
+        if st.session_state.get("ov_pick") not in names:
+            st.session_state["ov_pick"] = st.session_state.get("granary") if st.session_state.get("granary") in names else names[0]
+        pick = st.session_state["ov_pick"]
+        with pc:
+            _render_master_detail(D, t_all, pick, year)
+
+    # ------------------------------------------------ SECTION 6 — single status reference
+    # Colour-coded status pills (wording + colour, no symbol characters); the rules themselves are unchanged.
+    def _pill(lvl):
+        s = STATUS[lvl]
+        return (f'<span class="cts-status-legend" style="background:{s["bg"]};color:{s["fg"]};'
+                f'border:1px solid {s["border"]};">{html.escape(s["label"].replace("Priority review", "Needs Review"))}</span>')
+    st.markdown(
+        f'Status precedence: {_pill("review")} needs attention &nbsp;→&nbsp; {_pill("nodata")} verify figures '
+        f'&nbsp;→&nbsp; {_pill("ok")} normal. <span style="font-size:12px;color:#6B7280;">'
+        f'Critical is not used: no CTS rule supports it.</span>',
+        unsafe_allow_html=True)
+    with st.expander("How CTS decides each review status", expanded=False):
         st.markdown(
-            f"- **▲ Priority review**: reported yield is at least {Z_FLAG} SD below the granary's **own** average, or the latest satellite crop-condition check says *behind*.\n"
-            f"- **◇ Data to verify**: fewer than {OPTICAL_MIN:.0%} of satellite windows were clear in the year, or the yield figure jumped 20%+ on the previous year (rule R08), "
-            "or two granaries share one yield series (R09), or the satellite check says *ahead* (R03 asks to confirm planting dates), or no yield was reported.\n"
-            "- **✔ Routine monitoring**: none of the above.\n"
-            "- **✖ Critical** is **not used**: no existing CTS rule supports calling a granary critical from this evidence.\n\n"
-            "Status is shown in this order of precedence: Priority review, then Data to verify, then Routine. All thresholds are the screening thresholds already in CTS. "
-            "The status never says a crop has failed. It says where to look first. The satellite check applies only to the latest year; earlier years use yield and satellite coverage only.")
+            f"- **{_pill('review')} Needs Review**: reported yield is well below the granary's **own** average from previous years, or the latest satellite check says the crop is *behind* schedule.\n"
+            f"- **{_pill('nodata')} Check Data First**: fewer than {OPTICAL_MIN:.0%} clear satellite images in the year, or a yield jump of {_JUMP_PCT:.0f}%+ on the previous year, "
+            "or two granaries share one yield series, or the satellite check says *ahead* (confirm planting dates first), or no yield was reported.\n"
+            f"- **{_pill('ok')} Normal**: none of the above.\n"
+            f"- **Critical is not used**: no existing CTS rule supports calling a granary critical from this evidence.\n\n"
+            "The status never says a crop has failed. It says where to look first. The satellite check applies only to the latest year; "
+            "earlier years use yield and satellite coverage only.",
+            unsafe_allow_html=True)
+
+    # the rule glossary, generated from the same rules table Page 4 applies (never a second definition source)
+    from . import bridge as _bridge
+    irules = getattr(D, "irules", None)
+    if irules is not None and len(irules):
+        _bridge.render_rule_glossary(irules)
+
+
+def _render_followup_summary(t, fs):
+    """Three grouped status cards from the existing review results — no new status, no recalculation.
+    Colour (top border + label colour) carries the status; no symbol characters."""
+    groups = [("review", "Needs Review", "#D97706", "#FEF3C7", "#78350F",
+               "Yield is well below the granary's own average, or the latest satellite check says the crop is behind. Look here first."),
+              ("data", "Check Data First", "#6B7280", "#E5E7EB", "#1F2937",
+               "The evidence needs confirming before judging: a large yield jump, shared figures, few clear images, or an 'ahead' reading."),
+              ("routine", "Normal", "#15803D", "#E6F4EA", "#14532D",
+               "Nothing in the current evidence calls for extra attention. Keep the normal monitoring round.")]
+    cols = st.columns(3)
+    for col, (level, label, colour, bg, fg, why) in zip(cols, groups):
+        sub = t[t.Level.eq(level)]
+        names = ", ".join(sub.Granary) if len(sub) else "none"
+        col.markdown(f'<div style="background:#FFFFFF;border:1px solid #C8D4BC;border-top:4px solid {colour};'
+                     f'border-radius:10px;padding:9px 12px;height:100%;">'
+                     f'<div style="font-size:12px;font-weight:700;"><span style="background:{bg};color:{fg};'
+                     f'border:1px solid {colour};border-radius:999px;padding:1px 9px;">{html.escape(label)}</span>'
+                     f'&nbsp;· {len(sub)}</div>'
+                     f'<div style="font-size:12.5px;color:#2B3A31;margin-top:3px;">{html.escape(names)}</div>'
+                     f'<div style="font-size:12px;color:#6B7280;margin-top:4px;line-height:1.4;">{html.escape(why)}</div></div>',
+                     unsafe_allow_html=True)
+
+
+def _render_followup_entry_point(D, t):
+    """The bridge from the Follow-Up Summary to Page 4 (Officer Review and Action): a concise line of REAL
+    counts from the existing decision tracker, plus one button that navigates using the existing Page 4
+    routing (open_granary(g, 3)). No new workflow, no fabricated statistics — counts are 0 when the
+    tracker is empty, and that is stated plainly."""
+    from . import tracker as _tracker
+    try:
+        cur = _tracker.current(_tracker.load(D.DATA_DIR))
+    except Exception:
+        cur = pd.DataFrame()
+    n_open = 0
+    n_done = 0
+    if cur is not None and len(cur) and "status" in cur.columns and "key" in cur.columns:
+        items = cur[cur.key != _tracker.OVERALL]
+        if len(items):
+            n_done = int(items.status.isin(["Done", "Dropped"]).sum())
+            n_open = int(len(items) - n_done)
+    if n_open or n_done:
+        counts_txt = (f"Recorded follow-ups in the decision tracker: **{n_open} outstanding**"
+                      + (f", {n_done} completed" if n_done else "") + ".")
+    else:
+        counts_txt = "No follow-up decisions have been recorded in the decision tracker yet."
+    left, right = st.columns([3, 1], vertical_alignment="center")
+    left.markdown(
+        counts_txt + " Page 4 (Officer Review and Action) is where suggested actions are verified, decided "
+        "and recorded — this summary is the overview and entry point.",
+        unsafe_allow_html=False)
+    def _deep_link(g_, page_):
+        # PM-4: arriving via 'Go to Follow-up Review' opens the decision-log section on Page 4
+        # directly instead of leaving it behind the 'Open the decision log…' button
+        st.session_state["advisory_auto_open"] = True
+        open_granary(g_, page_)
+    right.button("Go to Follow-up Review", key="ov_to_p4", type="primary", width="stretch",
+                 on_click=_deep_link, args=(st.session_state.get("granary", t.Granary.iloc[0]), 3))
+
+
+def _render_master_detail(D, t, g, year):
+    """The detail preview for the selected granary: status, figures, triggering rule and the full suggested
+    intervention — never truncated. Reuses the existing screening reasons and intervention rules."""
+    from . import bridge
+    if g not in set(t.Granary):
+        st.info("Select a granary in the table to see its details.")
+        return
+    r = t[t.Granary == g].iloc[0]
+    mean = float(D.MEAN_YIELD[g]) if g in D.MEAN_YIELD.index else np.nan
+    with st.container(border=True):
+        st.markdown(f"**{html.escape(g)}** · {html.escape(r.State)} · reference year {year}")
+        st.markdown(f"{badge(LEVEL_KIND[r.Level], SIMPLE_STATUS[r.Level])}", unsafe_allow_html=True)
+        m = st.columns(3)
+        m[0].metric(f"Yield {year}", "n/a" if pd.isna(r.Yield) else f"{r.Yield:,.0f} kg/ha")
+        m[1].metric("Own average", "n/a" if np.isnan(mean) else f"{mean:,.0f} kg/ha",
+                    help="The granary's average over all its reported years.")
+        m[2].metric("Δ vs usual", "n/a" if pd.isna(r.Yield) or np.isnan(mean) or mean == 0 else f"{(r.Yield / mean - 1) * 100:+.1f}%",
+                    delta_color="off", delta_arrow="off", help="((current − own average) / own average) × 100.")
+        if r.Reasons:
+            st.markdown("**Triggering review rules:**")
+            for x in r.Reasons:
+                st.caption(f"- {html.escape(x[2])}")
+        else:
+            st.caption("No review rule triggered; the granary is in normal monitoring.")
+        case = bridge.build_case(D, g)
+        acts = bridge.interventions(case, D.irules)
+        if acts:
+            st.markdown("**Suggested intervention:**")
+            for a in acts:
+                st.caption(f"- {html.escape(str(a[0]))} (who: {html.escape(str(a[1]))}; when: {html.escape(str(a[2]))})")
+            st.caption("Draft rules — not yet approved by KPKM; confirm the field condition first.")
+        else:
+            st.caption("No intervention rule is triggered by the current evidence.")
+        st.button(f"Investigate {g} →", key="ov_go", type="primary", width="stretch", on_click=open_granary, args=(g, 0))
 
 
 # ------------------------------------------------------------------------------------------------------------ LEVEL 2
+def _go_national_overview():
+    """Route back to the shared public National Overview (kept as a function so both in-page
+    buttons and the banner can use it — one definition, one meaning)."""
+    import streamlit as st
+    st.session_state["nav_mode"] = "Overview · National Yield & Health"
+    st.session_state["scroll_top"] = True
+    st.rerun()
+
+
 def render_granary_banner(D, page_note=None):
     """Always tells the user which granary they are investigating, and offers the way back to the overview."""
     g = st.session_state["granary"]
     year = ref_year(D)
     t = assess(D, year)
     r = t[t.Granary == g].iloc[0]
+    # PM-5: the model the pages will serve (approved transfer model or local baseline) is part of
+    # the banner, so the manager knows the evidence basis BEFORE the scenario page reveals it
+    eff = gov.effective(g, gov.load())
+    model_note = ("forecast served: approved transfer model" if eff["serves_transfer"]
+                  else "forecast served: local baseline (no approved transfer model)")
     left, right = st.columns([5, 1.4], vertical_alignment="center")
     left.markdown(f'<div class="acts-where">Investigating: <b>{html.escape(g)}</b> · {html.escape(r.State)} · Reference year <b>{year}</b> &nbsp; '
-                  f'{badge(LEVEL_KIND[r.Level], LEVEL_NAME[r.Level])}'
+                  f'{badge(LEVEL_KIND[r.Level], LEVEL_NAME[r.Level])} &nbsp; <span style="opacity:.8;font-size:12.5px;">{model_note}</span>'
                   + (f'<span style="opacity:.8;font-size:12.5px;"> &nbsp; {html.escape(page_note)}</span>' if page_note else "") + '</div>', unsafe_allow_html=True)
-    right.button("← All-granary overview", key=f"back_ov_{st.session_state.get('kpkm_page_idx')}", on_click=go_overview, width="stretch")
+    c_back, c_nat = right.columns(2)
+    c_back.button("← All-granary overview", key=f"back_ov_{st.session_state.get('kpkm_page_idx')}", on_click=go_overview, width="stretch")
+    c_nat.button("← National Overview", key=f"back_nat_{st.session_state.get('kpkm_page_idx')}", on_click=_go_national_overview, width="stretch")
 
 
 def _history_chart(D, g, year):
@@ -697,7 +1005,8 @@ def render_granary_profile(D):
         a = st.columns(2)
         a[0].metric(f"Clear-sky coverage {year}", "n/a" if pd.isna(r.Optical) else f"{r.Optical:.0%}", help=explain.term("Clear-sky coverage"))
         a[1].metric("Satellite visibility", "n/a" if pd.isna(r.Optical) else ("Limited" if r.Optical < OPTICAL_MIN else "Good"),
-                    f"limited below {OPTICAL_MIN:.0%}", delta_color="off", delta_arrow="off")
+                    f"limited below {OPTICAL_MIN:.0%}", delta_color="off", delta_arrow="off",
+                    help="Clear-sky coverage is a yearly aggregate: the share of the year's 10-day satellite windows that were free of heavy cloud. It says the satellite could SEE the fields often in the reference year — it is not proof that a dated, usable NDVI reading exists.")
         fig = _coverage_chart(D, g, year)
         if fig is not None:
             st.plotly_chart(fig, width="stretch", key="prof_cov")
@@ -706,14 +1015,19 @@ def render_granary_profile(D):
         if not has(r.Crop):
             st.markdown(f"Crop-condition check: **not available for {year}**. The satellite check on file describes one snapshot near the end of {D.LAST_YEAR}; it is not applied to other years.")
         else:
-            when = f"as of {r.Crop_date}" if has(r.Crop_date) else "observation date not recorded"
-            st.markdown(f"Crop-condition check: **{CROP_TEXT.get(r.Crop, r.Crop)}** ({when}).")
+            when = f"as of {r.Crop_date}" if has(r.Crop_date) else "(observation date not recorded — treat with caution)"
+            st.markdown(f"Crop-condition check: **{CROP_TEXT.get(r.Crop, r.Crop)}** ({when})."
+                        + ("" if has(r.Crop_date) else " The status exists in the source record, but without its observation date it cannot be confirmed as current."))
         if pd.notna(r.NDVI):
             st.markdown(f"Latest NDVI: **{r.NDVI:.2f}**. {explain.term('NDVI')} Compare with earlier observations for the same crop stage before judging.")
         else:
             st.markdown("Latest NDVI: **not available** for this granary (no reading on file). This is missing data, not a low reading.")
+        st.caption(f"NDVI history on this page comes from ANNUAL peak-greenness composites ({g}'s best greenness per year), which always exist for the panel years. "
+                   "The dated field-level observation above is a different, more recent data product; it is missing here, so no current crop-condition conclusion is drawn from the history.")
 
     st.markdown("**4 · What CTS found, why it matters, and what to consider**")
+    st.caption("The findings summarised at the top of this page, with what they mean and what to do next. "
+               "The wording is the same; it is repeated here so the four-part investigation reads as a whole.")
     if r.Reasons:
         for x in r.Reasons:
             with st.container(border=True):
@@ -721,6 +1035,6 @@ def render_granary_profile(D):
                 st.caption(f"**Why it matters:** {x[3]}")
                 st.caption(f"**Consider next:** {x[4]}")
     else:
-        st.success(f"✔ Nothing in the current evidence for {g} calls for extra attention in {year}. Keep the normal monitoring round.")
+        st.success(f"Nothing in the current evidence for {g} calls for extra attention in {year}. Keep the normal monitoring round.")
     st.caption(f"Forecast source for this granary: **{r.Forecast_source}**. Full rule-based action list, evidence and decision log: Page 4.")
     st.button("See suggested actions for this granary (Page 4) →", key="prof_to_p4", on_click=open_granary, args=(g, 3))

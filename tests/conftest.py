@@ -16,6 +16,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+# The whole pre-existing suite renders the app with pre-set session state and no account. The login
+# gate (dashboard/login.py) is therefore off by default in tests; the login and persistence tests
+# (tests/test_login_persistence.py) clear this variable to exercise the real gate.
+os.environ.setdefault("CTS_LOGIN_DISABLED", "1")
 SLOW_NAMES = {"test_no_granary_gets_an_absurd_forecast_error_in_the_automl_step"}
 _STATE = {}
 

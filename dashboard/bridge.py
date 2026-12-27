@@ -51,7 +51,7 @@ DEFAULT_RULES = [
      "Granary authority", "Within 2 weeks",
      "A falling NDVI trend during the growth stages is not the normal pattern; the cause is unknown.", "DRAFT", "W3,M3"],
     ["R07", 1, "any", "any", "any", "stale", "any",
-     "Refresh the satellite extraction (use a later --end-year) before acting on this granary; the data describes the past, not today.",
+     "Ask the KPKM data team to refresh the satellite extraction so it covers the latest available season, before acting on this granary; the current data describes the past, not today.",
      "KPKM data team", "Before any resource decision",
      "The newest satellite observation is {stale_days} days old ({as_of}).", "DRAFT", ""],
     ["R08", 2, "any", "any", "any", "yield_jump", "any",
@@ -114,6 +114,32 @@ DEFAULT_RULES = [
 
 def default_rules():
     return pd.DataFrame(DEFAULT_RULES, columns=RULE_COLS)
+
+
+def rule_glossary(rules):
+    """(rule_id, plain-language meaning) for every rule, generated from the authoritative rules table
+    (data/intervention_rules.csv via D.irules). The meaning line is the rule's own action sentence — no
+    second rule-definition source is created, so the glossary can never drift from the rules actually applied."""
+    out = []
+    for _, r in rules.iterrows():
+        action = str(r["action"]).split(".")[0].strip().rstrip(",")
+        out.append((str(r["rule_id"]), action))
+    return out
+
+
+def render_rule_glossary(rules):
+    """The collapsed 'review rules used on this page' expander, from the live rules table."""
+    import streamlit as st
+    entries = rule_glossary(rules)
+    if not entries:
+        return
+    with st.expander(f"The review rules used on this page ({entries[0][0]}–{entries[-1][0]})", expanded=False):
+        st.caption("Every suggested action comes from one of these written intervention rules. The wording is the "
+                   "rule's own action sentence; the full conditions and sources are on Page 4's action cards. "
+                   "All rules are currently DRAFT (not yet approved by KPKM).")
+        for rid, meaning in entries:
+            label = "Data-check flag (20%+ jump)" if rid == "R08" else rid
+            st.markdown(f"**{label}** — {meaning}.")
 
 
 def ensure_rules_file(data_dir):
@@ -375,8 +401,8 @@ def evidence(D, case):
     x = case.get("ctx")
     if x:
         ev.append(("E10", f"Weather and soil over the last 3 decades before {case.get('as_of', 'the data end')}: daily maximum temperature "
-                          f"{x['max_temp']:.1f} C, rainfall {x['rain_z']:+.1f} SD, sunshine {x['solar_z']:+.1f} SD and night temperature "
-                          f"{x['min_z']:+.1f} SD from this granary's normal for the time of year; topsoil pH about {x['ph']:.1f} (map estimate)."))
+                          f"{x['max_temp']:.1f} C, rainfall {x['rain_z']:+.1f}, sunshine {x['solar_z']:+.1f} and night temperature "
+                          f"{x['min_z']:+.1f} compared with this granary's usual for the time of year (standard deviations); topsoil pH about {x['ph']:.1f} (map estimate)."))
     if case.get("pred_line"):
         ev.append(("E11", case["pred_line"]))
     return ev

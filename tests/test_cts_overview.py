@@ -44,7 +44,7 @@ def test_the_explanation_names_the_latest_year_and_quotes_its_own_numbers():
 
 
 def test_the_explanation_is_skipped_when_yield_cannot_be_computed():
-    assert OV._explain_yield_change(_make_series([("Seasonal Rainfall", pd.Series({2023: 0.1, 2024: 0.2}))]), None) is None
+    assert OV._explain_yield_change(_make_series([("Annual Rainfall", pd.Series({2023: 0.1, 2024: 0.2}))]), None) is None
     assert OV._explain_yield_change([], None) is None
 
 

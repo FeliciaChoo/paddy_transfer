@@ -104,22 +104,22 @@ def test_page_1_shows_only_the_selected_granary_and_switching_refreshes_everythi
     at.run()
     assert not at.exception
     radio = next(r for r in at.radio if "Colour map by" in r.label)
-    assert list(radio.options) == ["Reported Yield", "Seasonal Rainfall", "Mean Temperature",
+    assert list(radio.options) == ["Reported Yield", "Annual Rainfall", "Mean Temperature",
                                    "Crop Greenness (EVI)", "Crop Greenness (NDVI)"]
     md = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
     g = at.session_state["granary"]
     assert f"{g} · field map" in md                                                        # the map section is labelled with the granary
-    assert any(m.label.startswith(f"{g} · Yield") for m in at.metric)                      # the KPI cards carry its own values
-    assert "Review a paddy field" in md and g in md
+    assert any(m.label.startswith("Yield") and "kg/ha" in m.label for m in at.metric)     # short titles; the granary is in the banner
+    assert "Suggested officer follow-up" in md and g in md
     for other in ("KADA", "MADA", "IADA Rompin"):                                        # switching refreshes the whole page
         at.session_state["granary"] = other
         at.run()
         assert not at.exception
         md = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
         assert f"{other} · field map" in md, other
-        assert any(m.label.startswith(f"{other} · Yield") for m in at.metric), other
-        assert any(m.label.startswith(f"{other} · Seasonal rainfall") for m in at.metric), other
-        assert f"Review a paddy field · {other}" in md, other
+        assert any(m.label.startswith("Yield") and "kg/ha" in m.label for m in at.metric), other
+        assert any(m.label.startswith("Seasonal rainfall") for m in at.metric), other
+        assert f"Suggested officer follow-up · {other}" in md, other
     next(b for b in at.selectbox if b.label == "Reference Year").select(2017).run()
     assert not at.exception                                                              # other years render too
 

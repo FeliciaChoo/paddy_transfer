@@ -3,17 +3,13 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from .ui import info_panel, selected_granary
+from .ui import selected_granary
 
 
 def render(D):
     st.subheader("How reliable is this?")
-    info_panel(
-        "How well the NDVI forecast did on years it had not seen, how well simple yield baselines did, and the known limits "
-        "of the data.",
-        "Know how much weight to give an alert or a forecast: it is a prompt to check the field, not a diagnosis.",
-        "Decide what can be used for planning now and what still needs data (validation events, season-level yield).",
-        f"forecasts start from {D.AS_OF}; alerts and stage estimates have not been checked against field reports.")
+    st.caption("NDVI forecast skill on unseen years, yield back-tests and known data limits. "
+               f"Forecasts start from {D.AS_OF}; alerts have not been checked against field reports.")
     sk = D.skill.copy()
     sk["Horizon"] = sk.horizon.map(lambda x: f"{x * 10}-day")
     fig = go.Figure()
@@ -68,3 +64,47 @@ def render(D):
 - **Some yield values jump** between years and may reflect changes in how yield was counted.
 - **Map areas** are the administrative districts of each granary (geo/granary_districts.csv); the satellite values come from sampled paddy pixels inside them, not from the whole district.
 """)
+
+
+def render_health(D):
+    """Data & Model Health: all technical evidence on one flat page (Model Validator & Data Steward)."""
+    from .tab_overview import _gate_table, _panel_indicators, render as render_about
+
+    st.markdown("## Data & Model Health")
+    src = _panel_indicators()
+    if src is not None:
+        cols = [(c, n) for c, n in (("Rain_mm", "Annual Rainfall"), ("Mean_Temp_C", "Mean Temperature"),
+                                    ("EVI_mean", "EVI"), ("NDVI_mean", "NDVI")) if c in src.columns]
+        yearly = src.groupby("Year").mean(numeric_only=True)
+        st.markdown("#### Correlation with national yield")
+        st.dataframe(pd.DataFrame([{"Indicator": n, "r": round(yearly["Yield_kg_ha"].corr(yearly[c]), 2),
+                                    "Years": int(yearly[c].notna().sum())} for c, n in cols]), hide_index=True)
+        st.caption("Association only, on at most nine annual observations.")
+        st.markdown("#### Missing granary-year values")
+        st.dataframe(pd.DataFrame([{"Indicator": n, "Missing": int(src[c].isna().sum())} for c, n in cols]), hide_index=True)
+        st.caption("Missing values stay missing. They are never filled with zero.")
+
+        w = src.pivot(index="District", columns="Year", values="Yield_kg_ha")
+        first, last = w.columns.min(), w.columns.max()
+        st.markdown(f"#### Each granary's share of the {first}–{last} national change")
+        st.dataframe(((w[last] - w[first]) / w[last].count()).round(1).rename("kg/ha").reset_index(), hide_index=True)
+
+        jumps = src.sort_values(["District", "Year"]).copy()
+        jumps["Change (%)"] = (jumps.groupby("District")["Yield_kg_ha"].pct_change() * 100).round(1)
+        st.markdown("#### R08 data-verification triggers (year-on-year change of 20% or more)")
+        st.dataframe(jumps[jumps["Change (%)"].abs() >= 20][["District", "Year", "Change (%)"]], hide_index=True)
+
+    st.markdown("#### Annual Rainfall formula")
+    st.write("ERA5-Land daily reanalysis (Google Earth Engine, total daily precipitation in metres); converted to "
+             "millimetres (×1000); summed to 10-day totals per granary; then summed over the calendar year.")
+
+    st.markdown("#### Transfer safety check")
+    st.code("Delta_NT = RMSE(transfer) - min(RMSE(local baselines))    # negative: transfer had the lower error")
+    gates = _gate_table()
+    if gates.empty:
+        st.info("No gate results on file. Run pipeline/precompute_automl.py to produce them.")
+    else:
+        st.dataframe(gates.reset_index(), hide_index=True, width="stretch")
+
+    render(D)
+    render_about(D)

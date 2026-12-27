@@ -4,352 +4,420 @@
     "IADA Barat Laut Selangor": {
       "status": "APPROVED",
       "decided": "APPROVE",
-      "validator": "Felicia",
+      "validator": "Model Validator & Data Steward",
       "note": "",
-      "timestamp": "2026-11-21T08:54:13",
+      "timestamp": "2026-12-26T07:26:12",
       "evidence": {
         "gate_passed": true,
-        "model_key": "detrended_residual_transfer",
-        "model_label": "Detrended Residual Transfer (Hybrid Trend + S-TrAdaBoost.R2)",
-        "delta_nt": -0.017949263507855584,
-        "delta_nt_kg_ha": -17.949263507855584,
-        "baseline": "season_trend",
+        "model_key": "coral",
+        "model_label": "CORAL feature alignment",
+        "source": "KADA, MADA, IADA Pulau Pinang, IADA Rompin, IADA Kerian, KETARA, IADA Kemasin Semerak, IADA Seberang Perak",
+        "validation": "forward validation (expanding window)",
+        "token": "0ef813d4b67d5ad4",
+        "automl_scores": {
+          "step1_data": 86.3,
+          "step2_domain": 82.3,
+          "step3_automl": 75.8,
+          "step4_gate": 83.7,
+          "donor_winner": [
+            "Top-1 Donor (KADA)",
+            82.3
+          ],
+          "model_winner": [
+            "CORAL feature alignment",
+            75.8
+          ],
+          "feature_winner": [
+            "Meteo-Only (Climate) (3 vars)",
+            80.2
+          ],
+          "scaling_winner": [
+            "Fold-Safe RobustScaler + Optical Weights",
+            90.0
+          ]
+        },
+        "delta_nt": -0.021688381253050615,
+        "delta_nt_kg_ha": -21.688381253050615,
+        "baseline": "target_only",
         "domain_ok": true,
-        "seasons_compared": 4,
-        "source": "MADA",
-        "validation": "forward validation",
+        "seasons_compared": 6,
         "statistically_supported": false,
-        "token": "7ef51ee105f6ad8d",
         "rmse_common_kg_ha": {
-          "detrended_residual_transfer": 217.52290340126925,
-          "season_trend": 235.47216690912484,
-          "target_only": 1290.7376981125374,
-          "persistence": 239.47233660696574
+          "coral": 178.81818877620785,
+          "season_trend": 262.54826798068814,
+          "target_only": 200.50657002925846,
+          "persistence": 240.29911915499554
+        },
+        "evidence_criteria": {
+          "c0_delta_nt_negative": true,
+          "c1_lower_mae": true,
+          "c2_interval_excludes_zero": false,
+          "c3_loso_win": false,
+          "c4_enough_seasons": true,
+          "domain_ok": true,
+          "held_out_seasons": 7,
+          "min_seasons": 5,
+          "mae_change_kg_ha": -1.969373913564506,
+          "ci95_low_kg_ha": -64.44155596264687,
+          "ci95_high_kg_ha": 60.908106522112554,
+          "best_baseline": "source_only",
+          "strength": "not_distinguishable",
+          "reason": "the 95% interval (-64 to +61 kg/ha) includes zero, so it cannot be told apart from chance.",
+          "nested_delta_nt_kg_ha": NaN,
+          "nested_method": null,
+          "nested_ok": false,
+          "nested_gate": false
         }
       },
       "published": {
         "target": "IADA Barat Laut Selangor",
-        "transfer_model": "detrended_residual_transfer",
-        "transfer_label": "Detrended Residual Transfer (Hybrid Trend + S-TrAdaBoost.R2)",
-        "baseline_model": "season_trend",
-        "baseline_label": "Season trend (no features)",
+        "transfer_model": "coral",
+        "transfer_label": "CORAL feature alignment",
+        "baseline_model": "persistence",
+        "baseline_label": "B4 Persistence floor (last observed yield)",
         "unit": "kg/ha",
         "features": [
-          "C1_EVI_rep",
-          "C1_EVI_veg",
-          "C1_LSWI_rep",
-          "C1_MNDWI_veg",
           "C1_Rain_mm_rep",
-          "C1_SAR_VV_dB_rep",
-          "C1_SAR_VV_dB_veg",
           "C1_Tmax_C_rep",
-          "Optical_Valid_Fraction"
+          "C1_Mean_Temp_C_rep"
         ],
         "backtest": {
+          "forward": [
+            {
+              "season": 2019,
+              "actual": 4756.0,
+              "transfer": 4842.404944982464,
+              "baseline": 4731.0,
+              "persistence": 4731.0,
+              "season_trend": null
+            },
+            {
+              "season": 2020,
+              "actual": 4431.0,
+              "transfer": 4587.289053249171,
+              "baseline": 4756.0,
+              "persistence": 4756.0,
+              "season_trend": 4911.666666666719
+            },
+            {
+              "season": 2021,
+              "actual": 4337.0,
+              "transfer": 4547.14132793905,
+              "baseline": 4431.0,
+              "persistence": 4431.0,
+              "season_trend": 4553.999999999966
+            },
+            {
+              "season": 2022,
+              "actual": 4319.0,
+              "transfer": 4489.249257521075,
+              "baseline": 4337.0,
+              "persistence": 4337.0,
+              "season_trend": 4359.19999999993
+            },
+            {
+              "season": 2023,
+              "actual": 4577.0,
+              "transfer": 4661.168245356439,
+              "baseline": 4319.0,
+              "persistence": 4319.0,
+              "season_trend": 4267.799999999994
+            },
+            {
+              "season": 2024,
+              "actual": 4185.0,
+              "transfer": 4455.201249971854,
+              "baseline": 4577.0,
+              "persistence": 4577.0,
+              "season_trend": 4374.142857142871
+            },
+            {
+              "season": 2025,
+              "actual": 4292.0,
+              "transfer": 4411.131033952113,
+              "baseline": 4185.0,
+              "persistence": 4185.0,
+              "season_trend": 4242.357142857117
+            }
+          ],
           "loso": [
+            {
+              "season": 2017,
+              "actual": 4510.0,
+              "transfer": 4415.58393518512,
+              "baseline": null,
+              "persistence": null,
+              "season_trend": 4748.571428571381
+            },
             {
               "season": 2018,
               "actual": 4731.0,
-              "transfer": 4679.471806348342,
-              "baseline": 4677.666666666624,
-              "persistence": null,
-              "season_trend": 4677.666666666624
+              "transfer": 4353.281521515459,
+              "baseline": 4510.0,
+              "persistence": 4510.0,
+              "season_trend": 4565.586466165329
             },
             {
               "season": 2019,
               "actual": 4756.0,
-              "transfer": 4533.179916356149,
-              "baseline": 4575.599999999923,
+              "transfer": 4259.413097540345,
+              "baseline": 4731.0,
               "persistence": 4731.0,
-              "season_trend": 4575.599999999923
+              "season_trend": 4516.54054054049
             },
             {
               "season": 2020,
               "actual": 4431.0,
-              "transfer": 4577.184337974241,
-              "baseline": 4578.130434782537,
+              "transfer": 4243.176213686679,
+              "baseline": 4756.0,
               "persistence": 4756.0,
-              "season_trend": 4578.130434782537
+              "season_trend": 4520.936305732463
             },
             {
               "season": 2021,
               "actual": 4337.0,
-              "transfer": 4520.432812916463,
-              "baseline": 4499.833333333356,
+              "transfer": 4347.574434276321,
+              "baseline": 4431.0,
               "persistence": 4431.0,
-              "season_trend": 4499.833333333356
+              "season_trend": 4475.1250000000055
             },
             {
               "season": 2022,
               "actual": 4319.0,
-              "transfer": 4379.79753354211,
-              "baseline": 4419.173913043465,
+              "transfer": 4319.349017121857,
+              "baseline": 4337.0,
               "persistence": 4337.0,
-              "season_trend": 4419.173913043465
+              "season_trend": 4423.458598726085
             },
             {
               "season": 2023,
               "actual": 4577.0,
-              "transfer": 4250.874056523877,
-              "baseline": 4225.599999999958,
+              "transfer": 4712.133378433235,
+              "baseline": 4319.0,
               "persistence": 4319.0,
-              "season_trend": 4225.599999999958
+              "season_trend": 4313.62162162165
             },
             {
               "season": 2024,
-              "actual": 4185.000000000001,
-              "transfer": 4179.362708415978,
-              "baseline": 4307.666666666691,
+              "actual": 4185.0,
+              "transfer": 4401.33845276633,
+              "baseline": 4577.0,
               "persistence": 4577.0,
-              "season_trend": 4307.666666666691
-            }
-          ],
-          "forward": [
-            {
-              "season": 2020,
-              "actual": 4431.0,
-              "transfer": 4735.343063776598,
-              "baseline": null,
-              "persistence": 4756.0,
-              "season_trend": null
+              "season_trend": 4355.225563909755
             },
             {
-              "season": 2021,
-              "actual": 4337.0,
-              "transfer": 4455.156760448345,
-              "baseline": 4339.333333333287,
-              "persistence": 4431.0,
-              "season_trend": 4339.333333333287
-            },
-            {
-              "season": 2022,
-              "actual": 4319.0,
-              "transfer": 4147.898097634476,
-              "baseline": 4187.000000000012,
-              "persistence": 4337.0,
-              "season_trend": 4187.000000000012
-            },
-            {
-              "season": 2023,
-              "actual": 4577.0,
-              "transfer": 4194.905517015334,
-              "baseline": 4141.90000000005,
-              "persistence": 4319.0,
-              "season_trend": 4141.90000000005
-            },
-            {
-              "season": 2024,
-              "actual": 4185.000000000001,
-              "transfer": 4179.362708415978,
-              "baseline": 4307.666666666691,
-              "persistence": 4577.0,
-              "season_trend": 4307.666666666691
+              "season": 2025,
+              "actual": 4292.0,
+              "transfer": 4411.131033952113,
+              "baseline": 4185.0,
+              "persistence": 4185.0,
+              "season_trend": 4242.357142857117
             }
           ]
         },
         "nowcast": {
-          "season": 2024,
-          "actual": 4185.000000000001,
+          "season": 2025,
+          "actual": 4292.0,
           "transfer": {
-            "season": 2024,
-            "predicted": 4192.910218345702,
-            "low": 3873.0168707274906,
-            "high": 4512.803565963913,
+            "season": 2025,
+            "predicted": 4380.055653249721,
+            "low": 4177.892739394266,
+            "high": 4582.2185671051775,
             "band_source": "forward validation"
           },
           "baseline": {
-            "season": 2024,
-            "predicted": 4250.71428571431,
-            "low": 3997.474285714336,
-            "high": 4503.954285714282,
+            "season": 2025,
+            "predicted": 4292.0,
+            "low": 3980.3999999999996,
+            "high": 4603.6,
             "band_source": "forward validation"
           },
           "stage": "heading (about 70 days after sowing): vegetative and reproductive stage features only"
         },
         "outlook": {
           "Normal": {
-            "detrended_residual_transfer": [
+            "coral": [
               {
                 "season": 2025,
-                "predicted": 4176.095308150037,
-                "low": 3856.201960531826,
-                "high": 4495.9886557682485,
+                "predicted": 4367.666666666667,
+                "low": 4165.503752811211,
+                "high": 4569.829580522122,
                 "band_source": "forward validation"
               },
               {
                 "season": 2026,
-                "predicted": 4103.405652977623,
-                "low": 3651.0081422630174,
-                "high": 4555.803163692228,
+                "predicted": 4367.666666666667,
+                "low": 4165.503752811211,
+                "high": 4569.829580522122,
+                "band_source": "forward validation"
+              },
+              {
+                "season": 2027,
+                "predicted": 4367.666666666667,
+                "low": 4081.765132083418,
+                "high": 4653.568201249916,
                 "band_source": "forward validation; widened by sqrt(2) for 2 seasons ahead"
               },
               {
-                "season": 2027,
-                "predicted": 4030.715997805209,
-                "low": 3476.6444667271744,
-                "high": 4584.787528883244,
-                "band_source": "forward validation; widened by sqrt(3) for 3 seasons ahead"
-              },
-              {
                 "season": 2028,
-                "predicted": 3958.0263426327947,
-                "low": 3318.239647396372,
-                "high": 4597.813037869218,
-                "band_source": "forward validation; widened by sqrt(4) for 4 seasons ahead"
+                "predicted": 4367.666666666667,
+                "low": 4017.5102284628474,
+                "high": 4717.823104870486,
+                "band_source": "forward validation; widened by sqrt(3) for 3 seasons ahead"
               }
             ],
-            "season_trend": [
+            "persistence": [
               {
                 "season": 2025,
-                "predicted": 4175.428571428569,
-                "low": 3922.1885714285954,
-                "high": 4428.668571428542,
-                "band_source": "measured 1 season(s) ahead on 4 tests"
+                "predicted": 4292.0,
+                "low": 3980.3999999999996,
+                "high": 4603.6,
+                "band_source": "forward validation"
               },
               {
                 "season": 2026,
-                "predicted": 4100.142857142856,
-                "low": 3708.7628571428518,
-                "high": 4491.522857142861,
-                "band_source": "measured 2 season(s) ahead on 3 tests"
+                "predicted": 4292.0,
+                "low": 3966.9999999999995,
+                "high": 4617.0,
+                "band_source": "measured 1 season(s) ahead on 6 tests"
               },
               {
                 "season": 2027,
-                "predicted": 4024.857142857144,
-                "low": 3534.8438095237657,
-                "high": 4514.870476190522,
-                "band_source": "measured 3 season(s) ahead on 2 tests"
+                "predicted": 4292.0,
+                "low": 3832.3805922287434,
+                "high": 4751.619407771255,
+                "band_source": "measured 2 season(s) ahead on 5 tests"
               },
               {
                 "season": 2028,
-                "predicted": 3949.571428571431,
-                "low": 3383.7527687583683,
-                "high": 4515.390088384494,
-                "band_source": "measured 3 season(s) ahead on 2 tests; widened by sqrt(4/3) for 4 ahead (not measured)"
+                "predicted": 4292.0,
+                "low": 3729.083487540114,
+                "high": 4854.916512459886,
+                "band_source": "measured 3 season(s) ahead on 4 tests"
               }
             ]
           },
           "El Ni\u00f1o drought": {
-            "detrended_residual_transfer": [
+            "coral": [
               {
                 "season": 2025,
-                "predicted": 4227.65422144339,
-                "low": 3907.760873825179,
-                "high": 4547.547569061601,
+                "predicted": 4416.676784915464,
+                "low": 4214.513871060009,
+                "high": 4618.839698770919,
                 "band_source": "forward validation"
               },
               {
                 "season": 2026,
-                "predicted": 4154.964566270975,
-                "low": 3702.56705555637,
-                "high": 4607.362076985581,
+                "predicted": 4416.676784915464,
+                "low": 4214.513871060009,
+                "high": 4618.839698770919,
+                "band_source": "forward validation"
+              },
+              {
+                "season": 2027,
+                "predicted": 4416.676784915464,
+                "low": 4130.775250332215,
+                "high": 4702.5783194987125,
                 "band_source": "forward validation; widened by sqrt(2) for 2 seasons ahead"
               },
               {
-                "season": 2027,
-                "predicted": 4082.274911098562,
-                "low": 3528.2033800205277,
-                "high": 4636.346442176597,
-                "band_source": "forward validation; widened by sqrt(3) for 3 seasons ahead"
-              },
-              {
                 "season": 2028,
-                "predicted": 4009.5852559261484,
-                "low": 3369.7985606897255,
-                "high": 4649.37195116257,
-                "band_source": "forward validation; widened by sqrt(4) for 4 seasons ahead"
+                "predicted": 4416.676784915464,
+                "low": 4066.520346711645,
+                "high": 4766.8332231192835,
+                "band_source": "forward validation; widened by sqrt(3) for 3 seasons ahead"
               }
             ],
-            "season_trend": [
+            "persistence": [
               {
                 "season": 2025,
-                "predicted": 4175.428571428569,
-                "low": 3922.1885714285954,
-                "high": 4428.668571428542,
-                "band_source": "measured 1 season(s) ahead on 4 tests"
+                "predicted": 4292.0,
+                "low": 3980.3999999999996,
+                "high": 4603.6,
+                "band_source": "forward validation"
               },
               {
                 "season": 2026,
-                "predicted": 4100.142857142856,
-                "low": 3708.7628571428518,
-                "high": 4491.522857142861,
-                "band_source": "measured 2 season(s) ahead on 3 tests"
+                "predicted": 4292.0,
+                "low": 3966.9999999999995,
+                "high": 4617.0,
+                "band_source": "measured 1 season(s) ahead on 6 tests"
               },
               {
                 "season": 2027,
-                "predicted": 4024.857142857144,
-                "low": 3534.8438095237657,
-                "high": 4514.870476190522,
-                "band_source": "measured 3 season(s) ahead on 2 tests"
+                "predicted": 4292.0,
+                "low": 3832.3805922287434,
+                "high": 4751.619407771255,
+                "band_source": "measured 2 season(s) ahead on 5 tests"
               },
               {
                 "season": 2028,
-                "predicted": 3949.571428571431,
-                "low": 3383.7527687583683,
-                "high": 4515.390088384494,
-                "band_source": "measured 3 season(s) ahead on 2 tests; widened by sqrt(4/3) for 4 ahead (not measured)"
+                "predicted": 4292.0,
+                "low": 3729.083487540114,
+                "high": 4854.916512459886,
+                "band_source": "measured 3 season(s) ahead on 4 tests"
               }
             ]
           },
           "Wet monsoon": {
-            "detrended_residual_transfer": [
+            "coral": [
               {
                 "season": 2025,
-                "predicted": 4113.651422420712,
-                "low": 3793.7580748025016,
-                "high": 4433.544770038924,
+                "predicted": 4304.936087777855,
+                "low": 4102.7731739224,
+                "high": 4507.099001633312,
                 "band_source": "forward validation"
               },
               {
                 "season": 2026,
-                "predicted": 4040.961767248298,
-                "low": 3588.564256533693,
-                "high": 4493.359277962903,
+                "predicted": 4304.936087777855,
+                "low": 4102.7731739224,
+                "high": 4507.099001633312,
+                "band_source": "forward validation"
+              },
+              {
+                "season": 2027,
+                "predicted": 4304.936087777855,
+                "low": 4019.034553194607,
+                "high": 4590.837622361105,
                 "band_source": "forward validation; widened by sqrt(2) for 2 seasons ahead"
               },
               {
-                "season": 2027,
-                "predicted": 3968.2721120758847,
-                "low": 3414.2005809978505,
-                "high": 4522.3436431539185,
-                "band_source": "forward validation; widened by sqrt(3) for 3 seasons ahead"
-              },
-              {
                 "season": 2028,
-                "predicted": 3895.582456903471,
-                "low": 3255.7957616670487,
-                "high": 4535.369152139894,
-                "band_source": "forward validation; widened by sqrt(4) for 4 seasons ahead"
+                "predicted": 4304.936087777855,
+                "low": 3954.779649574037,
+                "high": 4655.092525981675,
+                "band_source": "forward validation; widened by sqrt(3) for 3 seasons ahead"
               }
             ],
-            "season_trend": [
+            "persistence": [
               {
                 "season": 2025,
-                "predicted": 4175.428571428569,
-                "low": 3922.1885714285954,
-                "high": 4428.668571428542,
-                "band_source": "measured 1 season(s) ahead on 4 tests"
+                "predicted": 4292.0,
+                "low": 3980.3999999999996,
+                "high": 4603.6,
+                "band_source": "forward validation"
               },
               {
                 "season": 2026,
-                "predicted": 4100.142857142856,
-                "low": 3708.7628571428518,
-                "high": 4491.522857142861,
-                "band_source": "measured 2 season(s) ahead on 3 tests"
+                "predicted": 4292.0,
+                "low": 3966.9999999999995,
+                "high": 4617.0,
+                "band_source": "measured 1 season(s) ahead on 6 tests"
               },
               {
                 "season": 2027,
-                "predicted": 4024.857142857144,
-                "low": 3534.8438095237657,
-                "high": 4514.870476190522,
-                "band_source": "measured 3 season(s) ahead on 2 tests"
+                "predicted": 4292.0,
+                "low": 3832.3805922287434,
+                "high": 4751.619407771255,
+                "band_source": "measured 2 season(s) ahead on 5 tests"
               },
               {
                 "season": 2028,
-                "predicted": 3949.571428571431,
-                "low": 3383.7527687583683,
-                "high": 4515.390088384494,
-                "band_source": "measured 3 season(s) ahead on 2 tests; widened by sqrt(4/3) for 4 ahead (not measured)"
+                "predicted": 4292.0,
+                "low": 3729.083487540114,
+                "high": 4854.916512459886,
+                "band_source": "measured 3 season(s) ahead on 4 tests"
               }
             ]
           }
@@ -357,18 +425,12 @@
         "scenario_shifts": {
           "Normal": {},
           "El Ni\u00f1o drought": {
-            "C1_EVI_rep": -0.07026666666666667,
-            "C1_EVI_veg": -0.05048571428571427,
-            "C1_LSWI_rep": -0.05940999999999996,
-            "C1_MNDWI_veg": -0.059053333333333326,
-            "C1_Rain_mm_rep": -66.0356857142857,
-            "C1_Tmax_C_rep": 1.10072380952381
+            "C1_Rain_mm_rep": -82.8242,
+            "C1_Tmax_C_rep": 1.2649333333333352
           },
           "Wet monsoon": {
-            "C1_LSWI_rep": 0.05651999999999998,
-            "C1_MNDWI_veg": 0.05300000000000003,
-            "C1_Rain_mm_rep": 112.83529999999999,
-            "C1_Tmax_C_rep": -0.9792595238095245
+            "C1_Rain_mm_rep": 106.01096666666668,
+            "C1_Tmax_C_rep": -0.907755555555557
           }
         }
       }

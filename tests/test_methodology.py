@@ -186,6 +186,28 @@ def test_persistence_predicts_the_previous_years_yield_in_forward_validation():
         assert row.y_pred == pytest.approx(T[g - 1])
 
 
+def test_target_only_ridge_penalty_is_tuned_in_fold():
+    """Fairness lock: the target-only baseline tunes its Ridge penalty by leave-one-out inside its own training rows (the same privilege
+    ridge_prior has), instead of a fixed alpha = 1.0. The fit must use ONLY the target training rows, and the fallback must hold for
+    fewer than 3 rows or a constant label."""
+    r = np.random.RandomState(7)
+    Xt = r.normal(size=(10, 4))
+    yt = 4 + 0.5 * Xt[:, 0] + r.normal(scale=0.05, size=10)
+    Xs = r.normal(size=(20, 4))
+    ys = np.full(20, np.nan)                                                     # no source labels: a target-only fit cannot touch them anyway
+    m = REGISTRY["target_only"](base="ridge", cfg=Config(select_features=False)).fit(Xs, ys, Xt, yt)
+    assert m.info["tuned_by"] == "in-fold leave-one-out RidgeCV"
+    assert m.info["alpha"] in REGISTRY["target_only"].GRID                        # chosen from the grid, not fixed at 1.0 by construction
+    assert np.isfinite(m.predict(Xt)).all()
+    assert m.info["n_target_rows"] == 10
+    # fallback: fewer than 3 target rows -> the fixed-penalty path, still fitted on target rows only
+    m3 = REGISTRY["target_only"](base="ridge", cfg=Config(select_features=False)).fit(Xs, ys, Xt[:2], yt[:2])
+    assert m3.info["tuned_by"].startswith("fixed") and m3.info["n_target_rows"] == 2
+    # fallback: a constant label has no variance to tune on
+    m4 = REGISTRY["target_only"](base="ridge", cfg=Config(select_features=False)).fit(Xs, ys, Xt, np.full(10, 4.0))
+    assert m4.info["tuned_by"].startswith("fixed") and np.allclose(m4.predict(Xt), 4.0)
+
+
 # ------------------------------------------------------------------------------------------------ domain screen
 def test_screen_flags_the_granary_whose_climate_is_separable_from_the_target():
     r = np.random.RandomState(0)

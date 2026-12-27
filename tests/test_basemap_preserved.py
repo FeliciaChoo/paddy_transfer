@@ -64,8 +64,10 @@ def test_all_granary_overview_map_shows_every_granary_and_supports_all_six_layer
     at = _app(page=-1)
     assert not at.exception
     radio = next(r for r in at.radio if "Colour map by" in r.label)
-    assert list(radio.options) == ["Reported Yield", "Seasonal Rainfall", "Mean Temperature",
-                                   "Crop Greenness (EVI)", "Crop Greenness (NDVI)", "Operational Screening Condition"]
+    # P1: Review Status (the default) + the five indicator layers; 'Operational Screening Condition' is the
+    # same data layer as Review Status, so all six layers are present without a duplicate option.
+    assert list(radio.options) == ["Review Status", "Reported Yield", "Annual Rainfall", "Mean Temperature",
+                                   "Crop Greenness (EVI)", "Crop Greenness (NDVI)"] and radio.value == "Review Status"
     for layer in radio.options:
         at.radio(key="ov_colour").set_value(layer).run()
         assert not at.exception, layer
@@ -76,7 +78,7 @@ def test_granary_field_map_renders_only_the_selected_granary_for_all_five_layers
     at = _app(page=0, mode="KPKM Programme Manager")
     assert not at.exception
     radio = next(r for r in at.radio if "Colour map by" in r.label)
-    assert list(radio.options) == ["Reported Yield", "Seasonal Rainfall", "Mean Temperature",
+    assert list(radio.options) == ["Reported Yield", "Annual Rainfall", "Mean Temperature",
                                    "Crop Greenness (EVI)", "Crop Greenness (NDVI)"]                # no sixth layer here
     for layer in radio.options:
         at.radio(key="p1_layer").set_value(layer).run()

@@ -24,7 +24,7 @@ needs_panel = pytest.mark.skipif(not PANEL.exists(), reason="needs the annual pa
 
 def _series(panel):
     out = []
-    for hint, label in [("Yield_kg_ha", "Reported Yield (kg/ha)"), ("Rain_mm", "Seasonal Rainfall"),
+    for hint, label in [("Yield_kg_ha", "Reported Yield (kg/ha)"), ("Rain_mm", "Annual Rainfall"),
                         ("Mean_Temp_C", "Mean Temperature"), ("EVI_mean", "Crop Greenness (EVI)"),
                         ("NDVI_mean", "Crop Greenness (NDVI)")]:
         z = OV._z_series(panel, hint)

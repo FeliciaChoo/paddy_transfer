@@ -53,16 +53,18 @@ def test_the_manager_page_keeps_every_granary_reachable_without_filters():
         assert not at.exception
         md = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
         assert any("Investigating:" in m.value and g in m.value for m in at.markdown), g   # the banner always says which granary
-        assert f"Review a paddy field · {g}" in md, g                                      # and the follow-up card follows it
+        assert f"Suggested officer follow-up · {g}" in md, g                               # and the follow-up card follows it
         assert not [b for b in at.selectbox if b.label == "State"]
 
 
 @needs_data
-def test_the_validator_view_keeps_the_national_register_and_status_tier_strip():
+def test_the_officer_view_keeps_the_status_strip_and_action_plan():
     at = _validator_step1()
     assert not at.exception
-    strip = {m.label: int(m.value) for m in at.metric if m.label in ("▲ Priority review", "◇ Data to verify", "✔ Routine monitoring")}
+    strip = {m.label: int(m.value) for m in at.metric if m.label in ("Priority review", "Data to verify", "Routine monitoring")}
     assert len(strip) == 3 and sum(strip.values()) == 9                                     # every granary in exactly one tier
     assert not [m.label for m in at.multiselect]                                            # no status filter here either
     md = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
-    assert "Status is assigned by CTS rules" in md                                          # statuses are shown, not selected
+    assert "initial review result" in md                                                    # shown, not selected, in plain words
+    plan = [d.value for d in at.dataframe if "This Week" in d.value.columns]
+    assert plan and len(plan[0]) == 9 and list(plan[0].columns)[:3] == ["Paddy Field", "State", "Review Status"]

@@ -5,7 +5,8 @@ then predict(X). All preprocessing (median imputation, standardisation) is fitte
 
   family            method          what it does                                                         label use
   baseline          source_only     train on the source, apply to the target                              source labels
-  baseline          target_only     train on the labelled target rows only                                target labels
+  baseline          target_only     train on the labelled target rows only (Ridge penalty tuned by in-fold
+                                    leave-one-out RidgeCV: the same privilege the transfer methods have)     target labels
   baseline          pooled          train on source + target rows with equal weight (naive)               both
   instance-based    tradaboost_r2   boosting that shrinks the weight of source rows that fit target rows poorly   both (needs target labels)
   instance-based    kmm             Kernel Mean Matching: weights source rows so their feature mean matches the
@@ -28,7 +29,7 @@ import numpy as np
 from scipy.optimize import minimize
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.linear_model import Ridge
+from sklearn.linear_model import Ridge, RidgeCV
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeRegressor
 
@@ -206,14 +207,26 @@ class SourceOnly(_Base):
 
 
 class TargetOnly(_Base):
+    """the no-transfer baseline: a model fitted on the labelled target training rows ONLY. With a Ridge base the penalty is tuned by leave-one-out
+    (RidgeCV) INSIDE those rows, the same in-fold privilege the transfer methods have (ridge_prior tunes its penalty the same way), so Delta_NT
+    compares equally tuned models. Fallback to the fixed penalty (1.0) below 3 rows or when the labels do not vary: with 2 rows or a constant
+    label the LOO choice is meaningless."""
     key, family = "target_only", "baseline"
+    GRID = (0.1, 1.0, 10.0, 100.0, 1000.0)
 
     def fit(self, Xs, ys, Xt, yt):
         Xl, yl = _labelled(Xt, yt)
         self.const = float(np.mean(yl)) if len(yl) < 2 else None
         if self.const is None:
             self.p = self.prep(Xl, yl)
-            self.m = _fit_model(self.base, self.seed, self.p.transform(Xl), yl)
+            Z = self.p.transform(Xl)
+            tunable = self.base == "ridge" and len(yl) >= 3 and np.ptp(yl) > 0
+            if tunable:
+                self.m = RidgeCV(alphas=list(self.GRID)).fit(Z, yl)          # cv=None: the efficient generalised LOO, on these rows only
+                self.info = dict(alpha=float(self.m.alpha_), tuned_by="in-fold leave-one-out RidgeCV", n_target_rows=len(yl))
+            else:
+                self.m = _fit_model(self.base, self.seed, Z, yl)
+                self.info = dict(alpha=1.0, tuned_by="fixed (fewer than 3 rows or constant label)", n_target_rows=len(yl))
         return self
 
     def predict(self, X):

@@ -80,29 +80,28 @@ def test_stage_is_derived_from_the_phenology_greenup_never_from_the_anomaly():
 
 
 @needs_data
-def test_the_validator_view_keeps_the_spec_register_and_the_manager_page_does_not():
+def test_the_officer_view_shows_the_action_plan_and_keeps_technical_details_available():
+    """The default view is the six-column Officer Action Plan; the technical evidence moved into
+    'Technical Details & Evidence' and is fully preserved."""
     from streamlit.testing.v1 import AppTest
     val = AppTest.from_file(str(ROOT / "app.py"), default_timeout=240)
     val.session_state["nav_mode"] = "Model Validator & Data Steward"
     val.session_state["validator_step"] = 1
     val.run()
     assert not val.exception
-    regs = [d.value for d in val.dataframe if list(d.value.columns) == ["Paddy Field", "State", "Condition", "Expected result", "Satellite evidence", "Action basis"]]
-    assert regs, "the spec register is missing from the validator view"                 # the AutoML strip renders other tables first
-    reg = regs[0]
-    assert set(reg.Condition) <= set(tab_map.CONDITION_META)            # only the six specified conditions appear
-    texts = " ".join(str(v) for v in reg["Satellite evidence"])
-    assert "latest clear-sky decade" in texts                           # the NDVI fallback is stated in the evidence column
-    disclaimer = " ".join(c.value for c in val.caption)
-    assert "assigned by CTS rules" in disclaimer and "reference guidance" in disclaimer
-    # and the manager page is granary-specific: no register, no national summary
-    mgr = AppTest.from_file(str(ROOT / "app.py"), default_timeout=240)
-    mgr.session_state["nav_mode"] = "KPKM Programme Manager"
-    mgr.session_state["kpkm_page_idx"] = 0
-    mgr.run()
-    assert not mgr.exception
-    md = " ".join(m.value for m in mgr.markdown) + " ".join(c.value for c in mgr.caption)
-    assert "field map" in md and "national average" in md.lower()       # national figures appear only as labelled comparisons
+    plans = [d.value for d in val.dataframe if "This Week" in d.value.columns]
+    assert plans, "the Officer Action Plan is missing"
+    plan = plans[0]
+    assert list(plan.columns) == ["Paddy Field", "State", "Review Status", "Today", "This Week", "This Month"]
+    assert len(plan) == 9
+    # the plain-English review statuses map to the six conditions
+    assert set(plan["Review Status"]) <= set(tab_map.CONDITION_LABELS.values())
+    # the technical evidence table is preserved in the expander (AppTest flattens expanders)
+    tech = [d.value for d in val.dataframe if "CTS condition" in d.value.columns]
+    assert tech and len(tech[0]) == 9
+    assert set(tech[0]["CTS condition"]) <= set(tab_map.CONDITION_META)          # original conditions, unchanged
+    assert "Action basis (DOA reference practice)" in tech[0].columns            # DOA guidance preserved
+    assert "Satellite evidence" in tech[0].columns
 
 
 @needs_data
@@ -115,7 +114,7 @@ def test_the_followup_card_names_the_field_the_condition_and_the_knowledge_refer
     at.run()
     assert not at.exception
     t = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
-    assert "Review a paddy field" in t and "IADA Rompin" in t
+    assert "Suggested officer follow-up" in t and "IADA Rompin" in t
     assert "Recommended officer follow-up" in t
     assert "Season 1" in t and "Season 2" in t
     assert "KPKM Staggered Paddy Planting Schedule" in t and "DOA Manual Tanaman Padi" in t

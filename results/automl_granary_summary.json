@@ -1,5 +1,5 @@
 {
-  "dataset_mtime": 1795565670.0,
+  "dataset_mtime": 1797382907.8637893,
   "summary": [
     {
       "Granary": "IADA Rompin",
@@ -11,15 +11,6 @@
       "Fwd RMSE (kg/ha)": 846.9
     },
     {
-      "Granary": "IADA Kerian",
-      "Verdict": "PASS",
-      "Delta_NT (kg/ha)": -144.8,
-      "Feature Regime": "Meteo-Only (Climate)",
-      "Winning Pool": "Top-1 Donor (IADA Rompin)",
-      "Winning Model": "CORAL feature alignment",
-      "Fwd RMSE (kg/ha)": 342.8
-    },
-    {
       "Granary": "IADA Seberang Perak",
       "Verdict": "PASS",
       "Delta_NT (kg/ha)": -127.5,
@@ -27,6 +18,15 @@
       "Winning Pool": "Top-2 Donors (IADA Kerian + KADA)",
       "Winning Model": "CORAL feature alignment",
       "Fwd RMSE (kg/ha)": 582.5
+    },
+    {
+      "Granary": "IADA Kerian",
+      "Verdict": "PASS",
+      "Delta_NT (kg/ha)": -108.5,
+      "Feature Regime": "Meteo-Only (Climate)",
+      "Winning Pool": "Top-1 Donor (IADA Rompin)",
+      "Winning Model": "CORAL feature alignment",
+      "Fwd RMSE (kg/ha)": 342.8
     },
     {
       "Granary": "KADA",
@@ -49,7 +49,7 @@
     {
       "Granary": "IADA Pulau Pinang",
       "Verdict": "PASS",
-      "Delta_NT (kg/ha)": -38.7,
+      "Delta_NT (kg/ha)": -24.8,
       "Feature Regime": "Meteo + Optical Fusion",
       "Winning Pool": "IADA Rompin + 7 compatible",
       "Winning Model": "KMM + Weighted Ridge",
@@ -58,7 +58,7 @@
     {
       "Granary": "IADA Barat Laut Selangor",
       "Verdict": "PASS",
-      "Delta_NT (kg/ha)": -21.7,
+      "Delta_NT (kg/ha)": -17.9,
       "Feature Regime": "Meteo-Only (Climate)",
       "Winning Pool": "Top-1 Donor (KADA)",
       "Winning Model": "CORAL feature alignment",

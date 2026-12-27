@@ -109,8 +109,8 @@ def choose(results: dict, cfg: Config, override_used: bool = False, sweep: dict 
         r0 = table[table.method == selected].iloc[0]
         extra = ("The improvement is also statistically supported (bootstrap interval excludes zero, and it holds under leave-one-year-out)."
                  if r0["statistically supported"] else "The evidence is weak: with so few held-out seasons the improvement is not statistically supported, so treat this forecast with caution.")
-        statement = (("Qualified by the 10-granary benchmark sweep and " if sw_req else "") + f"negative-transfer safeguard PASSED: {LABELS.get(selected, selected)} has Delta_NT = {r0['Delta_NT (RMSE)']:+.3f} (RMSE, t/ha units of the harmonised label) "
-                     f"against {LABELS.get(r0['Delta_NT baseline'], r0['Delta_NT baseline'])} under {primary_name} validation, so it is deployed. {extra}")
+        statement = (("Qualified by the multi-granary benchmark sweep and " if sw_req else "") + f"negative-transfer safeguard PASSED: {LABELS.get(selected, selected)} has Delta_NT = {r0['Delta_NT (RMSE)']:+.3f} (RMSE, t/ha units of the harmonised label) "
+                     f"against {LABELS.get(r0['Delta_NT baseline'], r0['Delta_NT baseline'])} under {primary_name} validation, making it the candidate for Validator approval (Step 4). {extra}")
     else:
         why = []
         if best_t is not None:
@@ -120,7 +120,7 @@ def choose(results: dict, cfg: Config, override_used: bool = False, sweep: dict 
             elif not r[f"at least {cfg.min_test_seasons} common seasons"]:
                 why.append(f"only {int(r['seasons compared'])} common held-out seasons (at least {cfg.min_test_seasons} are required)")
             elif not r["sweep qualified"]:
-                why.append(f"the best transfer method ({LABELS.get(best_t, best_t)}) did not pass the 10-granary benchmark sweep (Discover), so the source is not qualified for transfer")
+                why.append(f"the best transfer method ({LABELS.get(best_t, best_t)}) did not pass the multi-granary benchmark sweep (Discover), so the source is not qualified for transfer")
             elif not r["0 Delta_NT < 0"]:
                 why.append(f"the best transfer method ({LABELS.get(best_t, best_t)}) has Delta_NT = {r['Delta_NT (RMSE)']:+.3f} (RMSE) against "
                            f"{LABELS.get(r['Delta_NT baseline'], r['Delta_NT baseline'])}: it is not better than the local baselines")

@@ -223,7 +223,7 @@ def render(D):
     sel = selected_granary()
     vmin = min(D.yh.Yield.min(), D.outlook.Low.min())
     vmax = max(D.yh.Yield.max(), D.outlook.High.max())
-    t_yield, t_out = st.tabs(["📊 Yield: what was reported", "🔮 Outlook: what to expect"])
+    t_yield, t_out = st.tabs(["Yield: what was reported", "Outlook: what to expect"])
     with t_yield:
         _yield_section(D, sel, vmin, vmax)
     with t_out:

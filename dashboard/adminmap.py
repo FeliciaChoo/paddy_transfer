@@ -123,8 +123,10 @@ def bounds_of(granary=None):
 # rendered polygons against the stored coordinates. See geo/README.txt for the fields and provenance.
 @st.cache_data(show_spinner=False)
 def load_parcels():
-    """DataFrame with one row per paddy-field parcel: District (granary), scheme, state, area_ha, rings (the
-    polygon's rings exactly as stored in the GeoJSON, [lon, lat]), centroid. None when the geo files are missing."""
+    """DataFrame with one row per polygon part of a paddy-field parcel feature: District (granary), scheme, state,
+    area_ha (the FEATURE-level 'luhek' attribute, repeated on each part of that feature — sum it only once per
+    feature_id), feature_id (the source GeoJSON feature), rings (the polygon's rings exactly as stored in the
+    GeoJSON, [lon, lat]), centroid. None when the geo files are missing."""
     try:
         paddy = json.load(open(GEO / "paddy_planmalaysia.geojson", encoding="utf-8"))
         sm = pd.read_csv(GEO / "granary_scheme_map.csv")
@@ -133,7 +135,7 @@ def load_parcels():
     schemes = {str(r.Scheme).strip(): str(r.Granary).strip() for r in sm.itertuples()}
     unnamed = {str(r.Granary).strip() for r in sm.itertuples() if str(r.Scheme).strip() == "unnamed"}
     rows = []
-    for f in paddy["features"]:
+    for fi, f in enumerate(paddy["features"]):
         props = f["properties"] or {}
         nm = str(props.get("nmskim") or "").strip()
         granary = schemes.get(nm)
@@ -151,11 +153,25 @@ def load_parcels():
             rings = [list(ring) for ring in poly]                       # exact stored coordinates, unmodified
             xs = [pt[0] for ring in rings for pt in ring]
             ys = [pt[1] for ring in rings for pt in ring]
+            # feature_id identifies the source GeoJSON feature: 'luhek' (area_ha) is a FEATURE attribute, so it must
+            # only ever be summed once per feature_id, never once per polygon part (which double-counts the area).
             rows.append(dict(District=granary, scheme=nm or "unnamed", state=str(props.get("negeri") or ""),
                              area_ha=float(props.get("luhek")) if props.get("luhek") is not None else np.nan,
-                             parcel_id=f"{granary}#{len(rows)}", part=i, rings=rings,
+                             feature_id=fi, parcel_id=f"{granary}#{len(rows)}", part=i, rings=rings,
                              Longitude=float(np.mean(xs)), Latitude=float(np.mean(ys))))
     return pd.DataFrame(rows) if rows else None
+
+
+@st.cache_data(show_spinner=False)
+def parcel_counts_by_granary():
+    """(n_features, area_ha) per granary, each counted ONCE per source GeoJSON feature: distinct feature_ids and
+    the 'luhek' area summed once per feature. This is the source of truth for parcel counts and total paddy area;
+    len(load_parcels()) counts polygon PARTS, not parcels. None when the geo files are missing."""
+    pr = load_parcels()
+    if pr is None:
+        return None
+    one = pr.drop_duplicates("feature_id")
+    return one.groupby("District").agg(n_features=("feature_id", "count"), area_ha=("area_ha", "sum"))
 
 
 @st.cache_data(show_spinner=False)

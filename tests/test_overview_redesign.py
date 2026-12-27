@@ -189,8 +189,9 @@ def test_the_manager_lands_on_the_overview_and_can_investigate_one_granary_and_c
     at = _app(-1)
     assert not at.exception
     labels = [m.label for m in at.metric]
-    assert "Granaries covered" in labels and any("Priority review" in x for x in labels)
-    at.selectbox(key="ov_pick").select("KADA").run()
+    assert "Granaries covered" in labels and any("Needs attention" in x for x in labels)
+    at.session_state["ov_pick"] = "KADA"                                      # P1: rows are selected in the table; the picker is state
+    at.run()
     next(b for b in at.button if b.label.startswith("Investigate")).click().run()
     assert not at.exception and at.session_state["granary"] == "KADA" and at.session_state["kpkm_page_idx"] == 0
     assert any("Investigating:" in m.value and "KADA" in m.value for m in at.markdown)          # the user always knows which granary
