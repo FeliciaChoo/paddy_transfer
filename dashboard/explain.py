@@ -15,10 +15,10 @@ import streamlit as st
 
 # ---------------------------------------------------------------------------------------------------- status vocabulary
 STATUS = {
-    "ok":       dict(label="Routine monitoring",       icon="✓", bg="#E6F4EA", fg="#14532D", border="#15803D", map="#15803D"),
-    "review":   dict(label="Priority review",         icon="!", bg="#FEF3C7", fg="#78350F", border="#D97706", map="#D97706"),
+    "ok":       dict(label="Normal",       icon="✓", bg="#E6F4EA", fg="#14532D", border="#15803D", map="#15803D"),
+    "review":   dict(label="Needs Review",         icon="!", bg="#FEF3C7", fg="#78350F", border="#D97706", map="#D97706"),
     "critical": dict(label="Critical",                icon="✗", bg="#FEE2E2", fg="#7F1D1D", border="#B91C1C", map="#B91C1C"),
-    "nodata":   dict(label="Data to verify", icon="i", bg="#E5E7EB", fg="#1F2937", border="#6B7280", map="#6B7280"),
+    "nodata":   dict(label="Check Data First", icon="i", bg="#E5E7EB", fg="#1F2937", border="#6B7280", map="#6B7280"),
 }
 
 
@@ -151,33 +151,17 @@ NON_CAUSAL = "These patterns occurred together; the data does not show that one 
 
 
 def annual_summary(year, z):
-    """(title, text) for one year. `z` maps chart labels to distance from the 2017–2025 average in SD."""
+    """(title, text) for one year. `z` maps chart labels to distance from the 2017–2025 average in SD; only its sign is used."""
     def place(v):
-        if abs(v) < 0.3:
-            return "close to usual"
-        side = "above" if v > 0 else "below"
-        if abs(v) < 1:
-            return f"slightly {side} usual"
-        return f"far {side} usual" if abs(v) >= 1.75 else f"noticeably {side} usual"
+        return "above usual" if v > 0 else "below usual" if v < 0 else "equal to usual"
 
     y = z.get("Reported Yield (kg/ha)")
     if y is None:
         return f"{year}: no yield summary", "No reported yield is available for this year."
-    heat = z.get("Mean Temperature")
-    if y <= -1 and heat is not None and heat >= 1:
-        head = "Potential heat stress"
-    else:
-        head = "Lower-yield year" if y <= -1 else "Higher-yield year" if y >= 1 else "Yield within its usual range"
     text = [f"National paddy yield was {place(y)} ({y:+.1f} standard deviations)."]
-    for key, name in (("Mean Temperature", "Temperature"), ("Annual Rainfall", "Rainfall")):
+    for key, name in (("Mean Temperature", "Temperature"), ("Annual Rainfall", "Rainfall"),
+                      ("Crop Greenness (EVI)", "Crop greenness (EVI)"), ("Crop Greenness (NDVI)", "Crop greenness (NDVI)")):
         if key in z:
             text.append(f"{name} was {place(z[key])}.")
-    veg = [z[k] for k in ("Crop Greenness (EVI)", "Crop Greenness (NDVI)") if k in z]
-    if veg:
-        if abs(y) >= 1 and max(map(abs, veg)) < abs(y) / 2:
-            text.append("Crop greenness moved much less than yield, so greenness alone may not capture yield-related stress.")
-        else:
-            text.append("Crop greenness: " + ", ".join(
-                f"{k.split('(')[1][:-1]} {place(z[k])}" for k in ("Crop Greenness (EVI)", "Crop Greenness (NDVI)") if k in z) + ".")
     text.append(NON_CAUSAL)
-    return f"{year}: {head}", " ".join(text)
+    return f"{year}: yield {place(y)}", " ".join(text)

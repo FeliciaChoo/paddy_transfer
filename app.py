@@ -336,9 +336,6 @@ with st.sidebar:
             st.session_state["nav_mode"] = chosen_role
             st.session_state["scroll_top"] = True
             st.rerun()
-        st.markdown(
-            f'<div style="color:#DCE3D3;font-size:13px;margin:4px 0 6px 0;">{chosen_role} · '
-            f'set by the signed-in account</div>', unsafe_allow_html=True)
 
     mode = st.session_state["nav_mode"]
 
@@ -347,7 +344,7 @@ with st.sidebar:
         active_page = st.session_state["kpkm_page_idx"]
         active_ws = WORKSPACE_OVERVIEW if active_page == -1 else next(
             (ws for ws, pg in _WORKSPACE_TO_PAGE.items() if pg == active_page), WORKSPACE_OVERVIEW)
-        st.markdown('<div class="sb-section">WORKSPACES · MONITOR → IDENTIFY → RECOMMEND → REVIEW</div>', unsafe_allow_html=True)
+        st.markdown('<div class="sb-section">WORKSPACES</div>', unsafe_allow_html=True)
         if render_gemini_nav_item(
             WORKSPACE_OVERVIEW,
             key="nav_kpkm_ov",

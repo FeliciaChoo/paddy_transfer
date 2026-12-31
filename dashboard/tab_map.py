@@ -91,9 +91,9 @@ CONDITION_META = {
 # Status tiers shown in the summary strip above the map (the CTS screening rules, stated in one line each).
 # Plain labels: colour (see _status_summary_strip) carries the status, not symbol characters.
 STATUS_TIERS = [
-    ("review", "Priority review", "Yield_z <= -0.75 OR Recent_status == 'behind'"),
-    ("data", "Data to verify", "Optical_Valid_Fraction < 0.45 OR Jump >= 20% (R08) OR Shared series (R09) OR Recent_status == 'ahead' (R03) OR missing yield"),
-    ("routine", "Routine monitoring", "Default when no review/data flag triggers"),
+    ("review", "Needs Review", "Yield_z <= -0.75 OR Recent_status == 'behind'"),
+    ("data", "Check Data First", "Optical_Valid_Fraction < 0.45 OR Jump >= 20% (R08) OR Shared series (R09) OR Recent_status == 'ahead' (R03) OR missing yield"),
+    ("routine", "Normal", "Default when no review/data flag triggers"),
 ]
 
 # NDVI fill colours for the map (group sample NDVI index), used when 'Colour fields by' = NDVI.
